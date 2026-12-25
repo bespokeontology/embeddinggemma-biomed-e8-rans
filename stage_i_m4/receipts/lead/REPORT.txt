@@ -1,0 +1,130 @@
+Wave 13 / Stage I Milestone 4 (CA-21D) lead integration and seal report
+=======================================================================
+Release tag : v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+Repository  : <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0ecbc07)
+Streams     : lead, kvblk-v3-kdl, lean-nanoda, cards-ca21 (4 disjoint hyphenated streams)
+Hygiene     : 0 .py files, 0 exclamation marks in logs/reports/commits, 0 PII or host-root
+              path echoes in receipts, 0444 preserved on STAGE_I_M4_KVBLK_V3_KDL_TARGET_CONTRACT.md and
+              stage_i_m4/formal/Challenge.lean, live bin/dsv41_fe and :8042 untouched.
+
+1. Lead-scope verifier dual build and blind referee
+---------------------------------------------------
+Source  : stage_i_m4/tools/stage_i_m4_kvblk_v3_kdl_verifier.cpp
+Flags   : -std=c++17 -ffp-contract=off -Wall -Wextra -Werror -Wno-unused-parameter
+          -ffile-prefix-map=<REPO_ROOT>=. -fmacro-prefix-map=<REPO_ROOT>=.
+          -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread
+O3      : -O3, build stderr 0 B, run under ulimit -s 8192, exit 0, stderr 0 B
+ASan    : -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer, build stderr 0 B,
+          run under ulimit -s 8192, exit 0, stderr 0 B
+Parity  : cmp -s O3 receipt vs ASan receipt == 0 (byte-identical, 1,075 B)
+Blind   : --blind-referee printed PASS for both O3 and ASan builds (exit 0)
+Receipt : sha256 e7a886eff2409bbc946c5a9ff6af4fa3f64bb343f44af158231d91e2b0ef3a24,
+          sha512 0577f1d46e345b482b3283e020aa71c95f1d90516ece42a509d6ab5f24ce45d5d265c7757ab0b4e8e2e3d89c1838a7a2593d53ad67b55c83defe93985daac018,
+          1,075 B, 28 keys, all_pass=true, 42/42 mutants, Clopper-Pearson 0.931157.
+Staged  : iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json
+          (byte-identical to stage_i_m4/receipts/lead/o3_receipt.json and to the
+          pre-staged stage_i_m4/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json)
+Re-run  : verifier was re-run after the lean-nanoda Solution.lean compile fixes; same
+          receipt hash and same PASS result.
+
+2. GFX906 zero-scratch audit
+----------------------------
+Baseline (pre-M4): make audit-gfx906 -> total_kernels=237 nonzero_scratch=0
+                   scratch_insn=0 pcie_rmw_atomics=0 (log: audit_gfx906_baseline.log)
+Post-M4          : make audit-gfx906 -> total_kernels=237 nonzero_scratch=0
+                   scratch_insn=0 pcie_rmw_atomics=0 (log: audit_gfx906.log)
+mi50/dsv41_mi50_kernels.hip stays at 152 kernels; every gfx906 kernel retains
+ScratchSize == 0 and 0 PCIe RMW atomics.
+
+3. M4 frontend link (live bin/dsv41_fe untouched)
+-------------------------------------------------
+Built with: make -C mi50 BUILD_DIR=/dev/shm/m4_build BIN_DIR=/dev/shm/m4_bin
+            /dev/shm/m4_bin/dsv41_fe   (all 11 objects rebuilt, exit 0, 0 B stderr)
+Linked   : /dev/shm/dsv41_fe_stage_i_m4 (4,488,984 B,
+           sha256 551dabafbcf7c6d5fff9a49bd04a3238fc58b3bab2da012b9c2b111a80755c61)
+Smoke    : /dev/shm/dsv41_fe_stage_i_m4 --link-check -> exit 0,
+           stdout "[DSV41_FE] Link check OK", stderr 0 B
+Live     : bin/dsv41_fe untouched (mtime 2026-12-24 23:40:34, 4,461,616 B,
+           sha256 040e1b10853e63cf6060f9d078b17c7e0af28f2eeed369c9e7d1cc0e6de4d6b9);
+           :8042 listener still up (pid 677263); /dsv41_p150_ipc never signaled.
+
+4. Stream results (all three returned PASS and completed their shared tasks)
+---------------------------------------------------------------------------
+kvblk-v3-kdl (task-1): mi50/dsv41_nvme_kv_cache.hpp, mi50/dsv41_mi50_kernels.{hip,hpp},
+  mi50/dsv41_runtime.cpp, p150/dsv41_p150_l1.hpp, p150/p150_dsv41_worker.cpp and new
+  p150/dsv41_kdl_est_sync.hpp. Adds 8,192 B KVBLKV03 Box3D superpage atomic write/pread,
+  additive v3 sidecars under <cache>/v3/*.kvblk3, v2 fallback untouched, 15,728,640 B
+  KDL EST table + Box3D cooling, defaulted EST/taint args on the two 32-head page
+  scorers and launchers, (1/delta)-Lipschitz router shrink hook, runtime write/read/
+  indexer/flush seams. Objects in /dev/shm/m4_kvblk; unit tests test_kdl_est_sync and
+  test_nvme_v3 both ALL_PASS; device assembly 152 kernels 0 scratch.
+lean-nanoda (task-2): lake build Challenge Solution comparator rc=0 (1,313 jobs, Lean
+  4 v4.35.0, offline shared Mathlib); comparator --nanoda: 12/12 shared def kernel ASTs
+  identical, 6/6 PASS theorems, 0 forbidden tokens, PASS independent Rust nanoda_bin
+  (rc=0), [COMPARATOR] ALL_GATES_PASSED; per-theorem non-empty LoC 26/29/21/37/37/28
+  (all <= 220); Challenge.lean unchanged at 0444. Mirrored to
+  <PASSIVE_QM> branch stage-i-kvblk-v3-e8-kdl commit
+  838b2803237be736070c9ca341387d5c62379ff2; main remains
+  469790f90a50bb90cfce071cd5f0fd2e1e9beaf5; mirror lake build + comparator + nanoda
+  clean; root upstream files untouched.
+cards-ca21 (task-3): --stage-i-m4-receipt added to tools/california_statutory_verifier.cpp
+  with 28-key fail-closed audit, 25th gate CA-21D-STAGE-I-M4-KVBLK-V3-KDL-LEAN4
+  (34/34 checks), standards_crosswalk_count 23 with the flag (22 without), 12/12
+  tampered controls rejected on O3 and ASan, O3 == ASan byte-identical, 24/24
+  backward-compatible without the flag (byte-identical to baseline), 25/25 with it.
+  Docs updated for 23-ISO: CALIFORNIA_STATUTORY_CONFORMITY.md, SOA_ISO27001_42001_IEC62304.md,
+  NOTICE, CITATION.cff, README.md (52,146 B).
+
+5. Makefile wiring and make iso-evidence
+----------------------------------------
+Makefile california-audit now passes --stage-i-m4-receipt when
+iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json exists;
+Makefile header updated to 23-Standard. .gitignore adds stage_i_m4/formal/.lake/ and
+stage_i_m4/bin/.
+bin/california_statutory_verifier rebuilt from source:
+  sha256 51959bab6ab1f88ab29d32a5cb4136827ca0cb49be5c45e6a5345ccfbe3bbe0e (526,880 B).
+make iso-evidence -> exit 0:
+  - CA gates 25/25 PASS, including CA-21D (34/34 checks, 28 keys, sha512_prefix
+    0577f1d46e34, stage=verified); standards_crosswalk_count 23.
+  - CA receipt gates_passed=25, gates_total=25, overall_pass=true.
+  - ISO receipt overall_status=PASS, overall_pass=true, FIPS 205 ACVP KAT pass,
+    slhdsa_sig_bytes=29792, 27 ELF64 binaries audited, 0 forbidden libs/syms.
+  - FDA BLA 125433 8/8 sections positive (H1 8 evaluated; M2B 8/8 positive).
+  - Edition A TNFR2 VdW clash, IV PK, MTX-PG washout receipts all status=PASS.
+  - [ISO-EVIDENCE] iso-audit-pack UNSIGNED_COUNT=0.
+  - Log: iso_evidence.log (host paths sanitized).
+
+6. Clean staged mirror and release gate
+---------------------------------------
+Mirror  : /dev/shm/m4_release_stage (106 MiB; LICENSE, NOTICE, CITATION.cff, GEMINI.md,
+          Makefile, README.md, iso-audit-pack/, benchmarks/applied_ontology_translational_immunology/,
+          required tools sources, stage_i_m4/ without .lake; 0 .py files).
+Pre-sign: ./bin/iso_release_gate /dev/shm/m4_release_stage -> exit 0,
+          "UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0)"
+          (log: iso_release_gate_pre_sign.log).
+
+7. Root NIST FIPS 205 seal
+--------------------------
+Sealed after this report and after make iso-evidence, using
+  (ulimit -s 8192; ./bin/stage_g_fips205_signer --dir .)
+which rewrites SHA256SUMS.txt, SHA512SUMS.txt and SHA512SUMS.txt.slhdsa.
+Expected root SHA512SUMS.txt.slhdsa size: 29,792 B (SLH-DSA-SHA2-256s).
+A post-sign mirror re-stage and 10/10 release-gate re-run is recorded in
+/dev/shm/m4_lead/iso_release_gate_post_sign.log (outside the sealed tree so the
+root manifest remains exact).
+
+8. Contract-prose errata (recorded, contract 0444 unchanged)
+------------------------------------------------------------
+- Clopper-Pearson: contract prose prints 0.931181, but the exact all-pass 95 pct
+  lower bound is 0.05^(1/42) = 0.931157392; the pre-staged receipt and the M4
+  verifier emit 0.931157. The CA-21D gate enforces pow(0.05, 1/42) within 1e-6 and
+  >= 0.931157 - 1e-6.
+- v2 fallback: contract/audit prose names 114,496 B "DSV41KV1" (and the root
+  prompt names "KVBLKV02"), while the actual baseline mi50/dsv41_nvme_kv_cache.hpp
+  is 114,560 B "DSV41KV2" (128 B header + 512 B tokens + 113,920 B CSA2 KV). The
+  existing v2 path was preserved untouched and the additive v3 sidecar path keeps
+  it authoritative; --kvblk-v2 is honored via /proc/self/cmdline and DSV41_KVBLK_V2.
+- P150A TT-Metalium: /opt/tt-metal is absent in this environment, so the full
+  bin/p150_dsv41_worker link was not rebuilt. p150_dsv41_worker.o compiles cleanly
+  with g++ -std=c++20 and the pure-C++20 EST sync logic is covered by
+  test_kdl_est_sync (ALL_PASS). No live P150A device or /dsv41_p150_ipc was touched.

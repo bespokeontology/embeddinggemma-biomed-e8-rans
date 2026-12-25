@@ -1,0 +1,30 @@
+=== Stage H2 final integration gate (2026-12-24T00:19:59Z) ===
+
+[1] make audit-gfx906:
+[AUDIT-GFX906] PASS total_kernels=220 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+
+[2] CA-19 on final receipt:
+  [PASS] CA-19-STAGE-H2-DSV41-NATIVE-E8-RANS - Stage H2 native E8-RANS zero-HLUT4 receipt verified: flat 25-key schema, 43 shards / 15744 experts / 40 MoE layers / 3 MTP shards, HLUT4=0, WHT128=0, 0 bit diffs, 0 neg0 leaks, unclamped=100.0, 220 zero-scratch MI50 kernels, P150A 100 experts, 1.224 ms, cos>=0.99990, E8-RANS4 live, Track 2/3 all_pass=true
+[CA-H2-STAGE-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json checks_passed=32/32 top_level_keys=25 sha512_prefix=ac513af7511c4e2c status=PASS
+[CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=18 dhf_zip=not-supplied stage_h2_stage=verified sha512_prefix=25fb14ae7463922f status=PASS
+exit=0
+
+[3] --verify-sb942 on H2 SVG:
+{"sb942_detected":true,"tamper_free":true,"version":"v2.0.0-native-e8-rans-zero-hlut4","unique_id":"bo-sb942-20f68ac5fec9a22dee43b18ab43eaa3c"}
+
+[4] CA-18 H1 backward compat:
+[CA-H1-CLINICAL-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json checks_passed=18/18 tiers=5 legacy_tier=present sha512_prefix=ea2782a06a167949 status=PASS
+
+[5] CUDA warp32 host dual-build (O3 == ASan):
+JSON byte-identical; FNV1A64=0x14e1f4a3a9cbedd8 (matches Track 3 receipt)
+stdout byte-identical
+
+[6] Aggregator fail-closed controls:
+NEG1 tampered hlut4_tensors=1: exit=2, receipt_not_written=yes
+NEG2 42 stream rows: exit=2, receipt_not_written=yes
+NEG3 Track2 biomed status=FAIL: exit=2, receipt_not_written=yes
+--- NEG1 stderr ---
+--- NEG2 stderr ---
+--- NEG3 stderr ---
+
+[7] Digests: see stage_h/receipts/stage_h2_digests.txt

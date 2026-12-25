@@ -1,0 +1,23 @@
+bespoke ontology (the kitchen) — Wave 13 / Stage I (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl)
+Copyright 2026 bespoke ontology
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Upstream Passive Quantum Memory Formal Lineage Attribution (Apache-2.0 Section 4):
+  Copyright 2026 The Passive Quantum Memory Authors
+  Licensed under the Apache License, Version 2.0.
+  Adapted from pmhayden/passive-quantum-memory (commit 469790f, leanprover/lean4:v4.35.0)
+  via official organization fork bespokeontology/passive-quantum-memory (branch stage-i-kvblk-v3-e8-kdl):
+    - Patrick Hayden, "Passive Quantum Memory," arXiv:2611.21749 (2026).
+    - S. Balasubramanian, M. Davydova, and T.-C. Lin, arXiv:2605.10943 (2026).
+  Apache-2.0 Section 4(b) Modification Notice:
+    bespoke ontology adapted the Challenge/Solution/Comparator trust-boundary pattern and
+    dressed subspace perturbation trap onto 8,192 B .kvblk v3 Box3D(b, l, a) Gosset E8 superpages,
+    SO(512) absorbed MLA gauge isometries, (1/delta)-Lipschitz MoE router top-k invariance,
+    Kolmogorov-Pushkin orthogonal innovation splits, Kirkwood-Dirac-Luders (KDL) Epistemic Sideband
+    Table (EST) non-commutative falsification & taint isolation (P_exec * P_taint = 0), and
+    64-bit D_8 coset bijective Engram E8-HiFi8 operators.

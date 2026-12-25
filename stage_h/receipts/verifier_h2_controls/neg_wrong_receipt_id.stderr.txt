@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_id_eq_stage_h2_dsv41_native_e8_rans_v2_0_0: receipt_id="stage_h2_wrong_id" (expected "stage_h2_dsv41_native_e8_rans_v2_0_0")
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_wrong_receipt_id.json status=failed_conditions

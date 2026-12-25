@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_valid_json: invalid JSON: unterminated string at byte 755
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_truncated.json status=malformed_json

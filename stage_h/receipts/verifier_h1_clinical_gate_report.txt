@@ -1,0 +1,147 @@
+================================================================================
+STAGE H1 / WAVE 12 — VERIFIER GATE (Deliverable H1-1 part 2) EVIDENCE REPORT
+Teammate: verifier-gate (task-2)   Generated: 2026-12-23 (America/New_York)
+================================================================================
+
+1. SOURCE CHANGE
+----------------
+tools/california_statutory_verifier.cpp (pure C++17, no new external deps; zlib -lz unchanged):
+  * Added strict recursive-descent JSON reader (JsonReader/JsonValue): rejects syntax errors,
+    duplicate object keys, trailing data, invalid escapes/surrogates, non-finite numbers.
+    Reads ONLY the top-level object key all_gates_passed (immune to the nested study4
+    Luders/ICH all_gates_passed=true).
+  * Added optional CLI: --stage-h1-clinical-receipt <path>  (missing value => exit 2 + diagnostic).
+  * Added gate CA-18-STAGE-H1-CLINICAL-RECEIPT (appended only when the flag is supplied).
+  * Added JSON fields (only when flag supplied): stage_h1_clinical_receipt_path/bytes/sha512,
+    stage_h1_clinical_gate_status/passed/checks_passed/checks_total, tiers_present,
+    legacy_tier_present, stage_h1_clinical_gate_checks[].
+  * Added stdout stamp line [CA-H1-CLINICAL-GATE] ... and stage_h1_clinical=<status> in the
+    [CA-STATUTORY-VERIFIER-V3] summary; failure diagnostics on stderr [CA-H1-CLINICAL-FAIL].
+  * When flag omitted: gate list, stdout, stderr and JSON are byte-identical to pre-change v3.
+
+  sha512(tools/california_statutory_verifier.cpp) =
+    87750b85bf9df7a3c1ea433bfaa15af4f0ca4be24c1e3b674c63240f7b2f78a0474d44d90f5f8f1f8868cbb40d012d7490f647a19176e9b9870153a5ed4539cb
+
+2. BUILD FLAGS
+--------------
+O3 production binary (matches Makefile ISO_CXXFLAGS + -lz):
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+      -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. \
+      -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+      tools/california_statutory_verifier.cpp -o bin/california_statutory_verifier -lz
+  => clean compile (0 warnings), exit 0
+  sha512(bin/california_statutory_verifier) =
+    3032ea5e9545a543c871e90275607496f3fd1f136f0f6ccc78f377cf1358e47c3ebc60a3c5d66a071dd0a7665415ddb0edcd90e942c228ad0112db6da9a508e9
+
+ASan/UBSan binary (separate; does NOT overwrite bin/):
+  g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -Wno-unused-parameter \
+      -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. \
+      -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -pthread \
+      tools/california_statutory_verifier.cpp \
+      -o build/stage_h1/california_statutory_verifier_asan -lz
+  => clean compile, exit 0
+  sha512(build/stage_h1/california_statutory_verifier_asan) =
+    562c80a13b641da96398678c229d25fd798e18ce89ffc419dbbb2f9d41a6c17d8929a445cbd45b03ba335f9759a400bba301a4623cae81c30e7e7aacc62d88e0
+  ASan/UBSan runs: ulimit -s 8192;
+    ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:abort_on_error=1:strict_string_checks=1
+    UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+3. FINAL LIVE INVOCATION (refreshed receipt, 2026-12-22 23:55:54, 26,422 B)
+---------------------------------------------------------------------------
+  ./bin/california_statutory_verifier \
+    --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+    --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+    --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave11-stage-g1-e8-rans4-coengineered-sanitized.zip \
+    --require-dhf-zip \
+    --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json \
+    --json stage_h/receipts/verifier_h1_clinical_gate_live.json
+
+  exit code: 0  | stderr: 0 bytes
+  JSON: gates_passed=18 gates_total=18 overall_pass=true
+        dhf_zip_status=verified (1,717,952 B, 4 entries, manifest_verified=true, compactions=0, turns_completed=1)
+        ab2013_section_3111_items_verified=12
+        stage_h1_clinical_receipt_bytes=26422
+        stage_h1_clinical_receipt_sha512=ea2782a06a1679491db6ac8d5d24a541fdf7709085220665c90ab0ca7737e1a0279f6c91dc1c0f714dbc250d6f2c68c46015fb6a22726d62c3c2ea6737b13cfb
+        stage_h1_clinical_gate_status=verified, passed=true, checks=18/18
+        stage_h1_clinical_tiers_present=5, legacy_tier_present=true
+        H1 checks: hlut4_tensors_loaded_native_tiers=0; raw_bf16/conditioned_bf16/native_e8_rans4/
+        native_e8_rans3 each exactly once; unknown tier_ids=[none]; legacy retired_wht128_hlut4
+        occurrences=1 (max 1, optional); native rank=512, nan_inf_count=0, hlut4=0 for both
+        native tiers; all 3 federal pediatric citations present; all_gates_passed=true;
+        native_e8_rans4_gate_pass=true; native_e8_rans3_gate_pass=true.
+  stdout stamps:
+    [CA-H1-CLINICAL-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json checks_passed=18/18 tiers=5 legacy_tier=present sha512_prefix=ea2782a06a167949 status=PASS
+    [CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=18 dhf_zip=verified stage_h1_clinical=verified sha512_prefix=25fb14ae7463922f status=PASS
+  sha512(stage_h/receipts/verifier_h1_clinical_gate_live.json) =
+    886ae8f074dc2d4d868f5b51cd1a125bcb83c66cbc58b8dc6618d2b510366fc129b8fe1ca1954aa887881d634c9bcef6944fa9be2939349b199c078c86d20791
+
+  Refreshed receipt sha512 =
+    ea2782a06a1679491db6ac8d5d24a541fdf7709085220665c90ab0ca7737e1a0279f6c91dc1c0f714dbc250d6f2c68c46015fb6a22726d62c3c2ea6737b13cfb
+
+  Files:
+    stage_h/receipts/verifier_h1_clinical_gate_live.json
+    stage_h/receipts/verifier_h1_clinical_gate_live.stdout.txt
+    stage_h/receipts/verifier_h1_clinical_gate_live.stderr.txt (0 B)
+
+4. ASan/UBSan PARITY (same command, ASan binary, ulimit -s 8192)
+-----------------------------------------------------------------
+  exit code: 0; stderr 0 B; NO AddressSanitizer/LeakSanitizer/UBSan findings.
+  cmp live O3 JSON == ASan JSON: IDENTICAL
+  diff live O3 stdout == ASan stdout: IDENTICAL
+  Files: stage_h/receipts/verifier_h1_clinical_gate_live_asan.{json,stdout.txt,stderr.txt}
+  Earlier synthetic/negative parity (ulimit -s 8192): valid_synthetic, bad_rank,
+  malformed_truncated, omitted-flag, --self-test-ca17 => exit codes and JSON/stdout
+  byte-identical O3 vs ASan, no sanitizer findings.
+
+5. BACKWARD COMPATIBILITY (flag omitted)
+----------------------------------------
+  ./bin/california_statutory_verifier \
+    --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+    --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+    --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave11-stage-g1-e8-rans4-coengineered-sanitized.zip \
+    --require-dhf-zip \
+    --json stage_h/receipts/verifier_h1_backward_compat_omitted.json
+  exit code: 0; gates 17/17 PASS; schema unchanged (bespoke-ontology.california-statutory-conformity.v3).
+  JSON and stdout are BYTE-IDENTICAL to the pre-change binary baseline
+  (build/stage_h1/verifier_baseline_before.{json,stdout.txt}); ASan omitted run also identical.
+  --self-test-ca17 output identical; Makefile `make -n bin/california_statutory_verifier` reports up to date.
+  Canonical iso-audit-pack/receipts/california_statutory_conformity_receipt.json was NOT touched
+  (still 17-gate, mtime 2026-12-22 11:26:18, 1,355 B).
+
+6. FAIL-CLOSED TEST MATRIX (32 fixtures; build/stage_h1/verifier_h1_tests/)
+--------------------------------------------------------------------------
+  See build/stage_h1/verifier_h1_gate_test_report.txt for the full table. Summary:
+   * valid synthetic (receipt + all_gates_passed/native sub-gates=true): exit 0, 18/18 PASS.
+   * valid 4-tier-only copy (no legacy): exit 0, 18/18 PASS.
+   * 31 negative cases all exit 1 with [CA-H1-CLINICAL-FAIL] diagnostics:
+     missing file (unreadable_file); malformed JSON: truncated, trailing garbage, trailing comma,
+     duplicate object key, empty, bad escape, non-finite 1e999, lone surrogate;
+     root array (schema_violation); top-level hlut4=1 or string "0" or missing;
+     missing/duplicate mandatory tier; unknown tier_id; duplicate legacy; tier missing tier_id;
+     missing crosswalk key/citation/non-string; native rank=256 or 512.0; native nan=2 or 0.0;
+     native hlut4=1; all_gates_passed false/string/missing; native_e8_rans3_gate_pass=false.
+   * outer all_gates_passed=false with nested study4 all_gates_passed=true correctly FAILS.
+   * --stage-h1-clinical-receipt without a value: exit 2 + clear diagnostic.
+   * live run against the pre-refresh receipt (mtime 12:34): exit 1, exactly two failures
+     (all_gates_passed=false, native_e8_rans4_gate_pass=false), 16/18 checks passed;
+     logs: build/stage_h1/verifier_live_current_invalid.{json,stdout,stderr}.
+
+7. CAVEATS / HANDOFF NOTES
+--------------------------
+  * Gate policy (confirmed with Lead): 4 mandatory tiers exactly once each; the known legacy
+    comparator retired_wht128_hlut4 is tolerated at most once; any other tier_id, duplicate
+    mandatory tier, or duplicate legacy fails closed. Legacy hlut4_tensors_loaded is NOT gated.
+  * Additional fail-closed consistency checks: native tier hlut4_tensors_loaded==0 and
+    native_e8_rans4_gate_pass / native_e8_rans3_gate_pass == true. conditioned_bf16_gate_pass and
+    vis_alignment_gate_pass are NOT gated (advisory; all_gates_passed remains the summary gate).
+  * --stage-h1-clinical-receipt is a mode of the statutory audit; --verify-sb942,
+    --stamp-sb942-svg and --self-test-ca17 exit before the audit and ignore the flag.
+  * Schema string stays v3 when the H1 flag is supplied (gates_total becomes 18); omitted runs
+    are unchanged. Downstream consumers of gates_total should be aware of 18 vs 17.
+  * The new flag is NOT wired into Makefile `california-audit` / scripts/package_wave11_dhf.sh
+    (outside this task's write scope), so the canonical 17-gate receipt remains as-is.
+  * tools/california_statutory_verifier.cpp and bin/california_statutory_verifier hashes changed;
+    iso_technical_evidence_receipt.json / SHA512SUMS / SLH-DSA manifests must be refreshed by
+    Lead in the final evidence pass.
+================================================================================

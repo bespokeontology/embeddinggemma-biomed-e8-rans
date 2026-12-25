@@ -1,0 +1,99 @@
+{
+  "box3d": {
+    "b_max": 8,
+    "b_min": 4,
+    "batch_size": 8,
+    "leases": 4096,
+    "page_tokens": 256,
+    "pages": 4096,
+    "tokens": 1048576,
+    "verdict": {
+      "batch_size": 8,
+      "cross_slot_overlaps": 0,
+      "full_window_cover": true,
+      "leases": 4096,
+      "page_tokens": 256,
+      "pages": 4096,
+      "slot_balance": 0,
+      "slot_page_counts": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "status": "PASS",
+      "tokens": 1048576,
+      "ulp_drift_vs_b1": 0
+    }
+  },
+  "checks": {
+    "box3d_leases": true,
+    "core_self_test": true,
+    "engram_hifi8_gather": true,
+    "kvblk_v3_kdl_est": true,
+    "model_self_test": true,
+    "readme_min_bytes_gate": 48000,
+    "zero_weight_binaries": true
+  },
+  "engine": "dsv41-tpu-v6e-e8-rans-box3d-pallas",
+  "engram_hifi8": {
+    "delta_gib": 85.57,
+    "gather_bit_exact": true,
+    "gathered_rows": 16,
+    "gib": 103.26,
+    "gib_exact": 103.272,
+    "neg0_leaks": 0,
+    "prior_gib": 188.83,
+    "row_bytes": 280,
+    "rows_total": 396026528,
+    "total_bytes": 110887427840
+  },
+  "hardware_execution": "host-cpu-structural-fp64",
+  "jax_available": false,
+  "kvblk_v3": {
+    "box3d": [
+      8,
+      8,
+      1
+    ],
+    "immutable_prefix_mutation_bytes": 0,
+    "kdl_est_orthogonal": true,
+    "magic": "KVBLKV03",
+    "pexec_ptaint_max_abs": 0.0,
+    "superpage_bytes": 8192,
+    "swa_disk_writes": 0
+  },
+  "model": "biomed",
+  "model_binding": {
+    "compute_mib": 232.77,
+    "effective_bpw": 4.292,
+    "gemma_terms_sentence": "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms",
+    "haidef_terms_file": "HAI_DEF_TERMS.md",
+    "hub": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4",
+    "license": "HAI-DEF Terms of Use (upstream weights); Apache-2.0 (this repository)",
+    "notebook": "notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb",
+    "tree_slug": "bespokeontology/embeddinggemma-biomed-e8-rans-tpu"
+  },
+  "model_checks": {
+    "mrl_128_rejected_fail_closed": true,
+    "mrl_shells_renormalised": true,
+    "ple_lossless_49": true,
+    "text_layers_24": true,
+    "vision_layers_16": true
+  },
+  "mxu_tile_v6e": [
+    256,
+    256
+  ],
+  "receipt_id": "stage_i_m5_tpu_v6e_fe_biomed_rans4",
+  "receipt_sha256": "015ec13b1885de4e772d3e0968b9839d8e6f97b780556a52ecfb2d6a1f459e7f",
+  "release_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "status": "PASS",
+  "tier": "rans4",
+  "track": "Track 2 Cloud TPU Trillium v6e (Pallas Mosaic 128 MiB VMEM + 3-Click Colab)",
+  "vmem_budget_mib": 128
+}

@@ -1,0 +1,36 @@
+=== dsv41-flash-1214-e8-rans3-tpu (/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu) README=96741 B allow_py=1 ===
+--- pre-seal iso_release_gate ---
+[PASS] Layer 1  (Zero prohibited files): hits=0
+[PASS] Layer 2  (Secrets/API keys, 133 files): hits=0
+[PASS] Layer 3  (Username/Home/RealName/GCP-ID): hits=0
+[PASS] Layer 4  (Unauthorized emails): hits=0
+[PASS] Layer 5  (Private IPs/MACs/GPU UUIDs): hits=0
+[PASS] Layer 6  (Terminology/Citations/Redirects/Style): hits=0
+[PASS] Layer 7  (ELF Binary Prefix Scrub, 0 ELFs): leaks=0
+[PASS] Layer 8  (PNG chunks=7, SVG pure-vector=8): bad=0
+[PASS] Layer 9  (/dev/shm HF_TOK==0 + PCIe AER==0): bad=0
+[PASS] Layer 10 (Apache-2.0 + iso-audit-pack + JSON dedup=77 + PDF 4p): bad=0
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+--- FIPS 205 seal (strictly last write) ---
+=== BESPOKE ONTOLOGY STAGE G: NIST FIPS 205 SLH-DSA-SHA2-256s MANIFEST SEALER ===
+[F1] Parameter Set & Detached Sig Size : SLH-DSA-SHA2-256s (29792 B == 29,792 B)
+[F2] Pinned Public Key Root (PK.root)  : e578691d36a3912c928644b93117a6f9644240e579ad826e82004c51685fc285
+[F3] Detached .slhdsa SHA-256 Digest   : 5c28974b76b1508e25c5835dec8fcece1b30910945b04cdd2d9bb8c70654d46e
+[F4] Volatile SecretKey RAM Zeroization: PASS (0x00..00)
+[F5] O(N) 8 MiB-Stack Manifest Audit   : VERIFIED=162/162, UNSIGNED_COUNT=0
+[F6] Cryptographic & Tamper Canaries   : Valid=PASS, SigTamperReject=PASS, MsgTamperReject=PASS
+[F7] Stage G FIPS 205 Gate CC-3 Status : PASS
+--- post-seal iso_release_gate (read-only) ---
+[PASS] Layer 1  (Zero prohibited files): hits=0
+[PASS] Layer 2  (Secrets/API keys, 136 files): hits=0
+[PASS] Layer 3  (Username/Home/RealName/GCP-ID): hits=0
+[PASS] Layer 4  (Unauthorized emails): hits=0
+[PASS] Layer 5  (Private IPs/MACs/GPU UUIDs): hits=0
+[PASS] Layer 6  (Terminology/Citations/Redirects/Style): hits=0
+[PASS] Layer 7  (ELF Binary Prefix Scrub, 0 ELFs): leaks=0
+[PASS] Layer 8  (PNG chunks=7, SVG pure-vector=8): bad=0
+[PASS] Layer 9  (/dev/shm HF_TOK==0 + PCIe AER==0): bad=0
+[PASS] Layer 10 (Apache-2.0 + iso-audit-pack + JSON dedup=77 + PDF 4p): bad=0
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+--- FIPS 205 read-only verify ---
+[FIPS205-VERIFY] dir=/dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS

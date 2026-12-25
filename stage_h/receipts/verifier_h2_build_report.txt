@@ -1,0 +1,134 @@
+================================================================================
+STAGE H2 / WAVE 12 - VERIFIER BUILD & DUAL-COMPILE EVIDENCE
+Gate: CA-19-STAGE-H2-DSV41-NATIVE-E8-RANS
+Teammate: verifier   Repo: workspace root (branch stage-h-native-e8-rans)
+================================================================================
+
+1. SOURCE CHANGE (tools/california_statutory_verifier.cpp)
+----------------------------------------------------------
+git diff --stat: 1 file changed, 411 insertions(+), 0 deletions(-)
+  * 0 removed lines: CA-17 (--require-dhf-zip / --self-test-ca17), CA-18
+    (--stage-h1-clinical-receipt), --verify-sb942, --stamp-sb942-svg and the
+    17-gate / 18-gate output paths are untouched; all additions are guarded by
+    the new --stage-h2-receipt flag or the new CA-19 gate.
+  * Added strict fail-closed H2 audit: audit_stage_h2_receipt() plus
+    H2StageCheck / H2StageGateResult and scalar description helpers. Reuses the
+    existing strict JsonReader (duplicate keys, syntax errors, non-finite
+    numbers, trailing data and nesting depth all reject the document).
+  * Added CLI --stage-h2-receipt <path> (missing path => exit 2 + diagnostic,
+    mirroring --stage-h1-clinical-receipt).
+  * Added gate CA-19-STAGE-H2-DSV41-NATIVE-E8-RANS, appended after CA-18 only
+    when the flag is supplied.
+  * Added stdout stamp [CA-H2-STAGE-GATE], stderr diagnostics [CA-H2-STAGE-FAIL]
+    (one line per failing check naming the key, plus receipt/status footer),
+    summary segment stage_h2_stage=<status>, and optional JSON fields
+    stage_h2_receipt_path/bytes/sha512, stage_h2_gate_status/passed,
+    stage_h2_gate_checks_passed/total, stage_h2_top_level_keys and
+    stage_h2_gate_checks[] (only when the flag is supplied).
+  * CA-19 checks 32 conditions over the flat 25-key contract:
+      - root object, exactly 25 top-level keys, no missing / unexpected keys,
+        every value a flat scalar (nested object / array / null rejected),
+        duplicate keys / malformed / non-finite / trailing data rejected;
+      - receipt_id == stage_h2_dsv41_native_e8_rans_v2_0_0;
+        release_tag == v2.0.0-native-e8-rans-zero-hlut4;
+      - shards_verified == 43, experts_transcoded == 15744, layers_moe == 40,
+        mtp_shards == 3 (strict JSON integers);
+      - total_bit_diffs == 0, total_neg0_leaks == 0, hlut4_tensors == 0,
+        wht128_tensors == 0, unclamped_pct_min == 100.0 (tolerance 1e-9);
+      - 4.0 < e8_rans4_effective_bpw < 5.0, 2.5 < e8_rans3_effective_bpw < 4.0,
+        rans4 > rans3 (Lead-confirmed byte-weighted overall values ~4.204927 /
+        ~3.117710; rans4 is NOT required to be < 4.0);
+      - mean SQNR finite and > 0 dB, rans4 > rans3;
+      - e8_rans4_min_swiglu_cos >= 0.98, e8_rans3_min_swiglu_cos >= 0.94 and
+        rans4 > rans3;
+      - mi50_zero_scratch_kernels >= 220, p150a_experts_per_layer >= 100,
+        0 < p150a_m1_ms <= 5.0, p150a_m1_cos >= 0.99990,
+        e8_rans4_live_calls >= 1 (integer);
+      - track2_tpu_all_pass == true, track3_cuda_all_pass == true,
+        all_pass == true.
+
+2. HASHES
+---------
+Pre-change (captured before rebuild):
+  sha512 tools/california_statutory_verifier.cpp (before):
+    87750b85bf9df7a3c1ea433bfaa15af4f0ca4be24c1e3b674c63240f7b2f78a0474d44d90f5f8f1f8868cbb40d012d7490f647a19176e9b9870153a5ed4539cb
+  sha512 bin/california_statutory_verifier (before):
+    3032ea5e9545a543c871e90275607496f3fd1f136f0f6ccc78f377cf1358e47c3ebc60a3c5d66a071dd0a7665415ddb0edcd90e942c228ad0112db6da9a508e9
+Post-change (final):
+  sha512 tools/california_statutory_verifier.cpp:
+    6e6ee89aa8db2dfa3aacc43fd60311ec4d3bcdd318ddd7949908ea9693b3e7fa80061633976a417635c1d8aa20a9c5e5992d6dd7b56cee4bd9a9653165da977f
+  sha512 bin/california_statutory_verifier (O3, final):
+    b7e41a8fd6a9a0ed548cd83f46bb601718b74b38b4a2a90c0146ab3c024d7970d87b3abac86a61b839e011da635dfe22163c5ab99f3514104a64be8faeb92de0
+  sha512 bin/california_statutory_verifier_asan (ASan/UBSan):
+    bb3d548e9eefc57444a473a1ec9049b065647deb169e5824a262b4612aa0a97e3d17f79f442a6afb58f3db80e62434394d20297602833078d0989a847b661657
+  sha512 iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json:
+    ac513af7511c4e2cb411950577547dd6351189cba2efd8b30b9ea77a79f41c71cbcc681a3880cfce1535ecd1b92cf48f64dbf3fd39c643cd0a7d137f0324165c
+    (796 bytes; sha256 cf72605fb7455776e11a296d46dcbb410381457d2b176bde651bd30757783d4a)
+
+3. DUAL-COMPILE (ulimit -s 8192; nice -n 10; OMP_NUM_THREADS=4; g++ 11.4.0)
+---------------------------------------------------------------------------
+O3 production build (exact Makefile ISO_CXXFLAGS + -lz):
+  g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+      -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. \
+      -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+      tools/california_statutory_verifier.cpp -o <candidate> -lz
+  exit 0; stderr 0 bytes; 0 warnings.
+  Installed at bin/california_statutory_verifier (369,232 B). `make -n` reports
+  the target up to date.
+
+ASan/UBSan build (separate binary; does not overwrite the O3 binary):
+  g++ -std=c++17 -O1 -g -Wall -Wextra -Werror -Wno-unused-parameter \
+      -ffile-prefix-map=$PWD=. -fmacro-prefix-map=$PWD=. \
+      -fsanitize=address,undefined -fno-omit-frame-pointer \
+      -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -pthread \
+      tools/california_statutory_verifier.cpp -o <candidate_asan> -lz
+  exit 0; stderr 0 bytes; 0 warnings.
+  Installed at bin/california_statutory_verifier_asan (15,850,728 B).
+
+Extra -pedantic clean check (Makefile does not pass -pedantic; header comment
+mentions it):
+  same O3 flags plus -pedantic -> exit 0; stderr 0 bytes; 0 warnings.
+
+ASan/UBSan runtime options:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:abort_on_error=1:strict_string_checks=1
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+  All ASan runs: ulimit -s 8192, nice -n 10, OMP_NUM_THREADS=4.
+
+4. FINAL REAL RECEIPT RUN (bin/california_statutory_verifier, O3)
+------------------------------------------------------------------
+  bin/california_statutory_verifier \
+    --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json \
+    --json stage_h/receipts/verifier_h2_real_receipt.json
+  exit 0; stderr 0 B; CA-19 PASS 32/32 checks; 18/18 gates; overall_pass=true.
+  JSON: stage_h2_gate_status=verified, stage_h2_gate_passed=true,
+        stage_h2_gate_checks_passed=32, stage_h2_gate_checks_total=32,
+        stage_h2_top_level_keys=25, gates_passed=18, gates_total=18.
+  Plain (no --json) run: exit 0; stderr 0 B.
+  ASan/UBSan parity run: exit 0; stderr 0 B; JSON and stdout byte-identical
+  to O3; no AddressSanitizer / LeakSanitizer / UBSan findings.
+
+5. CONTROLS & BACKWARD COMPATIBILITY
+------------------------------------
+  Full matrix: stage_h/receipts/verifier_h2_controls.json (+ .log, per-case
+  stdout/stderr under stage_h/receipts/verifier_h2_controls/).
+  Summary: 59/59 matrix cases pass (8 positive, 49 negative, 2 CLI);
+  ASan/UBSan parity 17/17 cases identical and sanitizer-clean; backward
+  compatibility 6/6. All pass/fail outcomes matched expectations exactly.
+  Backward-compat outputs (omitted flags 17/17, CA-18 H1 flag 18/18,
+  --self-test-ca17, --verify-sb942, H1 missing-arg exit 2) are byte-identical
+  to pre-change baseline captures; tampered H1 receipt still fails via CA-18.
+  Evidence: stage_h/receipts/verifier_h2_backward_compat_*.
+
+6. NOTES / HANDOFF
+------------------
+  * New sha512 values for tools/california_statutory_verifier.cpp and
+    bin/california_statutory_verifier differ from the Stage H1 manifest; Lead
+    should refresh iso_technical_evidence_receipt.json / SHA512SUMS / SLH-DSA
+    manifests in the final evidence pass.
+  * --stage-h2-receipt is an audit mode of the statutory verifier (same as
+    --stage-h1-clinical-receipt); --verify-sb942, --stamp-sb942-svg and
+    --self-test-ca17 exit before the audit and ignore the flag (verified).
+  * Stage H2 telemetry SVG (iso-audit-pack/artifacts/stage_h2_sb942_provenance_plate.svg)
+    was not yet on disk when this build report was written; --verify-sb942 on it
+    is recorded separately in verifier_h2_final_report.txt / verifier_h2_verify_sb942_h2.*.
+================================================================================

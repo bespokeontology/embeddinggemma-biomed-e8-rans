@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] all_pass_eq_true: all_pass=false (expected true)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_all_pass_false.json status=failed_conditions

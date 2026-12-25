@@ -1,0 +1,11 @@
+[PASS] Layer 1  (Zero prohibited files): hits=0
+[PASS] Layer 2  (Secrets/API keys, 196 files): hits=0
+[PASS] Layer 3  (Username/Home/RealName/GCP-ID): hits=0
+[PASS] Layer 4  (Unauthorized emails): hits=0
+[PASS] Layer 5  (Private IPs/MACs/GPU UUIDs): hits=0
+[PASS] Layer 6  (Terminology/Citations/Redirects/Style): hits=0
+[PASS] Layer 7  (ELF Binary Prefix Scrub, 0 ELFs): leaks=0
+[PASS] Layer 8  (PNG chunks=10, SVG pure-vector=8): bad=0
+[PASS] Layer 9  (/dev/shm HF_TOK==0 + PCIe AER==0): bad=0
+[PASS] Layer 10 (Apache-2.0 + iso-audit-pack + JSON dedup=75 + PDF 4p): bad=0
+=== UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===

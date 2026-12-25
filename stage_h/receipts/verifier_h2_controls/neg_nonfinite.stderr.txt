@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_valid_json: invalid JSON: non-finite or unparseable number at byte 647
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_nonfinite.json status=malformed_json

@@ -1,0 +1,11 @@
+[AUDIT-GFX906] mi50/dsv41_mi50_kernels.hip: kernels=150 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/dsv41_hlut4_kernels.hip: kernels=19 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/dsv41_e8_rans4_kernels.hip: kernels=1 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/dsv41_e8_rans4_moe_kernels.hip: kernels=17 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/dsv41_wave9_3_prefill_kernels.hip: kernels=19 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/stage_f_mi50_lds_osd2.hip: kernels=4 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/stage_f_mi50_bb288_16k_lds_osd2.hip: kernels=3 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/stage_g_gfx906_wave64_lds_rans64_e8_gemv.hip: kernels=1 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] mi50/stage_g_mi50_rans64_e8_runner.hip: kernels=5 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] stage_h/stage_h1_packed_mi50_silicon_verifier.hip: kernels=1 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+[AUDIT-GFX906] PASS total_kernels=220 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0

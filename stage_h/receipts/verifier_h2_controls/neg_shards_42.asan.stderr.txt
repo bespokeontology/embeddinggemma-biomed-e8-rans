@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] shards_verified_eq_43: shards_verified=42 (expected 43)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_shards_42.json status=failed_conditions

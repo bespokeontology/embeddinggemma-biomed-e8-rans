@@ -1,0 +1,2 @@
+[CA-H1-CLINICAL-FAIL] all_gates_passed_eq_true: all_gates_passed=false (expected true)
+[CA-H1-CLINICAL-FAIL] receipt=/tmp/verifier_h2_work/fixtures/h1_tampered.json status=failed_conditions

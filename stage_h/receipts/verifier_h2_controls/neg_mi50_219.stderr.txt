@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] mi50_zero_scratch_kernels_ge_220: mi50_zero_scratch_kernels=219 (expected >= 220)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_mi50_219.json status=failed_conditions

@@ -1,0 +1,3 @@
+[CA-H2-STAGE-FAIL] top_level_key_count_eq_25: top_level_keys=26 (expected exactly 25)
+[CA-H2-STAGE-FAIL] no_unexpected_keys: unexpected=[extra_key]
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_extra_key.json status=failed_conditions

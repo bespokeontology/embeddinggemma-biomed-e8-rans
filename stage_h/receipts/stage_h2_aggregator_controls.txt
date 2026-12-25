@@ -1,0 +1,22 @@
+=== Stage H2 aggregator fail-closed controls ===
+NEG1 tampered hlut4_tensors=1: exit=2, receipt_not_written=yes
+NEG2 42 stream rows: exit=2, receipt_not_written=yes
+NEG3 Track2 biomed status=FAIL: exit=2, receipt_not_written=yes
+
+--- NEG1 stderr ---
+[AGGREGATOR] FAIL: stream[2]: hlut4_tensors must be 0
+[AGGREGATOR] FAIL: stream: not every shard contributed SQNR/cos aggregates
+[AGGREGATOR] FAIL: stream: shards_verified=42 != 43
+[AGGREGATOR] FAIL: stream: experts_transcoded=15360 != 15744
+[AGGREGATOR] FAIL: stream: layers_moe=39 != 40
+[AGGREGATOR] FAIL: 5 invariant(s) violated; receipt NOT written
+--- NEG2 stderr ---
+[AGGREGATOR] FAIL: stream: expected 43 shard rows, got 42
+[AGGREGATOR] FAIL: stream: shards_verified=42 != 43
+[AGGREGATOR] FAIL: stream: experts_transcoded=15616 != 15744
+[AGGREGATOR] FAIL: stream: mtp_shards=2 != 3
+[AGGREGATOR] FAIL: 4 invariant(s) violated; receipt NOT written
+--- NEG3 stderr ---
+[AGGREGATOR] FAIL: track2: biomed: status != PASS
+[AGGREGATOR] FAIL: cross: track2_tpu_all_pass != true
+[AGGREGATOR] FAIL: 2 invariant(s) violated; receipt NOT written

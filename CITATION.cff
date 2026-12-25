@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, formal Lean 4 proofs, or verified Wave 13 Stage I-M5 multi-silicon metrology receipts, please cite it using the metadata below."
+title: "Wave 13 Stage I-M5: 1:1 E8-RANS{4,3} Multi-Silicon GitHub Fleet across MI50+P150A, TPU v6e & CUDA 13.0 (CA-21E, 48/48 Mutants, 5 Lean 4 + nanoda Proofs, 23-ISO)"
+version: "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/bespokeontology/dsv41-flash-1214-e8-rans"
+url: "https://bespokeontology.com/collections/applied-ontology-open-research"
+authors:
+  - name: "bespoke ontology (the kitchen)"
+    website: "https://bespokeontology.com"
+keywords:
+  - stage-i-m5
+  - ca-21e
+  - 1to1-github-fleet
+  - multi-silicon-fleet
+  - e8-rans4
+  - e8-rans3
+  - 48-mutants
+  - 14-repository-fleet
+  - stage-i-m4
+  - ca-21d
+  - kvblk-v3
+  - box3d
+  - kdl-est
+  - passive-quantum-memory
+  - 23-iso
+  - iso-iec-4879-2024
+  - iso-5725-2-5-tier-oq
+  - 11-ccr-7200-admt
+  - e8-gosset-lattice
+  - rans-entropy-coding
+  - kolmogorov-pushkin
+  - lean4-verified
+  - nanoda-verified
+  - nist-fips-205-slh-dsa
+  - applied-ontology
+  - zero-pii

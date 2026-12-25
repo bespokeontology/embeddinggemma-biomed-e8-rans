@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.StageI.mla_so512_inner_product_isometry",
+    "BespokeOntology.StageI.e8_voronoi_dressed_perturbation_trap",
+    "BespokeOntology.StageI.voronoi_lipschitz_router_topk_invariance",
+    "BespokeOntology.StageI.kdl_luders_noncommutative_falsification_and_taint_orthogonality",
+    "BespokeOntology.StageI.kolmogorov_orthogonal_pythagorean_split",
+    "BespokeOntology.StageI.engram_e8_d8_coset_bijection_and_fp8_operator_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

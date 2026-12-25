@@ -1,0 +1,69 @@
+{
+  "notebooks": [
+    {
+      "authorship_tag_occurrences": 0,
+      "bytes": 7374,
+      "cells": 4,
+      "code_cells": 3,
+      "drive_path_occurrences": 0,
+      "exclamation_marks": 0,
+      "json_valid": true,
+      "libtpu_vmem_limit_present": true,
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "notebook": "dsv41_1214_e8_rans4_tpu_colab.ipynb",
+      "provenance_occurrences": 0,
+      "status": "PASS",
+      "tree": "dsv41-flash-1214-e8-rans4-tpu"
+    },
+    {
+      "authorship_tag_occurrences": 0,
+      "bytes": 7338,
+      "cells": 4,
+      "code_cells": 3,
+      "drive_path_occurrences": 0,
+      "exclamation_marks": 0,
+      "json_valid": true,
+      "libtpu_vmem_limit_present": true,
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "notebook": "dsv41_1214_e8_rans3_tpu_colab.ipynb",
+      "provenance_occurrences": 0,
+      "status": "PASS",
+      "tree": "dsv41-flash-1214-e8-rans3-tpu"
+    },
+    {
+      "authorship_tag_occurrences": 0,
+      "bytes": 7372,
+      "cells": 4,
+      "code_cells": 3,
+      "drive_path_occurrences": 0,
+      "exclamation_marks": 0,
+      "json_valid": true,
+      "libtpu_vmem_limit_present": true,
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "notebook": "embeddinggemma_biomed_e8_rans_tpu_colab.ipynb",
+      "provenance_occurrences": 0,
+      "status": "PASS",
+      "tree": "embeddinggemma-biomed-e8-rans-tpu"
+    },
+    {
+      "authorship_tag_occurrences": 0,
+      "bytes": 7369,
+      "cells": 4,
+      "code_cells": 3,
+      "drive_path_occurrences": 0,
+      "exclamation_marks": 0,
+      "json_valid": true,
+      "libtpu_vmem_limit_present": true,
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "notebook": "cellgemma_e4b_e8_rans_tpu_colab.ipynb",
+      "provenance_occurrences": 0,
+      "status": "PASS",
+      "tree": "cellgemma-e4b-e8-rans-tpu"
+    }
+  ],
+  "status": "PASS"
+}

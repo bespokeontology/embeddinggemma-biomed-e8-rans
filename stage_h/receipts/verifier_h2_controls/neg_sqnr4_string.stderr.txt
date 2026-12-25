@@ -1,0 +1,3 @@
+[CA-H2-STAGE-FAIL] e8_rans4_mean_sqnr_db_finite_positive: e8_rans4_mean_sqnr_db=not-a-number (expected finite > 0 dB)
+[CA-H2-STAGE-FAIL] e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db: e8_rans4_mean_sqnr_db=not-a-number vs e8_rans3_mean_sqnr_db=14.2452 (expected rans4 > rans3)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_sqnr4_string.json status=failed_conditions

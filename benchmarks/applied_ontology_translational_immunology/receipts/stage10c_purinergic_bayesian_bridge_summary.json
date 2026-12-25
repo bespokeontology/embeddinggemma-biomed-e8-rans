@@ -1,0 +1,118 @@
+{
+  "schema": "bespokeontology.applied_ontology.stage10c_purinergic_bayesian_bridge.v1",
+  "document_control_id": "QMS-UVEITIS-AS-BRIDGE-002",
+  "zero_pii_compliant": true,
+  "provenance_sha256": {
+    "cluster_expr_tsv": "784454df9d4ca3499ad9caee76f2645bf5a9703ac602e2f9d7267272475cea3a",
+    "alphafold_kinome_32row_panel": "3fca3a0dccb985bd601c0c0f8c77ec30038916a12db1eb6a6428d77ed40da909",
+    "cellgemma_e4b_1472_rollout_concordance": "ed1776fa14be1f53d6654b33b18df8dfa63ff17ec924bf2797695e52fc9b2e29"
+  },
+  "single_cell_purinergic_collapse_225113_cells": {
+    "total_cells": 225113,
+    "cellgemma_e4b_bf16_hifi4_rollouts": 1472,
+    "cellgemma_e4b_mean_r": 0.990489,
+    "iso_5725_2_repeatability_sr": 0.002446,
+    "cohorts": {
+      "GSE160097_SDY1777_OligoJIA_Treg_SF": {
+        "total_cohort_cells": 108414,
+        "treg_n": 17425,
+        "ENTPD1_CD39": 0.345946,
+        "ATIC": 0.2888,
+        "TYMS": 0.0580,
+        "ADORA2A": 0.1446,
+        "GRK2_ADORA2A_ratio": 1.07,
+        "G_ecto": 0.0408,
+        "CD4_SF_ADORA2A": 0.1079,
+        "arm_a_mtx_W1": 0.008441,
+        "arm_b_tnf_afk_W1": 0.148235,
+        "dominance_ratio": 17.56,
+        "paired_bf16_r": 0.999502
+      },
+      "GSE194315_Figshare19760074_AxialAS_AXI_Treg": {
+        "total_cohort_cells": 104395,
+        "treg_n": 225,
+        "healthy_treg_n": 1325,
+        "ENTPD1_CD39": 0.0345,
+        "ENTPD1_fold_vs_JIA": -10.02,
+        "ENTPD1_fold_vs_Healthy": -2.67,
+        "ATIC": 0.1320,
+        "TYMS": 0.0000,
+        "ADORA2A": 0.0000,
+        "GRK2": 0.3106,
+        "G_ecto": 0.0191,
+        "CD4_ADORA2A": 0.0008,
+        "arm_a_mtx_W1": 0.003665,
+        "arm_b_tnf_afk_W1": 0.092591,
+        "dominance_ratio": 25.26,
+        "paired_bf16_r": 0.999456
+      },
+      "GSE178833_AnteriorUveitis_HLAB27pos_Treg": {
+        "total_cohort_cells": 12304,
+        "treg_n": 565,
+        "b27neg_treg_n": 210,
+        "ENTPD1_CD39": 0.0430,
+        "ENTPD1_fold_vs_JIA": -8.05,
+        "ENTPD1_fold_vs_B27neg": -2.64,
+        "ATIC": 0.0670,
+        "TYMS": 0.0164,
+        "ADORA2A": 0.0033,
+        "ADORA2A_fold_vs_JIA": -43.3,
+        "GRK2": 0.1327,
+        "GRK2_ADORA2A_ratio": 39.7,
+        "NT5E_CD73": 0.0000,
+        "G_ecto": 0.0000,
+        "arm_a_mtx_W1": 0.002185,
+        "below_repeatability_floor_sr": true,
+        "arm_b_tnf_afk_W1": 0.067622,
+        "dominance_ratio": 24.78,
+        "paired_bf16_r": 0.999397
+      }
+    },
+    "alphafold_kinome_edges": {
+      "total_cluster_gated_edges": 1152,
+      "ADORA2A_Ser335_GRK2_ETD10": 4.91,
+      "ADORA2A_Ser335_GRK2_p": 0.64,
+      "ADORA2A_Ser329_GRK2_ETD10": 3.57,
+      "MAP3K7_S417_STK38_ETD10": 3.49,
+      "STAT3_S727_MAPK1_3_13_ETD10": 3.28,
+      "RIPK1_S320_MAPKAPK2_ETD10": 2.81,
+      "ATG16L1_S278_NEK2_IKBKB_ETD10": 2.77
+    }
+  },
+  "ocular_cvar96_and_ribosomal_stress": {
+    "Q1_monoclonal_anti_tnf_plus_mtx_cvar96": 0.8207,
+    "Q1_monoclonal_anti_tnf_alone_post_mtx_exit_cvar96": 0.7421,
+    "ocular_retention_pct": 90.425,
+    "marginal_mtx_delta": 0.078581,
+    "mtx_ribosomal_stress_skew": 0.82,
+    "mtx_ribosomal_stress_markers": ["NPM1", "HSP90AB1"],
+    "mtx_bf16_excess_kurtosis": 208.9
+  },
+  "bayesian_tdm_dqa1_24cell_matrix_anchors": {
+    "ada_precondition": "ADA == 0 at baseline assay for Green/Amber stratification; ADA(+) routes directly to Red.",
+    "amber_mid_range_dqa1_pos_1_to_2_5_ug_ml_vitd_sufficient": {
+      "on_mtx_slor_12m_pct": 8.27,
+      "on_mtx_eair_12m_pct": 8.58,
+      "stepdown_50pct_bridge_slor_12m_pct": 9.98,
+      "stepdown_50pct_bridge_eair_12m_pct": 9.79,
+      "direct_stop_slor_12m_pct": 12.48,
+      "direct_stop_eair_12m_pct": 11.47
+    },
+    "red_subtherapeutic_below_1_ug_ml_dqa1_pos_mtx_stopped": {
+      "vitd_sufficient_slor_12m_pct": 46.80,
+      "vitd_sufficient_eair_12m_pct": 37.63,
+      "vitd_insufficient_slor_12m_pct": 50.07,
+      "vitd_insufficient_eair_12m_pct": 42.00
+    },
+    "iv_golimumab_pop_pk_and_mtx_pg_washout": {
+      "reference_week8_trough_ug_ml": 1.50,
+      "fda_bla125433_adult_as_mean_trough_ug_ml": 0.80,
+      "fda_bla125433_pjia_mean_trough_ug_ml": 0.50,
+      "projected_off_mtx_trough_pop_pk_9pct_ug_ml": 1.38,
+      "projected_off_mtx_trough_conservative_25pct_ug_ml": 1.125,
+      "mtx_pg_half_life_weeks_pmc8450605": 3.1,
+      "mtx_pg_remaining_week4_pct": 40.9,
+      "mtx_pg_remaining_week8_pct": 16.7
+    }
+  }
+}

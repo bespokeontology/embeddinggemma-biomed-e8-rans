@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] p150a_m1_ms_gt_0_and_le_5: p150a_m1_ms=0 (expected 0 < ms <= 5.0)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_p150a_ms_0.json status=failed_conditions

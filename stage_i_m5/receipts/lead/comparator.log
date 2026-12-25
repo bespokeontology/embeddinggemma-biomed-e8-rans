@@ -1,0 +1,9 @@
+[COMPARATOR] 10/10 shared definition kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.StageIM5.e8_rans4_rans3_shared_coset_scale_halving | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageIM5.warp32x2_wave64_rans64_lane_bijection | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageIM5.fleet_12repo_1to1_bijection | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageIM5.tpu_v6e8_e8_rans3_all_hbm_zero_spill | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageIM5.blackwell_tp4_and_spark3_all_memory_residency | axioms=[]
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

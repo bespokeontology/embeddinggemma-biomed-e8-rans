@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_root_object: JSON root must be an object
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_root_array.json status=schema_violation

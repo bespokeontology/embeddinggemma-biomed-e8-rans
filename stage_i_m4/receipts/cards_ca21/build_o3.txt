@@ -1,0 +1,4 @@
+CMD: g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m4/ca_verifier_m4_o3 -lz
+exit=0 stderr_bytes=0
+sha256=51959bab6ab1f88ab29d32a5cb4136827ca0cb49be5c45e6a5345ccfbe3bbe0e
+source_sha256=7b9b08232e6ddbda656c57a0767d3c4039eb6c297666e9e18967a35552ed93f8

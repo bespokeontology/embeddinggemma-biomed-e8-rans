@@ -1,0 +1,9 @@
+=== WAVE 12 STAGE H TRACK 3 CUDA 13.0 (SM90/SM120/SM121a) 2x WARP32 v2_wave64_fast E8-RANS4/3 VERIFIER ===
+  SMEM Layout : 8192 B (2x Warp32 U8 lane_lens scan, 0 atomicAdd, STACK:0 LOCAL:0)
+  [PASS] dsv41_v2_wave64_e8_rans4     syms=32768/32768 max_abs_err=1.673e-06 cos=1.0000000 neg0=0
+  [PASS] dsv41_v2_wave64_e8_rans3     syms=32768/32768 max_abs_err=3.101e-07 cos=1.0000000 neg0=0
+  [PASS] biomed_d512_so512_e8_rans4   syms=8192/8192 max_abs_err=7.641e-07 cos=1.0000000 neg0=0
+  [PASS] biomed_d768_vision_e8_rans3  syms=12288/12288 max_abs_err=4.558e-07 cos=1.0000000 neg0=0
+  [DISK DSV41] PASS(data_base=8192,hlut4=0,wht128=0,w1_ch0_words=2315,w2_ch0_words=2789,terminal_state=kRansL_exact_64of64)
+  [DISK BIOMED] PASS(data_base=253952,hlut4=0,wht128=0,output_words=90384,terminal_state=kRansL_exact_64of64)
+  FNV1A64     : 0x14e1f4a3a9cbedd8 | STATUS: PASS

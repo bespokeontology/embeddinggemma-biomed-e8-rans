@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] mtp_shards_eq_3: mtp_shards=2 (expected 3)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_mtp_2.json status=failed_conditions

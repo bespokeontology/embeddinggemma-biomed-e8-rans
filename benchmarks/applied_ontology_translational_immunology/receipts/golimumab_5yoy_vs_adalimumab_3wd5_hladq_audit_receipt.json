@@ -1,0 +1,138 @@
+{
+  "schema": "bespokeontology.applied_ontology.pdb_5yoy_vs_3wd5_hladq_audit.v1",
+  "zero_pii_compliant": true,
+  "applied_ontology_domain": "OP-1_OP-2_structural_idiotype_and_mhc2_pocket_disambiguation",
+  "canonical_sequences_sha512": "16f00bfa9e7a9702aede56a59e281d460dc6a788c4020a82501cf9810f6481202bc1a20f99748692c2f6b59c669b5ceea58e5fffa00aa96c1de60670c888ffc0",
+  "external_pdb_ca_verified": {"pdb_5yoy": true, "pdb_3wd5": true, "pdb_3wd5_fr3_q82d_crystal_construct_noted": true},
+  "pmc12273444_constant_domain_self_tolerance_invariant": {
+    "shared_human_igg1_kappa_constant_domains": ["CL", "CH1", "Hinge", "CH2", "CH3"],
+    "post_germline_filter_strong_hla_dr_epitopes": 0,
+    "post_germline_filter_medium_hla_dr_epitopes": 0,
+    "post_germline_filter_strong_hla_dq_epitopes": 0,
+    "post_germline_filter_medium_hla_dq_epitopes": 0,
+    "pmc12273444_adalimumab_peptides_verified": true,
+    "pmc12273444_ra_cohort_concomitant_mtx_pct": 100.0,
+    "pmc12273444_ra_cohort_cd4_tcell_responders_pct": 63.6,
+    "pmc12273444_ra_cohort_ada_formers_pct": 45.5
+  },
+  "tnf_steric_geometry_ono_2018_pmc5980524": {
+    "adalimumab_3wd5_tnfr2_atomic_overlap_A3": 2090,
+    "golimumab_5yoy_tnfr2_atomic_overlap_A3": 30,
+    "adalimumab_3wd5_tnfr1_atomic_overlap_A3": 2110,
+    "golimumab_5yoy_tnfr1_atomic_overlap_A3": 360,
+    "orthosteric_tnfr2_footprint_overlap_golimumab_A2": 0.0,
+    "orthosteric_tnfr2_footprint_overlap_adalimumab_A2": 211.7
+  },
+  "chain_germline_and_pocket_summary": {
+    "Adalimumab_VH": {
+      "pdb_id": "3WD5",
+      "length_aa": 121,
+      "v_germline_gene": "IGHV3-9*01",
+      "j_germline_gene": "IGHJ4*02",
+      "germline_residues": 105,
+      "non_germline_residues": 16,
+      "germline_identity_pct": 86.78,
+      "non_germline_9mers": 48,
+      "non_germline_10mers_epibase": 50,
+      "non_germline_15mers": 59,
+      "strong_hla_dq25_cores": 3,
+      "strong_hla_dq75_cores": 11,
+      "max_hla_dq25_pocket_score": 7.40,
+      "max_hla_dq75_pocket_score": 9.20,
+      "non_germline_sites": ["G50A(CDR-H2)", "S52T(CDR-H2)", "S57H(CDR-H2)", "G59D(CDR-H2)", "K65E(CDR-H2)", "L93V(FR3)", "-99V(CDR-H3)", "-100S(CDR-H3)", "-101Y(CDR-H3)", "-102L(CDR-H3)", "-103S(CDR-H3)", "-104T(CDR-H3)", "-105A(CDR-H3)", "-106S(CDR-H3)", "-107S(CDR-H3)", "-108L(CDR-H3)"]
+    },
+    "Adalimumab_VL": {
+      "pdb_id": "3WD5",
+      "length_aa": 107,
+      "v_germline_gene": "IGKV1-27*01",
+      "j_germline_gene": "IGKJ1*01_IGKJ2*01",
+      "germline_residues": 102,
+      "non_germline_residues": 5,
+      "germline_identity_pct": 95.33,
+      "non_germline_9mers": 33,
+      "non_germline_10mers_epibase": 36,
+      "non_germline_15mers": 46,
+      "strong_hla_dq25_cores": 0,
+      "strong_hla_dq75_cores": 4,
+      "max_hla_dq25_pocket_score": 4.90,
+      "max_hla_dq75_pocket_score": 9.20,
+      "non_germline_sites": ["S30R(CDR-L1)", "V43A(FR2)", "K90R(CDR-L3)", "S93R(CDR-L3)", "-96Y(CDR-L3)"]
+    },
+    "Golimumab_VH": {
+      "pdb_id": "5YOY",
+      "length_aa": 126,
+      "v_germline_gene": "IGHV3-30-3*01",
+      "j_germline_gene": "IGHJ6*02",
+      "germline_residues": 112,
+      "non_germline_residues": 14,
+      "germline_identity_pct": 88.89,
+      "non_germline_9mers": 51,
+      "non_germline_10mers_epibase": 54,
+      "non_germline_15mers": 69,
+      "strong_hla_dq25_cores": 0,
+      "strong_hla_dq75_cores": 9,
+      "max_hla_dq25_pocket_score": 5.80,
+      "max_hla_dq75_pocket_score": 7.90,
+      "non_germline_sites": ["T28I(CDR-H1)", "K43N(FR2)", "V50F(CDR-H2)", "I51M(CDR-H2)", "Y59K(CDR-H2)", "-99D(CDR-H3)", "-100R(CDR-H3)", "-101G(CDR-H3)", "-102I(CDR-H3)", "-103A(CDR-H3)", "-104A(CDR-H3)", "-105G(CDR-H3)", "-106G(CDR-H3)", "-107N(CDR-H3)"]
+    },
+    "Golimumab_VL": {
+      "pdb_id": "5YOY",
+      "length_aa": 108,
+      "v_germline_gene": "IGKV3-11*01",
+      "j_germline_gene": "IGKJ3*01",
+      "germline_residues": 106,
+      "non_germline_residues": 2,
+      "germline_identity_pct": 98.15,
+      "non_germline_9mers": 18,
+      "non_germline_10mers_epibase": 20,
+      "non_germline_15mers": 28,
+      "strong_hla_dq25_cores": 0,
+      "strong_hla_dq75_cores": 3,
+      "max_hla_dq25_pocket_score": 3.20,
+      "max_hla_dq75_pocket_score": 7.20,
+      "non_germline_sites": ["S30Y(CDR-L1)", "-96P(CDR-L3)"]
+    }
+  },
+  "cross_reactivity_orthogonality_proof": {
+    "adalimumab_unique_non_germline_9mers": 81,
+    "golimumab_unique_non_germline_9mers": 69,
+    "shared_non_germline_9mers": 0,
+    "shared_non_germline_10mers_epibase": 0,
+    "shared_non_germline_15mers": 0,
+    "non_germline_jaccard_similarity": 0.0,
+    "adalimumab_total_strong_dq25_cores": 3,
+    "golimumab_total_strong_dq25_cores": 0,
+    "adalimumab_total_strong_dq75_cores": 15,
+    "golimumab_total_strong_dq75_cores": 12
+  },
+  "top_non_germline_9mer_cores": {
+    "adalimumab_3wd5_top_dq25": [
+      {"chain": "Adalimumab_VH", "span": "60-68", "core_9mer": "YADSVEGRF", "non_germline_aa": 1, "dq25_score": 7.40, "dq75_score": 4.10},
+      {"chain": "Adalimumab_VH", "span": "86-94", "core_9mer": "LRAEDTAVY", "non_germline_aa": 1, "dq25_score": 7.20, "dq75_score": 5.40},
+      {"chain": "Adalimumab_VH", "span": "56-64", "core_9mer": "GHIDYADSV", "non_germline_aa": 2, "dq25_score": 7.00, "dq75_score": 4.00},
+      {"chain": "Adalimumab_VH", "span": "53-61", "core_9mer": "WNSGHIDYA", "non_germline_aa": 2, "dq25_score": 5.80, "dq75_score": 6.90},
+      {"chain": "Adalimumab_VH", "span": "94-102", "core_9mer": "YYCAKVSYL", "non_germline_aa": 4, "dq25_score": 5.40, "dq75_score": 9.20}
+    ],
+    "golimumab_5yoy_top_dq25": [
+      {"chain": "Golimumab_VH", "span": "40-48", "core_9mer": "APGNGLEWV", "non_germline_aa": 1, "dq25_score": 5.80, "dq75_score": 5.10},
+      {"chain": "Golimumab_VH", "span": "37-45", "core_9mer": "VRQAPGNGL", "non_germline_aa": 1, "dq25_score": 5.20, "dq75_score": 7.10},
+      {"chain": "Golimumab_VH", "span": "102-110", "core_9mer": "IAAGGNYYY", "non_germline_aa": 6, "dq25_score": 4.90, "dq75_score": 6.30},
+      {"chain": "Golimumab_VH", "span": "43-51", "core_9mer": "NGLEWVAFM", "non_germline_aa": 3, "dq25_score": 4.70, "dq75_score": 5.30},
+      {"chain": "Golimumab_VH", "span": "94-102", "core_9mer": "YYCARDRGI", "non_germline_aa": 4, "dq25_score": 4.60, "dq75_score": 4.70}
+    ],
+    "adalimumab_3wd5_top_dq75": [
+      {"chain": "Adalimumab_VL", "span": "96-104", "core_9mer": "YTFGQGTKV", "non_germline_aa": 1, "dq25_score": 4.20, "dq75_score": 9.20},
+      {"chain": "Adalimumab_VH", "span": "94-102", "core_9mer": "YYCAKVSYL", "non_germline_aa": 4, "dq25_score": 5.40, "dq75_score": 9.20},
+      {"chain": "Adalimumab_VH", "span": "58-66", "core_9mer": "IDYADSVEG", "non_germline_aa": 2, "dq25_score": 2.90, "dq75_score": 8.10},
+      {"chain": "Adalimumab_VH", "span": "47-55", "core_9mer": "WVSAITWNS", "non_germline_aa": 2, "dq25_score": 3.10, "dq75_score": 7.90},
+      {"chain": "Adalimumab_VH", "span": "99-107", "core_9mer": "VSYLSTASS", "non_germline_aa": 9, "dq25_score": 2.90, "dq75_score": 7.40}
+    ],
+    "golimumab_5yoy_top_dq75": [
+      {"chain": "Golimumab_VH", "span": "20-28", "core_9mer": "LSCAASGFI", "non_germline_aa": 1, "dq25_score": 4.60, "dq75_score": 7.90},
+      {"chain": "Golimumab_VL", "span": "23-31", "core_9mer": "CRASQSVYS", "non_germline_aa": 1, "dq25_score": 1.00, "dq75_score": 7.20},
+      {"chain": "Golimumab_VL", "span": "26-34", "core_9mer": "SQSVYSYLA", "non_germline_aa": 1, "dq25_score": 1.10, "dq75_score": 7.20},
+      {"chain": "Golimumab_VH", "span": "37-45", "core_9mer": "VRQAPGNGL", "non_germline_aa": 1, "dq25_score": 5.20, "dq75_score": 7.10},
+      {"chain": "Golimumab_VL", "span": "25-33", "core_9mer": "ASQSVYSYL", "non_germline_aa": 1, "dq25_score": 3.20, "dq75_score": 6.50}
+    ]
+  }
+}

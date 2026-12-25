@@ -1,0 +1,74 @@
+bespoke ontology (the kitchen) — Wave 13 Stage I Milestone 5 Release NOTICE
+Release Tag: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+License: Apache License, Version 2.0 (Engine, Kernels, Proofs, Verifiers & Documentation)
+
+1. Authorship & Non-Affiliated AI Tooling Provenance
+Sole legal author and copyright licensor:
+  - bespoke ontology (the kitchen) (https://bespokeontology.com)
+AI engineering models and tools used during visible :3081 co-engineering and verification:
+  - DeepSeek-V4.1-Flash-1214 (visible :3081 High-effort co-engineering & DeepSeek-ViT audit)
+  - Gemini (via Gemini CLI)
+Independent release by bespoke ontology (the kitchen); model/tool credits denote AI engineering tools used and do not imply affiliation with or endorsement by Google LLC or DeepSeek.
+
+2. Apache-2.0 Section 4(b) Modification & Upstream Attribution Notice
+Upstream model checkpoints remain strictly subject to their original licenses:
+  - deepseek-ai/DeepSeek-V4.1-Flash-1214: MIT License
+  - google/embeddinggemma-biomed: Google Health AI Developer Foundations (HAI-DEF) Terms
+    (Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms)
+  - google/cellgemma-e4b: Apache-2.0 / Google Health AI Developer Foundations (HAI-DEF) Terms
+    (Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms)
+  - Baidu ERNIE-5.5-Flash-Preview (benchmark reference shard): Apache-2.0 License
+
+Upstream Passive Quantum Memory Formal Lineage Attribution (Apache-2.0 Section 4):
+  Copyright 2026 The Passive Quantum Memory Authors
+  Licensed under the Apache License, Version 2.0.
+  Adapted from pmhayden/passive-quantum-memory (commit 469790f, leanprover/lean4:v4.35.0)
+  via official organization fork bespokeontology/passive-quantum-memory (branch stage-i-kvblk-v3-e8-kdl):
+    - Patrick Hayden, "Passive Quantum Memory," arXiv:2611.21749 (2026).
+    - S. Balasubramanian, M. Davydova, and T.-C. Lin, arXiv:2605.10943 (2026).
+  Apache-2.0 Section 4(b) Modification Notice:
+    bespoke ontology adapted the Challenge/Solution/Comparator trust-boundary pattern and
+    dressed subspace perturbation trap onto 8,192 B .kvblk v3 Box3D(b, l, a) Gosset E8 superpages,
+    SO(512) absorbed MLA gauge isometries, (1/delta)-Lipschitz MoE router top-k invariance,
+    Kolmogorov-Pushkin orthogonal innovation splits, Kirkwood-Dirac-Luders (KDL) Epistemic Sideband
+    Table (EST) non-commutative falsification & taint isolation (P_exec * P_taint = 0), and
+    64-bit D_8 coset bijective Engram E8-HiFi8 operators.
+
+3. Stage I-M4 Architecture Attribution (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl)
+  - 8,192 B .kvblk v3 KVBLKV03 Box3D(b, l, a) superpages: 0 B SWA on disk, --kvblk-v2 (114,496 B
+    DSV41KV1) fallback preserved, and 0 B immutable prefix mutation across 0444 evidence superpages.
+  - 15.00 MiB (15,728,640 B) P150A L1 KDL EST sideband: mutable FP16 beta_kdl log-bias and
+    rank-1 Luders deflation state with P_exec * P_taint = 0 (kdl_taint_exec_dot_max == 0.0).
+  - 6/6 Lean 4 + nanoda proofs: 12 shared definition kernel ASTs identical, 0 sorry, independent
+    Rust nanoda replay PASS, with Apache-2.0 attribution to The Passive Quantum Memory Authors.
+  - 42/42 mutation kills, Clopper-Pearson 95% all-pass LCB 0.931157, O3 == ASan byte-identical,
+    and 26/26 California gates CA-01..CA-21E under GEMINI.md v2.7.
+
+4. Stage I-M5 Architecture Attribution (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl)
+  - 14-repository 1:1 E8-RANS{4,3} GitHub fleet (12 new -e8-rans* repositories plus 2 synchronized
+    anchors): 6 DeepSeek + 6 clinical + 2 anchor = 14 active repositories, 5 legacy Wave 11 slugs
+    repointed, 6 Hugging Face hubs bound, 21 fleet endpoints, 0 legacy slug token leaks, 20 topics
+    per repository, 0 weight binaries on GitHub, and >=48 KB facility cards.
+  - Multi-silicon parity across Track 1 (5x MI50 + 3x Blackhole P150A + DDR4), Track 2 (Cloud TPU
+    Trillium v6e), and Track 3 (CUDA 13.0 SM90 / SM120 / SM121a): B = 4..8 Box3D batching,
+    103.26 GiB Engram-E8-HiFi8, 220.14 GiB TPU v6e-8 HBM with 0 DDR5 expert spills, 82.4025 GiB/GPU
+    CUDA TP4 all-GDDR7, 107.80 GiB/node Spark all-UMA, 4,608 B Warp32x2 SMEM, and 0 B PTX stack/local.
+  - 30-key flat receipt (stage_i_m5_wave13_1to1_github_fleet_receipt.json), 48/48 mutation kills,
+    Clopper-Pearson 95% all-pass LCB 0.939497, 5/5 Lean 4 + nanoda proofs (10 shared defs, 0 sorry),
+    29,792 B NIST FIPS 205 SLH-DSA-SHA2-256s seals on every repository, and 26/26 California gates
+    CA-01..CA-21E under GEMINI.md v2.7, with Apache-2.0 lineage for all bespoke ontology code.
+
+5. Cryptographic & Regulatory Scope Notice
+E_8 Gosset lattices are used strictly for deterministic sphere-packing weight compression.
+Manifest provenance signatures use stateless hash-based NIST FIPS 205 (SLH-DSA-SHA2-256s,
+29,792 B) with zero dependency on lattice cryptographic assumptions (FIPS 203/204).
+References to ISO/IEC 4879:2024 (ISO/IEC JTC 3), ICH M15, and FDA/ASME V&V 40 document
+terminology alignment and verification-mapping practices and do not constitute third-party
+certification or regulatory clearance.
+
+6. Neutral Open Research Reciprocity Notice (Non-Restrictive, Apache-2.0 Compatible)
+In the spirit of transparent high-assurance scientific metrology, organizations, clinical
+research teams, and hardware laboratories adopting or extending these zero-Gaussian
+kernels, Lean 4 proof boundaries, or statutory verification harnesses are invited to
+publish reproducible verification receipts, hardware parity logs, and attribution back
+to the open scientific community under compatible open-source terms.

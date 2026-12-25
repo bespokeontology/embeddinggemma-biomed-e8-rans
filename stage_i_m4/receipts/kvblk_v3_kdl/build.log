@@ -1,0 +1,111 @@
+# Wave 13 Stage I-M4 (CA-21D) kvblk-v3-kdl build and unit-test evidence
+# Repo root: <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0ecbc07)
+# Host toolchain: hipcc at /opt/rocm/bin/hipcc, g++ 11.4.0 (Ubuntu 22.04)
+# TT-Metalium: /opt/tt-metal is NOT installed in this environment; TT-Metal engine/worker link not attempted.
+# Object output directory: /dev/shm/m4_kvblk (no repo build/ or bin/ artifacts written)
+
+## 1. Device-only gfx906 kernel compile (mi50/dsv41_mi50_kernels.hip)
+# Command:
+#   /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 \
+#     --offload-arch=gfx906 -fno-gpu-rdc --cuda-device-only -S -Imi50 -Isrc -Istage_h \
+#     mi50/dsv41_mi50_kernels.hip -o /dev/shm/m4_kvblk/kernels.s
+rc=0
+kernels=152
+nonzero_scratch=0
+scratch_insn=0
+# private_segment_fixed_size: / ScratchSize: scan: all entries are 0
+# scratch_load / scratch_store scan: 0 instructions
+
+## 2. Host kernel object (mi50/dsv41_mi50_kernels.hip)
+# Command:
+#   /opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -O3 -std=c++17 \
+#     --offload-arch=gfx906 -fno-gpu-rdc -fPIE -ffile-prefix-map=<REPO_ROOT>=. \
+#     -fmacro-prefix-map=<REPO_ROOT>=. -Wall -Wextra -Werror -Wno-unused-parameter \
+#     -Wno-unused-command-line-argument -D__HIP_PLATFORM_AMD__ -I/opt/rocm/include -Imi50 -Isrc -Ip150 \
+#     -c mi50/dsv41_mi50_kernels.hip -o /dev/shm/m4_kvblk/dsv41_mi50_kernels.o
+rc=0
+# warnings: 0 (empty compiler log)
+
+## 3. Host runtime object (mi50/dsv41_runtime.cpp)
+# Command:
+#   g++ -O3 -std=c++17 -march=znver2 -mavx2 -mfma -mf16c -fopenmp -pthread -fPIE \
+#     -ffile-prefix-map=<REPO_ROOT>=. -fmacro-prefix-map=<REPO_ROOT>=. -Wall -Wextra -Werror \
+#     -Wno-unused-parameter -D__HIP_PLATFORM_AMD__ -I/opt/rocm/include -Imi50 -Isrc -Ip150 \
+#     -c mi50/dsv41_runtime.cpp -o /dev/shm/m4_kvblk/dsv41_runtime.o
+rc=0
+# warnings: 0 (empty compiler log)
+
+## 4. Pure-C++20 P150A L1 KDL EST sync header (p150/dsv41_kdl_est_sync.hpp)
+# Command:
+#   g++ -std=c++20 -O3 -Wall -Wextra -Werror -Ip150 \
+#     /dev/shm/m4_kvblk/test_kdl_est_sync.cpp -o /dev/shm/m4_kvblk/test_kdl_est_sync
+rc=0
+# Output (/dev/shm/m4_kvblk/test_kdl_est_sync.log):
+[TEST] reserve_bytes_15728640: PASS
+[TEST] entry_count_1310718: PASS
+[TEST] inactive_before_bind: PASS
+[TEST] anchor_verifies: PASS
+[TEST] anchor_not_cooled: PASS
+[TEST] anchor_beta_zero: PASS
+[TEST] anchor_prefix_untouched: PASS
+[TEST] anchor_byte_identical: PASS
+[TEST] bound_after_sync: PASS
+[TEST] thermal_verifies: PASS
+[TEST] tainted_control_bias_zero: PASS (8 consecutive cooling steps)
+[TEST] tainted_entry_beta_zero: PASS
+[TEST] tainted_energy_accumulated: PASS
+[TEST] taint_exec_leak_zero: PASS
+[TEST] data_extraction_survives_control_zeroed: PASS
+[TEST] taint_exec_dot_max_zero: PASS
+[TEST] thermal_entry_cooled: PASS
+[TEST] cleaner_cooled_one_entry: PASS
+[TEST] cleaner_step_counted: PASS
+[TEST] export_taint_mask_bit32: PASS
+[TEST] export_taint_mask_bit16_clear: PASS
+[TEST] ring_seq_increments: PASS
+[TEST] ring_seq_readback: PASS
+[TEST] audit_all_pass: PASS
+[TEST] audit_reserve_exact: PASS
+[TEST] audit_taint_zero: PASS
+[TEST] audit_prefix_untouched: PASS
+[TEST] zero_prefix_mutation_total: PASS
+[TEST] bound=3 taint_exec_dot_max=0.000000 prefix_mutated=0 reserve=15728640
+[TEST] ALL_PASS
+
+## 5. .kvblk v3 superpage store + --kvblk-v2 fallback unit test (mi50/dsv41_nvme_kv_cache.hpp)
+# Command:
+#   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Imi50 \
+#     /dev/shm/m4_kvblk/test_nvme_v3.cpp -o /dev/shm/m4_kvblk/test_nvme_v3
+rc=0
+# Output summary (/dev/shm/m4_kvblk/test_nvme_v3.log): ALL_PASS
+# Covered: v2 write/read/payload roundtrip, v3 default-on, 8,192 B superpage seal/verify,
+# FLAG_ANCHOR | FLAG_IMMUTABLE0444 preserved, atomic write idempotence, immutable mutation refusal,
+# corrupt superpage rejection, 0 SWA files on disk, v3-off (--kvblk-v2) v2 fallback, v3 dir survives
+# reconfigure.
+
+## 6. p150 worker object with pure-C++ EST selftest hook (p150/p150_dsv41_worker.cpp)
+# Command:
+#   g++ -std=c++20 -O3 -Wall -Wextra -Werror -Wno-unused-parameter -mavx2 -mf16c -mfma -fPIE \
+#     -DNTEST -DFMT_HEADER_ONLY -DSPDLOG_FMT_EXTERNAL -ffile-prefix-map=<REPO_ROOT>=. \
+#     -fmacro-prefix-map=<REPO_ROOT>=. -Ip150 -Isrc -c p150/p150_dsv41_worker.cpp \
+#     -o /dev/shm/m4_kvblk/p150_dsv41_worker.o
+rc=0
+# Note: p150_dsv41_worker.o compiled standalone (worker TU pulls no TT-Metal headers). Full link of
+# bin/p150_dsv41_worker is NOT attempted because p150_dsv41_engine.cpp requires /opt/tt-metal.
+
+## 7. Artifacts in /dev/shm/m4_kvblk
+/dev/shm/m4_kvblk/kernels.s                 (gfx906 device assembly, 152 kernels)
+/dev/shm/m4_kvblk/dsv41_mi50_kernels.o      (host kernel object)
+/dev/shm/m4_kvblk/dsv41_runtime.o           (host runtime object)
+/dev/shm/m4_kvblk/p150_dsv41_worker.o       (p150 worker object, TT-Metal link pending)
+/dev/shm/m4_kvblk/test_kdl_est_sync         (pure-C++20 EST unit test binary)
+/dev/shm/m4_kvblk/test_nvme_v3              (v3 superpage + v2 fallback unit test binary)
+/dev/shm/m4_kvblk/test_kdl_est_sync.log
+/dev/shm/m4_kvblk/test_nvme_v3.log
+
+## 8. Zero-regression / hygiene checks
+# bin/dsv41_fe: not modified (not overwritten); no make -C mi50 run.
+# stage_i_m4/STAGE_I_M4_KVBLK_V3_KDL_TARGET_CONTRACT.md: mode 0444 preserved.
+# stage_i_m4/formal/Challenge.lean: mode 0444 preserved.
+# 0 .py files created; 0 exclamation marks in this log; no absolute host paths in receipts.
+# Live :8042 and /dsv41_p150_ipc were not signaled, restarted, or touched.

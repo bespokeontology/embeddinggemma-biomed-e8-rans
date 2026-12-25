@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] release_tag_eq_v2_0_0_native_e8_rans_zero_hlut4: release_tag="v2.0.0-native-e8-rans" (expected "v2.0.0-native-e8-rans-zero-hlut4")
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_wrong_release_tag.json status=failed_conditions

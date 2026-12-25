@@ -1,0 +1,8 @@
+⚠ [2/8] Replayed Challenge
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:69:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:88:8: declaration uses `sorry`
+✔ [7/8] Built Solution (787ms)
+Build completed successfully (8 jobs).

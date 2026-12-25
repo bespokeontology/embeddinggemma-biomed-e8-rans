@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_readable: cannot open receipt file: /tmp/verifier_h2_work/fixtures/does_not_exist.json
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/does_not_exist.json status=unreadable_file

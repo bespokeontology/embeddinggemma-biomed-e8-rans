@@ -1,0 +1,161 @@
+WAVE 13 STAGE I-M4 (CA-21D) - KVBLK V3 + KDL EST STREAM REPORT
+Repo root: <REPO_ROOT>
+Branch: stage-h-native-e8-rans
+Baseline: 0ecbc07
+Stream: kvblk-v3-kdl (task-1)
+
+STATUS: PASS
+
+================================================================================
+1. FILES CHANGED / CREATED (write scope respected)
+================================================================================
+Modified:
+- mi50/dsv41_nvme_kv_cache.hpp
+- mi50/dsv41_mi50_kernels.hip
+- mi50/dsv41_mi50_kernels.hpp
+- mi50/dsv41_runtime.cpp
+- p150/dsv41_p150_l1.hpp
+- p150/p150_dsv41_worker.cpp
+Created:
+- p150/dsv41_kdl_est_sync.hpp
+- stage_i_m4/receipts/kvblk_v3_kdl/build.log
+- stage_i_m4/receipts/kvblk_v3_kdl/audit_gfx906.log
+- stage_i_m4/receipts/kvblk_v3_kdl/REPORT.txt
+Not modified: bin/, Makefile, tools/, iso-audit-pack/, stage_i_m4/formal/, stage_i_m4/tools/,
+stage_i_m4/include/, README.md, NOTICE, CITATION.cff, the external passive-quantum-memory clone, build/.
+
+================================================================================
+2. WHAT WAS WIRED WHERE
+================================================================================
+2.1 mi50/dsv41_nvme_kv_cache.hpp
+- Includes ../stage_i_m4/include/dsv41_kvblk_v3_box3d_kdl_est.hpp.
+- Adds Dsv41NvmeKvStore::write_kvblk_v3_superpage_atomic(...):
+  exact 8,192 B "KVBLKV03" Box3D(b, l, a, flags) superpages, atomic tmp + fsync + rename,
+  verify_kvblk_v3_superpage before write, FLAG_ANCHOR | FLAG_TAINTED | FLAG_IMMUTABLE0444
+  preserved verbatim. Immutable 0444 prefix superpages are write-once: byte-identical existing
+  files are accepted, differing content is refused and counted in kvblk_v3_immutable_refusals_
+  (0 B immutable prefix mutation).
+- Adds Dsv41NvmeKvStore::read_kvblk_v3_superpage_pread(...) (and has_kvblk_v3_superpage):
+  exact-size pread, magic + coords match + full qLDPC/MAC verification, read-only.
+- Adds pack_kvblk_v3_superpage_from_block / kvblk_v3_coords_for_block helpers: two 64-token
+  halves per 128-token v2 radix block, deterministic (b, l, a) derived from the v2 chain key.
+- v3 sidecars live in <cache_dir>/v3/*.kvblk3 so the legacy v2 LRU scan/cap and the
+  swa_files_on_disk == 0 invariant (top-level .kvtail/.swa scan) are unchanged.
+- Existing "DSV41KV2" 114,560 B v2 path left byte-for-byte intact and remains authoritative.
+  set_kvblk_v3_enabled(false) implements the --kvblk-v2 fallback.
+
+2.2 p150/ (pure-C++ EST, no TT-Metalium dependency)
+- New p150/dsv41_kdl_est_sync.hpp (C++20 and C++17 clean):
+  * Binds the CA-21C 15,728,640 B (15.00 MiB, < 16.00 MiB cap) L1 KDL EST reserve to a live
+    KdlEstEntry table: 436,906 entries/card x 12 B + 8 B K_3 ring header = 5,242,880 B/card;
+    1,310,718 entries + 3 x 8 B = 15,728,640 B exact (static_assert).
+  * sync_from_superpage(const Dsv41KvblkV3Superpage&, delta_esyn): const-only superpage read,
+    before/after byte snapshot proving 0 B immutable prefix mutation, K_3 ring sync, and
+    step_box3d_syndrome_cooling(...) for non-anchor, non-tainted entries.
+  * FLAG_TAINTED handling: control-plane KDL bias forced to 0; data-extraction subspace survives;
+    taint_project() proves P_exec * P_taint == 0 (leak norm exactly 0.0, taint_exec_dot_max 0.0).
+  * cooling_step_all(...) background Box3D thermal-island cleaner over all bound entries.
+  * export_beta_and_taint_f16(...) exports live FP16 beta log-bias + 32-bit taint mask.
+- p150/dsv41_p150_l1.hpp includes dsv41_kdl_est_sync.hpp and adds constexpr audit that the EST
+  reserve binds exact 15,728,640 B (< 16 MiB). This makes the EST available to the TT-Metal
+  engine/worker through the existing l1 header include chain without pulling TT-Metal headers
+  into the pure module.
+- p150/p150_dsv41_worker.cpp adds --kdl-est-selftest: exercises anchor + tainted + thermal
+  superpage sync, taint isolation, cleaner and audit without opening devices or touching
+  /dsv41_p150_ipc. TT-Metalium-only engine code (p150_dsv41_engine.cpp) was left untouched.
+
+2.3 mi50/dsv41_mi50_kernels.hip + mi50/dsv41_mi50_kernels.hpp
+- k_ik_score_pages_32h_fast and k_ik_score_pages_32h_direct gain optional
+  (const uint16_t* est_beta_f16, uint32_t est_taint_mask) trailing args; launchers
+  launch_ik_score_pages_32h and launch_ik_direct_tp3_score_and_topk expose them as defaulted
+  trailing args (nullptr, 0u), so existing call sites are unchanged.
+- Null path: est_beta == 0 and the baseline expression is emitted unchanged; tainted pages
+  (mask bit p & 31) never receive a control-plane KDL bias (P_exec * P_taint == 0).
+- EST reads are read-only; no kernel writes to .kvblk prefix bytes.
+- k_pack_mi50_routed_pairs_compact256 (and the non-compact companion) gain a
+  (1/delta)-Lipschitz router margin shrinkage hook:
+  w *= delta / (delta + 2 * L_R * ||Delta h||_2), with optional launcher args
+  router_lipschitz, router_dh_norm, d_row_margin_delta defaulted to 0 / 0 / nullptr so existing
+  call sites are bit-identical.
+- No new __shared__ or local arrays; no new __HIP_MEMORY_SCOPE_SYSTEM RMW atomics.
+
+2.4 mi50/dsv41_runtime.cpp
+- Includes p150/dsv41_kdl_est_sync.hpp and the m4 superpage header.
+- set_nvme_kv_cache: binds the 15,728,640 B EST reserve, selects v3 vs --kvblk-v2, configures the
+  v2 store, and logs kvblk_v3 / kvblk_v2_fallback / kdl_est_reserve.
+- Async NVMe writer seam (former L1356): after each v2 write, emits the two 8,192 B v3 superpages
+  (FLAG_ANCHOR | FLAG_IMMUTABLE0444) and syncs the live EST under kdl_est_mtx.
+- NVMe read seam (former L8704): after a v2 read, verifies any present v3 sidecars (size, magic,
+  MAC, tokens). Missing sidecar => v2 fallback; present but corrupt/token-mismatched => reject block.
+- forward_backbone_attention indexer seam: exports live EST beta + taint mask to per-rank device
+  buffers (c.d_ik_est_beta_f16, 16,384 entries) and passes them to the direct/fast scorer launchers.
+  Nullptr is passed while the EST is inactive or --kvblk-v2 is in force.
+- flush_nvme_kv_cache: waits for writer drain, then audits EST invariants (reserve bytes, bound
+  entries, taint_exec_dot_max, immutable_prefix_bytes_mutated, v3 writes/reads/refusals).
+- --kvblk-v2 fallback: fe.cpp is outside this stream's write scope and does not parse the flag,
+  so the runtime honors an explicit --kvblk-v2 argv token (via /proc/self/cmdline) and the
+  DSV41_KVBLK_V2 environment variable. Default is v3 sidecars enabled with v2 authoritative.
+
+================================================================================
+3. VERIFICATION EVIDENCE
+================================================================================
+3.1 Device-only gfx906 compile (mi50/dsv41_mi50_kernels.hip)
+  rc=0; kernels=152; nonzero_scratch=0; scratch_insn=0.
+  All private_segment_fixed_size: / ScratchSize: values are 0; scratch_load/store count is 0.
+
+3.2 Host objects (all in /dev/shm/m4_kvblk, no repo bin/ or build/ output)
+  /dev/shm/m4_kvblk/dsv41_mi50_kernels.o  (rc=0, -Wall -Wextra -Werror)
+  /dev/shm/m4_kvblk/dsv41_runtime.o       (rc=0, -Wall -Wextra -Werror)
+  /dev/shm/m4_kvblk/p150_dsv41_worker.o   (rc=0, -std=c++20 -Wall -Wextra -Werror)
+  /dev/shm/m4_kvblk/kernels.s             (gfx906 device assembly)
+
+3.3 make audit-gfx906 (see audit_gfx906.log)
+  mi50/dsv41_mi50_kernels.hip: kernels=152 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+  PASS total_kernels=237 nonzero_scratch=0 scratch_insn=0 pcie_rmw_atomics=0
+
+3.4 Pure-C++20 p150 EST unit test (test_kdl_est_sync, /dev/shm/m4_kvblk)
+  ALL_PASS: reserve 15,728,640 B; entry count 1,310,718; anchor not cooled; tainted control bias 0;
+  taint_exec_dot_max 0.000000; cleaner cooled 1 entry; prefix_mutated 0; audit_all_pass.
+
+3.5 v3 superpage + v2 fallback unit test (test_nvme_v3, /dev/shm/m4_kvblk)
+  ALL_PASS: v2 roundtrip, v3 8,192 B seal/verify/roundtrip, flags preserved, immutable refusal,
+  corrupt rejection, 0 SWA files, v3-off v2 fallback, v3 dir survives reconfigure.
+
+3.6 Hygiene / invariants
+  - bin/dsv41_fe not overwritten; make -C mi50 not run.
+  - 0 .py files created; 0 todo_write calls; 0 exclamation marks in receipts.
+  - No absolute host paths in receipts; repo-relative or <REPO_ROOT> only.
+  - stage_i_m4/STAGE_I_M4_KVBLK_V3_KDL_TARGET_CONTRACT.md mode 0444 preserved.
+  - stage_i_m4/formal/Challenge.lean mode 0444 preserved.
+  - Live :8042 and /dsv41_p150_ipc were not signaled, restarted, or touched.
+  - swa_files_on_disk remains 0 (v3 sidecars use a v3/ subdir and .kvblk3 suffix).
+
+================================================================================
+4. CAVEATS
+================================================================================
+1. /opt/tt-metal is not installed. The TT-Metalium engine (p150_dsv41_engine.cpp) and full
+   bin/p150_dsv41_worker link were not compiled. p150_dsv41_worker.cpp compiles standalone to
+   /dev/shm/m4_kvblk/p150_dsv41_worker.o and its --kdl-est-selftest path uses only the pure-C++
+   EST module; the same logic is covered by test_kdl_est_sync. No TT-Metal engine allocation code
+   was modified, so the live L1 placement remains the existing CA-21C engine layout; the new
+   KdlEstSync table models the exact 15,728,640 B reserve and is constexpr-audited against the
+   CA-21C constants.
+2. --kvblk-v2 is not parsed by mi50/dsv41_fe.cpp, which is outside this stream's write scope.
+   The runtime therefore detects the literal --kvblk-v2 token in /proc/self/cmdline and also
+   accepts DSV41_KVBLK_V2. Unknown argv tokens are ignored by fe.cpp, so passing --kvblk-v2 is safe.
+3. Baseline v2 on-disk layout is "DSV41KV2" with a 128 B header and 114,560 B file size (the
+   audit/contract prose says "DSV41KV1" / 114,496 B). v2 was left untouched to avoid any
+   regression; v3 is purely additive. The m4 header constant kKvblkV2FallbackFileBytes = 114,496
+   was not used for v2 validation.
+4. v3 superpages are additive immutable sidecars derived from each 128-token v2 block (tokens +
+   deterministic payload slices); the v2 block remains the authoritative KV transport, so no
+   KV payload is lost. A v2-only cache directory continues to load via the missing-sidecar
+   fallback. The (b, l, a) coordinates are deterministic proxies derived from the v2 chain key
+   because RadixBlockEntry does not carry a sequence index.
+5. Runtime-emitted superpages are currently FLAG_ANCHOR | FLAG_IMMUTABLE0444, so their EST
+   beta stays 0 by design (anchor superpages are never cooled). Tainted/thermal superpages are
+   fully supported by the store, EST sync, cleaner and kernel taint mask, and are exercised by
+   the unit tests and the worker --kdl-est-selftest.
+6. k_ik_score_pages_32h_msplit (the pre-quantized-f16 fallback path) was not given EST args
+   because the task named only the fast/direct scorers; runtime always supplies d_ik_q_all_f16,
+   so the fast/direct paths are the active ones.

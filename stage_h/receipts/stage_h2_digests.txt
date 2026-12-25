@@ -1,0 +1,26 @@
+STAGE H2 / v2.0.0-native-e8-rans-zero-hlut4 - FINAL DELIVERABLE DIGESTS
+FNV1A64           SHA-256                                                           BYTES      PATH
+--------------------------------------------------------------------------------------------------------------------------------------------
+f230347393ba80f8  cf72605fb7455776e11a296d46dcbb410381457d2b176bde651bd30757783d4a        796  iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json
+511e4909a2820038  c08c8a68ecaa1d9d2f7cb01b3c805f8df4366f269a90b6aa104b8cb4a2d7cfa3    2592983  iso-audit-pack/artifacts/stage_h2_dsv41_zero_hlut4_telemetry.png
+97b3e1cdf9cbb561  0d28f0884146cbcf705490705ff9486ca0bb262055e6f5c9dbe7766c96a3ca76       6097  iso-audit-pack/artifacts/stage_h2_sb942_provenance_plate.svg
+6e5d1cff40fb7d4a  7c6d1f935e98975d3ae9712a113fe5342578ae4cfa2cc36358b400f32f2d4755      65865  stage_h/cards/STAGE_H2_HF_DSV41_E8_RANS4_README.md
+359034ae8f8e9a62  d103b28e55bbc132bb6fa1f7a8cb59b99f9cbee3f896db2a1f7ae6e298c63242      65986  stage_h/cards/STAGE_H2_HF_DSV41_E8_RANS3_README.md
+50f474725c5262ba  e9f6f06aa65a7fdec4fe8f0685d068ca9da4fb2f147080c622321c19f36edf30      64631  stage_h/cards/STAGE_H2_GH_DSV41_E8_RANS_README.md
+15862bc35c80dfb0  b00801b70580221c561cc08d2c33f4cbfb0e3979715b8deab553e53c20781623      63364  stage_h/cards/STAGE_H2_GH_DSV41_TPU_README.md
+0f948504ad94a09e  d47849ca4f68a6a42f5c03fe461ac6b54c999279fb6867824793ce1cb667c195      63577  stage_h/cards/STAGE_H2_GH_DSV41_CUDA_SPARK_README.md
+cdef79a05da544c8  d103c18f52dac72e524037b77303a7c1296ca4392b0d3adaed7b4e824effc0e6      64205  stage_h/cards/STAGE_H2_GH_BIOMED_TPU_README.md
+ae534efcf935b0e3  713cd031ca1f67d68f3291703ac602af2a8de0cc054b01b5c4051239e83215ad      64114  stage_h/cards/STAGE_H2_GH_BIOMED_CUDA_SPARK_README.md
+7d24b9b1d007fbb9  f34c3fb8d4f2071209ec1cfc2c3f303ce212d9dc0b9cf3f03172f1d5483e082b      63219  stage_h/cards/STAGE_H2_GH_CELLGEMMA_TPU_README.md
+fd532783b159c7f6  a874422b7d1169ae12531a97b5040bde89cb2da68309fa8d1c1e3db057c961de      69265  stage_h/cards/STAGE_H2_GH_AS_UVEITIS_README.md
+d56ab91662adb0df  134b0447a0934f479ffbccd9e2385426d7768bb5b8c4c0eddb296a1ea2d34025      60992  stage_h/stage_h2_dsv41_stream_receipt_aggregator.cpp
+d265ec4df1922af6  7b25ed8d85149ccefa4fe02ef35adba72be2f5578e058e691f972f5dee36c015     186376  stage_h/stage_h2_dsv41_facility_card_emitter.cpp
+2d3279e70680b699  04b388ff3006b0485868b7582116cda136c2dec711e462b7b251a48c936ebd00     114207  stage_h/stage_h2_dsv41_telemetry_png_emitter.cpp
+f699e7df37d6397c  a58f4baec4373b2bc9b9cd98209aacfd463a41a8b56b3bc29ef0d967cd30ad86      85686  tools/california_statutory_verifier.cpp
+e76a5239398f396c  03d7c8e9f0ffa214e3e7f0200588c231a5ab6d110329fc8b89c564bff40f2c5d     369232  bin/california_statutory_verifier
+a8d804f9cf9de40c  5f4d46f6712450ea2401675ea3080886616d5d2d37350ebaee3387190a2dd581   15850728  bin/california_statutory_verifier_asan
+d92a61dcc940c56b  bf2fd3dd60ffbab60ac2c40d7097ce9481a758ec6ce4f4413d5b17d5b4d65841     162280  bin/stage_h2_dsv41_stream_receipt_aggregator
+e256ab0676a2d431  e909a202588ecfe2fcf86772f42d8a9f9b7fed68d7d4a8106f9adba0d6cc3470        409  stage_h/receipts/stage_h2_live_health_8042.json
+480d27a0bab327ea  f06fea48f6d4c7a71721bc60409ce7b3ad644e8cfadbbca622f09ac1a82309ac        853  stage_h/receipts/stage_h2_cuda_warp32_host_o3.json
+480d27a0bab327ea  f06fea48f6d4c7a71721bc60409ce7b3ad644e8cfadbbca622f09ac1a82309ac        853  stage_h/receipts/stage_h2_cuda_warp32_host_asan.json
+9bb33b182866e431  150f31c5305aac8c8c3c15187f6e33f357080cff5c92238dfbea04db0b0081c7       1250  stage_h/receipts/stage_h2_audit_gfx906.log

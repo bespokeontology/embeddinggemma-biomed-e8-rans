@@ -1,0 +1,18 @@
+{
+  "schema": "bespoke-ontology.wave11-dhf-replay.v1",
+  "release_tag": "v1.2.0-wave11-applied-ontology",
+  "total_lines": 380,
+  "total_bytes": 8375551,
+  "turns_observed": 2,
+  "turns_completed": 2,
+  "steps": 46,
+  "reasoning_blocks": 46,
+  "reasoning_stream_events": 46,
+  "tool_calls": 93,
+  "peak_context_tokens": 346120,
+  "cumulative_tokens": 7627762,
+  "total_output_tokens": 88492,
+  "compactions": 0,
+  "session_jsonl_sha512": "3faf8cb86b638ac2112e0f9a7fe51a3e8a49be73c2f896620e1881d7de53f90317e1712c524651b032d4e67c512180c35ef9112e9e16ea8c5b2fa3c6dc73c59c",
+  "replay_md_sha512": "8a51fc07e7e03d234fe81f82610439f06718e69c9621a30ad70933d111ca4e9dd07d492ca93b944255ce9d10f10f29afe360724939398902c23bfc1a796a21f4"
+}

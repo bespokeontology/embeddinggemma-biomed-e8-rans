@@ -1,0 +1,3 @@
+[CA-H2-STAGE-FAIL] all_values_flat_scalars: nested_or_null=[p150a_m1_ms] (all 25 values must be flat scalars)
+[CA-H2-STAGE-FAIL] p150a_m1_ms_gt_0_and_le_5: p150a_m1_ms=not-a-number (expected 0 < ms <= 5.0)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_nested_p150a_m1_ms.json status=failed_conditions

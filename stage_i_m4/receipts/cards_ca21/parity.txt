@@ -1,0 +1,35 @@
+O3 == ASan/UBSan BYTE-IDENTITY AND BACKWARD-COMPATIBILITY PARITY (Stage I-M4 CA-21D)
+Generated: 2026-12-25 (America/New_York)
+
+BUILDS (both exit 0, 0-byte stderr; logs in build_o3.txt and build_asan.txt):
+  O3:   /dev/shm/ca_verifier_m4/ca_verifier_m4_o3   sha256=51959bab6ab1f88ab29d32a5cb4136827ca0cb49be5c45e6a5345ccfbe3bbe0e
+  ASan: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan sha256=a20c793bd59fe83f8ecbd4bbc9f7400694ec9eb6915666561f75aa977f6edceb
+  Baseline O3 (pre-change source, byte-identical to tracked bin/california_statutory_verifier):
+        /dev/shm/ca_verifier_m4/baseline_o3 sha256=10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+  Source sha256=7b9b08232e6ddbda656c57a0767d3c4039eb6c297666e9e18967a35552ed93f8
+  ASan runs executed under ulimit -s 8192.
+
+REAL COMBINED RUN (all existing receipts + --stage-i-m4-receipt; --require-dhf-zip):
+  O3:   exit=0 stderr_bytes=0 gates=25/25
+  ASan: exit=0 stderr_bytes=0 gates=25/25
+  stdout sha256 O3=fff6cb40e33286b3477b87fe3c71cfda9416ea84db11dcb296e2fca34e4e6b73
+  stdout sha256 ASan=fff6cb40e33286b3477b87fe3c71cfda9416ea84db11dcb296e2fca34e4e6b73
+  JSON   sha256 O3=4b31e1e14d322a622117209e254fb15a8feb2e1bf1374081d31ac4cfe1eac0ee
+  JSON   sha256 ASan=4b31e1e14d322a622117209e254fb15a8feb2e1bf1374081d31ac4cfe1eac0ee
+  cmp -s stdout: IDENTICAL
+  cmp -s JSON:   IDENTICAL
+  M4 gate: 34/34 checks, 28 top-level keys, stage_i_m4_gate_passed=true, crosswalk_count=23
+
+BACKWARD-COMPAT RUN (existing receipts only; --stage-i-m4-receipt omitted):
+  baseline: exit=0 stderr_bytes=0 gates=24/24
+  new O3:   exit=0 stderr_bytes=0 gates=24/24
+  new ASan: exit=0 stderr_bytes=0 gates=24/24
+  baseline vs new O3 stdout:   IDENTICAL
+  baseline vs new O3 JSON:     IDENTICAL
+  baseline vs new ASan stdout: IDENTICAL
+  baseline vs new ASan JSON:   IDENTICAL
+
+NEGATIVE CONTROLS (12 tampered receipts, all rejected with exit 1, gate FAIL, JSON overall_pass=false):
+  O3:   12/12 rejected (controls_matrix.tsv, controls_run.log)
+  ASan: 12/12 rejected (controls_matrix_asan.tsv, controls_run_asan.log)
+  Zero AddressSanitizer, UBSan, or LeakSanitizer findings; 0-byte stderr on every run.

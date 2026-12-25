@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BespokeOntology.StageIM5.e8_rans4_rans3_shared_coset_scale_halving",
+    "BespokeOntology.StageIM5.warp32x2_wave64_rans64_lane_bijection",
+    "BespokeOntology.StageIM5.fleet_12repo_1to1_bijection",
+    "BespokeOntology.StageIM5.tpu_v6e8_e8_rans3_all_hbm_zero_spill",
+    "BespokeOntology.StageIM5.blackwell_tp4_and_spark3_all_memory_residency"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

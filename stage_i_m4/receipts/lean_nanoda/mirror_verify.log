@@ -1,0 +1,39 @@
+# Wave 13 / Stage I-M4 (CA-21D) lean-nanoda mirror verification evidence
+# location: <PASSIVE_QM>/stage_i_m4
+# branch: stage-i-kvblk-v3-e8-kdl
+# mirror commit: 838b2803237be736070c9ca341387d5c62379ff2
+# main: 469790f90a50bb90cfce071cd5f0fd2e1e9beaf5
+# command: lake build Challenge Solution comparator
+# exit code: 0
+# sanitized: repository paths replaced with <REPO_ROOT> / <PASSIVE_QM>
+⚠ [1271/1313] Replayed Challenge
+warning: Challenge.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:95:8: declaration uses `sorry`
+warning: Challenge.lean:109:8: declaration uses `sorry`
+warning: Challenge.lean:124:8: declaration uses `sorry`
+warning: Challenge.lean:141:8: declaration uses `sorry`
+warning: Challenge.lean:152:8: declaration uses `sorry`
+⚠ [1312/1313] Replayed Solution
+warning: Solution.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1313 jobs).
+
+# command: lake env .lake/build/bin/comparator --nanoda <NANODA_BIN> --solution Solution.lean
+# exit code: 0
+[COMPARATOR] 12/12 shared definition kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.StageI.mla_so512_inner_product_isometry | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.e8_voronoi_dressed_perturbation_trap | axioms=[Classical.choice]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.voronoi_lipschitz_router_topk_invariance | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.kdl_luders_noncommutative_falsification_and_taint_orthogonality | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.kolmogorov_orthogonal_pythagorean_split | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.engram_e8_d8_coset_bijection_and_fp8_operator_bound | axioms=[]
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens; Challenge.lean carries 6 specification sorry stubs)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

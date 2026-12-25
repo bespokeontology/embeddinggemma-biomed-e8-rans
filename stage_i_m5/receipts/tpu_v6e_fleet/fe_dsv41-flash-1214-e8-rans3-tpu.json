@@ -1,0 +1,94 @@
+{
+  "box3d": {
+    "b_max": 8,
+    "b_min": 4,
+    "batch_size": 8,
+    "leases": 4096,
+    "page_tokens": 256,
+    "pages": 4096,
+    "tokens": 1048576,
+    "verdict": {
+      "batch_size": 8,
+      "cross_slot_overlaps": 0,
+      "full_window_cover": true,
+      "leases": 4096,
+      "page_tokens": 256,
+      "pages": 4096,
+      "slot_balance": 0,
+      "slot_page_counts": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "status": "PASS",
+      "tokens": 1048576,
+      "ulp_drift_vs_b1": 0
+    }
+  },
+  "checks": {
+    "box3d_leases": true,
+    "core_self_test": true,
+    "engram_hifi8_gather": true,
+    "kvblk_v3_kdl_est": true,
+    "model_self_test": true,
+    "readme_min_bytes_gate": 48000,
+    "zero_weight_binaries": true
+  },
+  "engine": "dsv41-tpu-v6e-e8-rans-box3d-pallas",
+  "engram_hifi8": {
+    "delta_gib": 85.57,
+    "gather_bit_exact": true,
+    "gathered_rows": 16,
+    "gib": 103.26,
+    "gib_exact": 103.272,
+    "neg0_leaks": 0,
+    "prior_gib": 188.83,
+    "row_bytes": 280,
+    "rows_total": 396026528,
+    "total_bytes": 110887427840
+  },
+  "hardware_execution": "host-cpu-structural-fp64",
+  "jax_available": false,
+  "kvblk_v3": {
+    "box3d": [
+      8,
+      8,
+      1
+    ],
+    "immutable_prefix_mutation_bytes": 0,
+    "kdl_est_orthogonal": true,
+    "magic": "KVBLKV03",
+    "pexec_ptaint_max_abs": 0.0,
+    "superpage_bytes": 8192,
+    "swa_disk_writes": 0
+  },
+  "model": "dsv41",
+  "model_binding": {
+    "effective_bpw": 3.11771,
+    "hub": "kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS3",
+    "license": "MIT (upstream weights); Apache-2.0 (this repository)",
+    "notebook": "notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb",
+    "tree_slug": "bespokeontology/dsv41-flash-1214-e8-rans3-tpu"
+  },
+  "model_checks": {
+    "box3d_selected_batch": true,
+    "experts_15744": true,
+    "tier_residency": true
+  },
+  "mxu_tile_v6e": [
+    256,
+    256
+  ],
+  "receipt_id": "stage_i_m5_tpu_v6e_fe_dsv41_rans3",
+  "receipt_sha256": "88b0a5f11b1ab1a6a5ffa5902019dee229357433a0d504df578483f814f30657",
+  "release_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "status": "PASS",
+  "tier": "rans3",
+  "track": "Track 2 Cloud TPU Trillium v6e (Pallas Mosaic 128 MiB VMEM + 3-Click Colab)",
+  "vmem_budget_mib": 128
+}

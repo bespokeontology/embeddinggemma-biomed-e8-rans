@@ -1,0 +1,23 @@
+{
+  "receipt_id": "stage_i_m5_tpu_v6e_engram_hifi8_ddr5_gather_self_test",
+  "release_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "engine": "dsv41-engram-e8-hifi8-ddr5-gather",
+  "row_bytes": 280,
+  "rows_total": 396026528,
+  "total_bytes": 110887427840,
+  "engram_hifi8_gib": 103.26,
+  "engram_hifi8_gib_exact": 103.2720,
+  "delta_gib": 85.57,
+  "avx512_compiled": true,
+  "avx512_runtime": false,
+  "active_path": "scalar",
+  "constants_ok": true,
+  "fixtures_ok": true,
+  "rows_verified": 64,
+  "rows_bit_exact_vs_scalar": 64,
+  "neg0_leaks": 0,
+  "gather_bit_exact": true,
+  "gather_fnv1a64": "b06338b12d22b551",
+  "scalar_fnv1a64": "b06338b12d22b551",
+  "status": "PASS"
+}

@@ -1,0 +1,95 @@
+STAGE I-M4 (CA-21D) STATUTORY VERIFIER - EXACT COMMANDS AND RESULTS
+Repo root: <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0ecbc07)
+Test binaries: /dev/shm/ca_verifier_m4/ (bin/california_statutory_verifier NOT overwritten)
+All commands below run from <REPO_ROOT>. Zero Python.
+
+EXISTING RECEIPT SET (used by baseline, backward-compat, and real runs):
+  --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+  --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json
+  --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-joint-m2-m2b-m3-sanitized.zip --require-dhf-zip
+  --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json
+  --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json
+  --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json
+  --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json
+  --stage-i-m2-receipt iso-audit-pack/receipts/stage_i_m2_engram_sdma_receipt.json
+  --stage-i-m2b-receipt iso-audit-pack/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json
+  --stage-i-m3-receipt iso-audit-pack/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json
+M4 receipt for the real run:
+  --stage-i-m4-receipt iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json
+
+0. PRE-CHANGE BASELINE CAPTURE (before editing tools/california_statutory_verifier.cpp)
+   git show HEAD:tools/california_statutory_verifier.cpp > /dev/shm/ca_verifier_m4/baseline_source.cpp
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m4/baseline_o3 -lz
+   exit=0, stderr_bytes=0
+   sha256(baseline_o3) = 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+   sha256(bin/california_statutory_verifier) = 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+   (pre-change source sha256 = 9a93801f821739bfb57744a3a01e3fa91d16f4fa5ba18117833481baf726ddec)
+
+1. O3 BUILD (new source; log in build_o3.txt)
+   g++ -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m4/ca_verifier_m4_o3 -lz
+   exit=0, stderr_bytes=0
+   sha256 = 51959bab6ab1f88ab29d32a5cb4136827ca0cb49be5c45e6a5345ccfbe3bbe0e
+   source_sha256 = 7b9b08232e6ddbda656c57a0767d3c4039eb6c297666e9e18967a35552ed93f8
+
+2. ASAN/UBSAN BUILD (new source; log in build_asan.txt)
+   g++ -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined \
+       -fno-sanitize-recover=all -Wall -Wextra -Werror -Wno-unused-parameter \
+       -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie \
+       -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread \
+       tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m4/ca_verifier_m4_asan -lz
+   exit=0, stderr_bytes=0
+   sha256 = a20c793bd59fe83f8ecbd4bbc9f7400694ec9eb6915666561f75aa977f6edceb
+   All ASan runs executed under: ulimit -s 8192
+
+3. REAL COMBINED RUN (25 gates; existing receipts + M4 receipt; O3 and ASan)
+   /dev/shm/ca_verifier_m4/ca_verifier_m4_o3 \
+       --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md \
+       --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json \
+       --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-joint-m2-m2b-m3-sanitized.zip --require-dhf-zip \
+       --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json \
+       --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json \
+       --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json \
+       --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json \
+       --stage-i-m2-receipt iso-audit-pack/receipts/stage_i_m2_engram_sdma_receipt.json \
+       --stage-i-m2b-receipt iso-audit-pack/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json \
+       --stage-i-m3-receipt iso-audit-pack/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json \
+       --stage-i-m4-receipt iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json \
+       --json stage_i_m4/receipts/cards_ca21/real_o3/receipt.json
+   O3:   exit=0 stderr_bytes=0, 25/25 PASS, M4 gate 34/34 checks, 28 keys, crosswalk 23
+   ASan: same command with ca_verifier_m4_asan under ulimit -s 8192
+         exit=0 stderr_bytes=0, 25/25 PASS
+   stdout and JSON byte-identical O3 vs ASan (cmp -s IDENTICAL; parity.txt)
+
+4. BACKWARD-COMPAT RUN (24 gates; same existing receipts, --stage-i-m4-receipt OMITTED)
+   baseline_o3, new O3, and new ASan each run with the existing receipt set above
+   and --json stage_i_m4/receipts/cards_ca21/{baseline_existing_set,backward_compat_o3,backward_compat_asan}/receipt.json
+   baseline: exit=0 stderr_bytes=0, 24/24 PASS
+   new O3:   exit=0 stderr_bytes=0, 24/24 PASS
+   new ASan: exit=0 stderr_bytes=0, 24/24 PASS
+   stdout and JSON byte-identical to baseline for both new builds (backward_compat_diff.txt)
+
+5. NEGATIVE CONTROLS (zero Python; 12 distinct tampered receipts)
+   bash stage_i_m4/receipts/cards_ca21/generate_controls.sh
+   VERIFIER_BIN=/dev/shm/ca_verifier_m4/ca_verifier_m4_o3 \
+       bash stage_i_m4/receipts/cards_ca21/run_controls.sh
+   ( ulimit -s 8192 && VERIFIER_BIN=/dev/shm/ca_verifier_m4/ca_verifier_m4_asan \
+       RUN_SUFFIX=_asan bash stage_i_m4/receipts/cards_ca21/run_controls.sh )
+   O3:   12/12 rejected (exit 1, CA-21D gate FAIL, expected check in stderr, JSON overall_pass=false)
+   ASan: 12/12 rejected, zero sanitizer findings
+   valid real receipt PASS; missing path arg exit 2; nonexistent path exit 1
+   (controls_matrix.tsv, controls_run.log, controls_matrix_asan.tsv, controls_run_asan.log)
+
+6. DOC LEXICAL AND GATE VALIDATION (iso-audit-pack markdown)
+   grep checks: 0 bang characters, 0 'comput', 0 'cyber', 0 standalone ---/***/___,
+                0 host-root path prefixes, 0 'Bespoke Ontology'/'The Kitchen'/'The kitchen'
+   The 25/25 real run above used the final updated CALIFORNIA_STATUTORY_CONFORMITY.md.
+
+7. TRACKED BINARY
+   bin/california_statutory_verifier was NOT rebuilt or overwritten by this teammate;
+   the lead rebuilds it at seal time. Test binaries remain in /dev/shm/ca_verifier_m4/.

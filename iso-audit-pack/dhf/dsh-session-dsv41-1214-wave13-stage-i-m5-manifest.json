@@ -1,0 +1,19 @@
+{
+  "schema": "bespoke-ontology.wave11-dhf-replay.v1",
+  "release_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "total_lines": 1023,
+  "total_bytes": 13220067,
+  "turns_observed": 1,
+  "turns_completed": 1,
+  "steps": 129,
+  "reasoning_blocks": 128,
+  "reasoning_stream_events": 128,
+  "tool_calls": 158,
+  "peak_context_tokens": 301033,
+  "cumulative_tokens": 25075383,
+  "total_output_tokens": 120575,
+  "compactions": 0,
+  "session_jsonl_sha512": "b21f57724db3dc21210ce49ac213bfb1dff010485bf8dc7db60201c00a1dabf7ca01faaae88adcae5327564dd3e3d9e10b2a37b2e8472e8f21be3e7306fc88d3",
+  "replay_md_sha512": "8951e4e16f254c1cd6bfde9effd6d7c6b6b70eeadb560fc79cd3d0c384ffef9a2f1128ca8d4af31ce6ee1a400a728237aded332c0d2378d56c51b4c7aec2e1e9",
+  "subagent_streams": 3
+}

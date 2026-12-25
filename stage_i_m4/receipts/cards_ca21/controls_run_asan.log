@@ -1,0 +1,70 @@
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/01_wrong_receipt_id.json --json /dev/shm/ca_controls_m4_p1NGD2/01_wrong_receipt_id.json
+RESULT control=01_wrong_receipt_id exit=1 gate=FAIL gate_id_fail=yes expected=receipt_id_eq_stage_i_m4_kvblk_v3_box3d_kdl_lean4_v2_1_0 observed=yes stderr_bytes=246 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/01_wrong_receipt_id.json checks_passed=33/34 top_level_keys=28 sha512_prefix=e2d6ff588297 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] receipt_id_eq_stage_i_m4_kvblk_v3_box3d_kdl_lean4_v2_1_0: receipt_id="stage_i_m4_wrong_receipt_id_v9_9_9"
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/01_wrong_receipt_id.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/02_wrong_release_tag.json --json /dev/shm/ca_controls_m4_p1NGD2/02_wrong_release_tag.json
+RESULT control=02_wrong_release_tag exit=1 gate=FAIL gate_id_fail=yes expected=release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl observed=yes stderr_bytes=238 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/02_wrong_release_tag.json checks_passed=33/34 top_level_keys=28 sha512_prefix=91ccdb7484e0 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl: release_tag="v0.0.0-wrong-release-tag"
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/02_wrong_release_tag.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/03_wrong_superpage_bytes.json --json /dev/shm/ca_controls_m4_p1NGD2/03_wrong_superpage_bytes.json
+RESULT control=03_wrong_superpage_bytes exit=1 gate=FAIL gate_id_fail=yes expected=kvblk_v3_superpage_bytes_eq_8192 observed=yes stderr_bytes=209 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/03_wrong_superpage_bytes.json checks_passed=33/34 top_level_keys=28 sha512_prefix=f2b54d799c4f stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] kvblk_v3_superpage_bytes_eq_8192: kvblk_v3_superpage_bytes=4096
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/03_wrong_superpage_bytes.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/04_swa_nonzero.json --json /dev/shm/ca_controls_m4_p1NGD2/04_swa_nonzero.json
+RESULT control=04_swa_nonzero exit=1 gate=FAIL gate_id_fail=yes expected=swa_files_on_disk_eq_0 observed=yes stderr_bytes=179 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/04_swa_nonzero.json checks_passed=33/34 top_level_keys=28 sha512_prefix=5df58349d85d stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] swa_files_on_disk_eq_0: swa_files_on_disk=1
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/04_swa_nonzero.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/05_v2_fallback_false.json --json /dev/shm/ca_controls_m4_p1NGD2/05_v2_fallback_false.json
+RESULT control=05_v2_fallback_false exit=1 gate=FAIL gate_id_fail=yes expected=kvblk_v2_fallback_preserved_eq_true observed=yes stderr_bytes=212 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/05_v2_fallback_false.json checks_passed=33/34 top_level_keys=28 sha512_prefix=61fca198622d stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] kvblk_v2_fallback_preserved_eq_true: kvblk_v2_fallback_preserved=false
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/05_v2_fallback_false.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/06_kdl_l1_wrong.json --json /dev/shm/ca_controls_m4_p1NGD2/06_kdl_l1_wrong.json
+RESULT control=06_kdl_l1_wrong exit=1 gate=FAIL gate_id_fail=yes expected=kdl_est_total_l1_bytes_eq_15728640 observed=yes stderr_bytes=204 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/06_kdl_l1_wrong.json checks_passed=33/34 top_level_keys=28 sha512_prefix=97677997e7eb stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] kdl_est_total_l1_bytes_eq_15728640: kdl_est_total_l1_bytes=15728641
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/06_kdl_l1_wrong.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/07_taint_dot_nonzero.json --json /dev/shm/ca_controls_m4_p1NGD2/07_taint_dot_nonzero.json
+RESULT control=07_taint_dot_nonzero exit=1 gate=FAIL gate_id_fail=yes expected=kdl_taint_exec_dot_max_eq_0_0 observed=yes stderr_bytes=224 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/07_taint_dot_nonzero.json checks_passed=33/34 top_level_keys=28 sha512_prefix=b3a6278ca79f stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] kdl_taint_exec_dot_max_eq_0_0: kdl_taint_exec_dot_max=1e-09 (expected 0.0 exactly)
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/07_taint_dot_nonzero.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/08_immutable_prefix_mutated.json --json /dev/shm/ca_controls_m4_p1NGD2/08_immutable_prefix_mutated.json
+RESULT control=08_immutable_prefix_mutated exit=1 gate=FAIL gate_id_fail=yes expected=immutable_prefix_bytes_mutated_eq_0 observed=yes stderr_bytes=218 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/08_immutable_prefix_mutated.json checks_passed=33/34 top_level_keys=28 sha512_prefix=c636727f5588 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] immutable_prefix_bytes_mutated_eq_0: immutable_prefix_bytes_mutated=1
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/08_immutable_prefix_mutated.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/09_theorems_short.json --json /dev/shm/ca_controls_m4_p1NGD2/09_theorems_short.json
+RESULT control=09_theorems_short exit=1 gate=FAIL gate_id_fail=yes expected=lean4_theorems_proved_eq_6 observed=yes stderr_bytes=190 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/09_theorems_short.json checks_passed=33/34 top_level_keys=28 sha512_prefix=6f1c1cc03a9b stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] lean4_theorems_proved_eq_6: lean4_theorems_proved=5
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/09_theorems_short.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/10_sorry_nonzero.json --json /dev/shm/ca_controls_m4_p1NGD2/10_sorry_nonzero.json
+RESULT control=10_sorry_nonzero exit=1 gate=FAIL gate_id_fail=yes expected=lean4_sorry_count_eq_0 observed=yes stderr_bytes=181 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/10_sorry_nonzero.json checks_passed=33/34 top_level_keys=28 sha512_prefix=7d6d12eff1d7 stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] lean4_sorry_count_eq_0: lean4_sorry_count=1
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/10_sorry_nonzero.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/11_nanoda_false.json --json /dev/shm/ca_controls_m4_p1NGD2/11_nanoda_false.json
+RESULT control=11_nanoda_false exit=1 gate=FAIL gate_id_fail=yes expected=nanoda_independent_replay_pass_eq_true observed=yes stderr_bytes=213 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/11_nanoda_false.json checks_passed=33/34 top_level_keys=28 sha512_prefix=1c740359c99f stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] nanoda_independent_replay_pass_eq_true: nanoda_independent_replay_pass=false
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/11_nanoda_false.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt stage_i_m4/receipts/cards_ca21/controls/12_all_pass_false.json --json /dev/shm/ca_controls_m4_p1NGD2/12_all_pass_false.json
+RESULT control=12_all_pass_false exit=1 gate=FAIL gate_id_fail=yes expected=all_pass_eq_true observed=yes stderr_bytes=171 json_overall=false result=PASS
+  gate: [CA-STAGE-I-M4-GATE] status=FAIL receipt=stage_i_m4/receipts/cards_ca21/controls/12_all_pass_false.json checks_passed=33/34 top_level_keys=28 sha512_prefix=05ebfa7d4f8d stage=failed status=FAIL
+  stderr: [CA-STAGE-I-M4-FAIL] all_pass_eq_true: all_pass=false
+  stderr: [CA-STAGE-I-M4-FAIL] receipt=stage_i_m4/receipts/cards_ca21/controls/12_all_pass_false.json status=failed_conditions
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json --json /dev/shm/ca_controls_m4_p1NGD2/real.json
+RESULT valid_real_receipt exit=0 gate=[CA-STAGE-I-M4-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json checks_passed=34/34 top_level_keys=28 sha512_prefix=0577f1d46e34 stage=verified status=PASS result=yes
+  real_gate: [CA-STAGE-I-M4-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json checks_passed=34/34 top_level_keys=28 sha512_prefix=0577f1d46e34 stage=verified status=PASS
+RESULT missing_path_arg exit=2 result=yes
+  missing_stderr: [CA-STATUTORY-FAIL] --stage-i-m4-receipt requires a receipt path argument
+CMD: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --stage-i-m4-receipt /dev/shm/ca_controls_m4_p1NGD2/does_not_exist_receipt.json --json /dev/shm/ca_controls_m4_p1NGD2/nonexist.json
+RESULT nonexistent_path exit=1 gate=[CA-STAGE-I-M4-GATE] status=FAIL receipt=/dev/shm/ca_controls_m4_p1NGD2/does_not_exist_receipt.json checks_passed=0/1 top_level_keys=0 sha512_prefix=not-supplied stage=failed status=FAIL result=yes
+  nonexist_stderr: [CA-STAGE-I-M4-FAIL] receipt_readable: cannot open receipt file: /dev/shm/ca_controls_m4_p1NGD2/does_not_exist_receipt.json
+  nonexist_stderr: [CA-STAGE-I-M4-FAIL] receipt=/dev/shm/ca_controls_m4_p1NGD2/does_not_exist_receipt.json status=unreadable_file
+SUMMARY stage=stage_i_m4 bin=/dev/shm/ca_verifier_m4/ca_verifier_m4_asan controls=12/12 valid_real_receipt=yes missing_path_arg_exit2=yes nonexistent_path_exit1=yes

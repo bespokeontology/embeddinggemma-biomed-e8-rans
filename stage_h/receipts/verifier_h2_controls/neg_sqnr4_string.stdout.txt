@@ -1,0 +1,20 @@
+  [PASS] CA-01-CMIA - CMIA Cal. Civ. Code 56.10, 56.101 & 56.36 zero-egress 127.0.0.1 controls documented
+  [PASS] CA-02-AB3030 - AB 3030 Cal. Health & Safety Code 1339.75 clinician review gate & patient banner included
+  [PASS] CA-03-AB2013-12PT - All 12 mandatory Cal. Civ. Code 3111(a)(1)-(12) dataset & Zero-Poison disclosures present
+  [PASS] CA-04-CCPA-7124-CIPA - CCPA/CPRA 1798.100, 11 CCR 7124 security audit evidence, 2027 ADMT & CIPA 632 mapped
+  [PASS] CA-05-UCL-SB53 - UCL/FAL 17200/17500 ISO 5725-2 metrology substantiation & SB 53 22757.11 mapped
+  [PASS] CA-06-DEC7-PACKAGE - Dec 7, 2026 proposed bills (AB 1 ASSURE, SB 27, AB 11, AB 24, SB 11, SB 13) mapped
+  [PASS] CA-07-FULL-PACKAGE-MECHANISMS - 10^25+$1B/yr tier, whistleblowers, O_RDONLY gate, C++17 schema gate & unredacted receipts covered
+  [PASS] CA-08-METROLOGY-TRANSLATIONS - Kolmogorov 1974, Dumitrescu 1998 & Cramer 1975 paired with verbatim English translations
+  [PASS] CA-09-ZERO-PII-CANON - Zero host paths, OS usernames, or internal-canon tokens in public ledger
+  [PASS] CA-10-LEXICAL-HYGIENE - Zero banned vocabulary substrings and strict lowercase brand invariants
+  [PASS] CA-11-ISO-RECEIPT - Companion ISO/ELF64 zero-egress technical receipt verified
+  [PASS] CA-12-AB489-SB1120-BOT - AB 489 title anti-impersonation, SB 1120 HSC 1367.01 human utilization review & SB 243/17940 headers mapped
+  [PASS] CA-13-SB942-PROVENANCE-TOOL - SB 942 Bus. & Prof. Code 22757.2 / 22757.3 latent SVG metadata & free offline C++17 detector mapped
+  [PASS] CA-14-MEDICAL-ISO14971-TIR34971-81001 - ISO 14971:2019, AAMI/BSI TIR34971:2023, IEC 81001-5-1:2021, IEC 82304-1, IEC 62366-1 & ISO 20417 mapped
+  [PASS] CA-15-SC42-AI-LIFECYCLE-DATA-QUALITY - ISO/IEC 23894, ISO/IEC 5338, ISO/IEC 5259-2/-3/-4, ISO/IEC 25059, ISO/IEC TS 4213 & ISO/IEC 27701 mapped
+  [PASS] CA-16-FDA-QMSR-PCCP-CDS-NIST600 - FDA 21 CFR 820 QMSR (Feb 2, 2026), AI-DSF TPLC, PCCP, FD&C 520(o)(1)(E) CDS & NIST AI 600-1/800-218A mapped
+  [PASS] CA-17-CONTINUOUS-DHF - EO N-16-26, Federal EO 14363 Genesis Mission, ISO 13485 7.3.9 / 42001 A.6.2.8 continuous DHF gates CC-1..CC-3 & sanitized session ZIP verified
+  [FAIL] CA-19-STAGE-H2-DSV41-NATIVE-E8-RANS - Stage H2 native E8-RANS zero-HLUT4 receipt verified: flat 25-key schema, 43 shards / 15744 experts / 40 MoE layers / 3 MTP shards, HLUT4=0, WHT128=0, 0 bit diffs, 0 neg0 leaks, unclamped=100.0, 220 zero-scratch MI50 kernels, P150A 100 experts, 1.224 ms, cos>=0.99990, E8-RANS4 live, Track 2/3 all_pass=true
+[CA-H2-STAGE-GATE] status=FAIL receipt=/tmp/verifier_h2_work/fixtures/neg_sqnr4_string.json checks_passed=30/32 top_level_keys=25 sha512_prefix=be06d9d1a53a0e43 status=FAIL
+[CA-STATUTORY-VERIFIER-V3] ab2013_items=12/12 gates=18 dhf_zip=not-supplied stage_h2_stage=failed_conditions sha512_prefix=25fb14ae7463922f status=FAIL

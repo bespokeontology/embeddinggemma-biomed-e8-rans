@@ -1,0 +1,4 @@
+[CA-H2-STAGE-FAIL] top_level_key_count_eq_25: top_level_keys=24 (expected exactly 25)
+[CA-H2-STAGE-FAIL] required_keys_present: missing=[all_pass]
+[CA-H2-STAGE-FAIL] all_pass_eq_true: all_pass=missing (expected true)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_missing_all_pass.json status=failed_conditions

@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] p150a_m1_cos_ge_0_99990: p150a_m1_cos=0.9998 (expected >= 0.99990)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_p150a_cos_0_9998.json status=failed_conditions

@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] receipt_valid_json: invalid JSON: trailing data after root value at byte 795
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_trailing_garbage.json status=malformed_json

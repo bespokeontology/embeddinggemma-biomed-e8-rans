@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] layers_moe_eq_40: layers_moe=39 (expected 40)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_layers_39.json status=failed_conditions

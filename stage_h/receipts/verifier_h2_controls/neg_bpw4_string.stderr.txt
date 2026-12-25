@@ -1,0 +1,3 @@
+[CA-H2-STAGE-FAIL] e8_rans4_effective_bpw_in_range: e8_rans4_effective_bpw=not-a-number (expected 4.0 < bpw < 5.0)
+[CA-H2-STAGE-FAIL] e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw: e8_rans4_effective_bpw=not-a-number vs e8_rans3_effective_bpw=3.11771 (expected rans4 > rans3)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_bpw4_string.json status=failed_conditions

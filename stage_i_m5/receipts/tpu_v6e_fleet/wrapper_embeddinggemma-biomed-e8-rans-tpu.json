@@ -1,0 +1,232 @@
+{
+  "all_checks_pass": true,
+  "box3d": {
+    "b_max": 8,
+    "b_min": 4,
+    "batches": [
+      {
+        "batch_size": 4,
+        "cross_slot_overlaps": 0,
+        "full_window_cover": true,
+        "leases": 4096,
+        "page_tokens": 256,
+        "pages": 4096,
+        "slot_balance": 0,
+        "slot_page_counts": [
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "status": "PASS",
+        "tokens": 1048576,
+        "ulp_drift_vs_b1": 0
+      },
+      {
+        "batch_size": 5,
+        "cross_slot_overlaps": 0,
+        "full_window_cover": true,
+        "leases": 4096,
+        "page_tokens": 256,
+        "pages": 4096,
+        "slot_balance": 1,
+        "slot_page_counts": [
+          820,
+          819,
+          819,
+          819,
+          819
+        ],
+        "status": "PASS",
+        "tokens": 1048576,
+        "ulp_drift_vs_b1": 0
+      },
+      {
+        "batch_size": 6,
+        "cross_slot_overlaps": 0,
+        "full_window_cover": true,
+        "leases": 4096,
+        "page_tokens": 256,
+        "pages": 4096,
+        "slot_balance": 1,
+        "slot_page_counts": [
+          683,
+          683,
+          683,
+          683,
+          682,
+          682
+        ],
+        "status": "PASS",
+        "tokens": 1048576,
+        "ulp_drift_vs_b1": 0
+      },
+      {
+        "batch_size": 7,
+        "cross_slot_overlaps": 0,
+        "full_window_cover": true,
+        "leases": 4096,
+        "page_tokens": 256,
+        "pages": 4096,
+        "slot_balance": 1,
+        "slot_page_counts": [
+          586,
+          585,
+          585,
+          585,
+          585,
+          585,
+          585
+        ],
+        "status": "PASS",
+        "tokens": 1048576,
+        "ulp_drift_vs_b1": 0
+      },
+      {
+        "batch_size": 8,
+        "cross_slot_overlaps": 0,
+        "full_window_cover": true,
+        "leases": 4096,
+        "page_tokens": 256,
+        "pages": 4096,
+        "slot_balance": 0,
+        "slot_page_counts": [
+          512,
+          512,
+          512,
+          512,
+          512,
+          512,
+          512,
+          512
+        ],
+        "status": "PASS",
+        "tokens": 1048576,
+        "ulp_drift_vs_b1": 0
+      }
+    ],
+    "page_tokens": 256,
+    "pages": 4096,
+    "tokens": 1048576
+  },
+  "checks": {
+    "box3d_leases": true,
+    "d3_half_d4_exact": true,
+    "engram_hifi8_280b_row": true,
+    "kvblk_v3_kdl_est": true,
+    "mxu_256x256_fp32_parity": true,
+    "rans64_roundtrip": true,
+    "shared_e8_coset_lut": true,
+    "swiglu10_parity": true,
+    "zero_neg0_leaks": true
+  },
+  "engine": "dsv41-tpu-v6e-e8-rans-box3d-pallas",
+  "engram_hifi8": {
+    "d8_coset_blocks": 32,
+    "delta_gib": 85.57,
+    "exact_decode": true,
+    "gather_bit_exact": true,
+    "gathered_rows": 4,
+    "gib": 103.26,
+    "gib_exact": 103.272,
+    "neg0_leaks": 0,
+    "outliers_per_row": 8,
+    "prior_gib": 188.83,
+    "row_bytes": 280,
+    "rows_total": 396026528,
+    "total_bytes": 110887427840
+  },
+  "hardware_execution": "host-cpu-structural-fp64",
+  "jax_available": false,
+  "kvblk_v3": {
+    "box3d": [
+      8,
+      8,
+      1
+    ],
+    "immutable_prefix_mutation_bytes": 0,
+    "kdl_est_orthogonal": true,
+    "kdl_est_pexec_ptaint_max_abs": 0.0,
+    "magic": "KVBLKV03",
+    "parsed_verdict": "PASS",
+    "prefix_immutable": true,
+    "superpage_bytes": 8192,
+    "swa_disk_writes": 0,
+    "taint_leak_control_max_abs": 1.0
+  },
+  "model": "embeddinggemma-biomed",
+  "model_binding": {
+    "compute_mib": 232.77,
+    "effective_bpw": 4.292,
+    "gemma_terms_sentence": "Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms",
+    "haidef_terms_file": "HAI_DEF_TERMS.md",
+    "hub": "kapitoshkina-ai/EmbeddingGemma-Biomed-E8-RANS4",
+    "license": "HAI-DEF Terms of Use (upstream weights); Apache-2.0 (this repository)",
+    "notebook": "notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb",
+    "tree_slug": "bespokeontology/embeddinggemma-biomed-e8-rans-tpu"
+  },
+  "model_checks": {
+    "mrl_128_rejected_fail_closed": true,
+    "mrl_shells_renormalised": true,
+    "ple_lossless_49": true,
+    "text_layers_24": true,
+    "vision_layers_16": true
+  },
+  "model_facts": {
+    "mrl_norms": {
+      "256": 1.0,
+      "512": 1.0,
+      "768": 1.0
+    },
+    "mrl_shells": [
+      768,
+      512,
+      256
+    ],
+    "ple_lossless_bf16_matrices": 49,
+    "rejected_mrl_dims": [
+      128
+    ],
+    "text_hidden": 512,
+    "text_layers": 24,
+    "vision_dim": 768,
+    "vision_layers": 16
+  },
+  "mxu": {
+    "cosine_vs_fp64": 1.0,
+    "nonfinite": 0
+  },
+  "mxu_tile_v6e": [
+    256,
+    256
+  ],
+  "rans64": {
+    "decode_deterministic": true,
+    "lanes": 64,
+    "neg0_leaks": 0,
+    "steps_per_lane": 4,
+    "symbol_roundtrip_exact": true,
+    "terminal_lanes_exact_rans3": 64,
+    "terminal_lanes_exact_rans4": 64
+  },
+  "receipt_id": "stage_i_m5_tpu_v6e_e8_rans_rans4_self_test",
+  "receipt_sha256": "704288125d873b8fb977ebe0bc8c8d809020f48868e7bd7a9b1bb76943e97d4d",
+  "release_tag": "v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl",
+  "shared_e8_coset_lut": {
+    "alphabet": 32,
+    "d3_half_d4_exact": true,
+    "d3_scale": 0.5,
+    "d4_scale": 1.0,
+    "lut_bytes": 4096,
+    "rans_scale_slots": 4096,
+    "shared_by_tiers": [
+      "rans4",
+      "rans3"
+    ]
+  },
+  "status": "PASS",
+  "swiglu10_cosine_vs_fp64": 1.0,
+  "tier": "rans4",
+  "track": "Track 2 Cloud TPU Trillium v6e (Pallas Mosaic 128 MiB VMEM + 3-Click Colab)",
+  "vmem_budget_mib": 128
+}

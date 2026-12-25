@@ -1,0 +1,267 @@
+==============================================================================
+WAVE 13 / STAGE I-M5 (CA-21E) TRACK 2 CLOUD TPU TRILLIUM v6e FLEET REPORT
+Stream: tpu-v6e-fleet
+Release: v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl
+Result: PASS (4/4 trees sealed and verified)
+==============================================================================
+
+1. SUMMARY
+------------------------------------------------------------------------------
+Four Track 2 -e8-rans*-tpu trees were staged under /dev/shm/stage_i_m5_trees, sealed with
+the lead-owned helper stage_m5_tree_common.sh, and verified read-only after sealing:
+  * dsv41-flash-1214-e8-rans4-tpu
+  * dsv41-flash-1214-e8-rans3-tpu
+  * embeddinggemma-biomed-e8-rans-tpu
+  * cellgemma-e4b-e8-rans-tpu
+
+Every tree satisfies the hard gates:
+  * README.md >= 48,000 B (actual 96,698 B to 98,222 B).
+  * 0 weight binaries (*.safetensors, *.gguf, *.bin, *.pt).
+  * 3 .py files, all under tpu/; 0 .py outside tpu/.
+  * 10/10 iso_release_gate --allow-tpu-py PASS pre-seal and post-seal.
+  * 29,792 B NIST FIPS 205 SLH-DSA-SHA2-256s seal written strictly last.
+  * Read-only FIPS verify: UNSIGNED_COUNT=0 STATUS=PASS.
+  * 0 legacy frozen-slug tokens in README cards, slugs, notebooks, tpu/*.py, and src/*.cpp.
+  * 0 exclamation marks in README cards, notebooks, tpu/*.py, src/*.cpp, Makefile, logs, and this report.
+  * 0 commits and 0 pushes; GitHub and Hugging Face were not touched; :8042 and the IPC segment were not touched.
+
+2. TREES, README BYTES, PYTHON COUNTS, NOTEBOOKS, SEALS
+------------------------------------------------------------------------------
+| Tree | README B | tpu .py | total .py | .py outside tpu | Notebook | Seal B | Manifest |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: | :--- |
+| dsv41-flash-1214-e8-rans4-tpu | 96698 | 3 | 3 | 0 | dsv41_1214_e8_rans4_tpu_colab.ipynb | 29792 | files=162/162 UNSIGNED_COUNT=0 |
+| dsv41-flash-1214-e8-rans3-tpu | 96741 | 3 | 3 | 0 | dsv41_1214_e8_rans3_tpu_colab.ipynb | 29792 | files=162/162 UNSIGNED_COUNT=0 |
+| embeddinggemma-biomed-e8-rans-tpu | 98222 | 3 | 3 | 0 | embeddinggemma_biomed_e8_rans_tpu_colab.ipynb | 29792 | files=163/163 UNSIGNED_COUNT=0 |
+| cellgemma-e4b-e8-rans-tpu | 97255 | 3 | 3 | 0 | cellgemma_e4b_e8_rans_tpu_colab.ipynb | 29792 | files=163/163 UNSIGNED_COUNT=0 |
+
+tpu/ module set per tree: dsv41_tpu_e8_rans_box3d_pallas.py (shared Wave 13 Pallas runtime),
+the model wrapper, and dsv41_tpu_fe.py (front-end). C++17 gather: src/dsv41_engram_hifi8_ddr5_gather.cpp.
+
+3. README CARD COMPLIANCE
+------------------------------------------------------------------------------
+| Tree | BO-OPEN-018 | Disclosure | Gemma Terms | HAI_DEF_TERMS.md B | Legacy tokens | Exclamation marks |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dsv41-flash-1214-e8-rans4-tpu | 3 | 2 | 0 | 0 | 0 | 0 |
+| dsv41-flash-1214-e8-rans3-tpu | 3 | 2 | 0 | 0 | 0 | 0 |
+| embeddinggemma-biomed-e8-rans-tpu | 3 | 2 | 2 | 3079 | 0 | 0 |
+| cellgemma-e4b-e8-rans-tpu | 3 | 2 | 2 | 3079 | 0 | 0 |
+
+BO-OPEN-018 is pinned above the fold at line 3 of every README in the Wave 13 Storefront Row.
+The exact GEMINI.md v2.7 disclosure appears verbatim in every README and in GEMINI.md:
+  Independent release by bespoke ontology (the kitchen); model/tool credits denote AI engineering
+  tools used and do not imply affiliation with or endorsement by Google LLC or DeepSeek.
+Sole legal author and copyright licensor is bespoke ontology (the kitchen); authors in NOTICE and
+CITATION.cff remain strictly bespoke ontology (the kitchen).
+Gemma-family trees (embeddinggemma-biomed-e8-rans-tpu and cellgemma-e4b-e8-rans-tpu) retain the
+exact sentence: Gemma is provided under and subject to the Gemma Terms of Use found at
+gemma.ai/resources/terms. Both Gemma-family trees ship HAI_DEF_TERMS.md (3,079 B verbatim pass-through
+notice); the cellgemma tree keeps CellGemma engine and upstream Apache-2.0 wording accurate.
+
+4. NOTEBOOK ZERO-PROVENANCE CHECKS
+------------------------------------------------------------------------------
+| Tree | Notebook | nbformat | Cells (code) | provenance | authorship_tag | /drive/ | LIBTPU VMEM limit | Exclamation | JSON | Status |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- | ---: | :--- | :--- |
+| dsv41-flash-1214-e8-rans4-tpu | dsv41_1214_e8_rans4_tpu_colab.ipynb | 4.5 | 4 (3) | 0 | 0 | 0 | present | 0 | valid | PASS |
+| dsv41-flash-1214-e8-rans3-tpu | dsv41_1214_e8_rans3_tpu_colab.ipynb | 4.5 | 4 (3) | 0 | 0 | 0 | present | 0 | valid | PASS |
+| embeddinggemma-biomed-e8-rans-tpu | embeddinggemma_biomed_e8_rans_tpu_colab.ipynb | 4.5 | 4 (3) | 0 | 0 | 0 | present | 0 | valid | PASS |
+| cellgemma-e4b-e8-rans-tpu | cellgemma_e4b_e8_rans_tpu_colab.ipynb | 4.5 | 4 (3) | 0 | 0 | 0 | present | 0 | valid | PASS |
+
+All four notebooks use the 3-click flow: Cell 1 clone and build, Cell 2 optional shard stream and
+Pallas/FP64 audit, Cell 3 /dev/shm scrub and Cloud TPU teardown. LIBTPU_INIT_ARGS carries
+--xla_tpu_scoped_vmem_limit_kib=65536 --xla_tpu_use_enhanced_launch_barrier=true.
+
+5. PALLAS MOSAIC RUNTIME SELF-TEST EVIDENCE (HOST CPU, JAX ABSENT)
+------------------------------------------------------------------------------
+| Tree | Front-end | FE receipt sha256 | Wrapper | Wrapper receipt sha256 | Box3D B=8 | Overlaps | ULP drift | rANS64 lanes (R4/R3) | d3=0.5*d4 | Neg0 leaks | Engram GiB | Engram exact GiB | KVBLK | KDL P_exec*P_taint |
+| :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- | ---: | ---: | ---: | :--- | ---: |
+| dsv41-flash-1214-e8-rans4-tpu | PASS | 89921198f83f898b | PASS | eac79a5c005f1f9f | PASS | 0 | 0 | 64/64 | True | 0 | 103.26 | 103.272 | KVBLKV03 8192 B | 0.0 |
+| dsv41-flash-1214-e8-rans3-tpu | PASS | 88b0a5f11b1ab1a6 | PASS | 47d242645ee9e9dd | PASS | 0 | 0 | 64/64 | True | 0 | 103.26 | 103.272 | KVBLKV03 8192 B | 0.0 |
+| embeddinggemma-biomed-e8-rans-tpu | PASS | 015ec13b1885de4e | PASS | 704288125d873b8f | PASS | 0 | 0 | 64/64 | True | 0 | 103.26 | 103.272 | KVBLKV03 8192 B | 0.0 |
+| cellgemma-e4b-e8-rans-tpu | PASS | 018a1e768359f8a3 | PASS | 657c9a0091fbc24b | PASS | 0 | 0 | 64/64 | True | 0 | 103.26 | 103.272 | KVBLKV03 8192 B | 0.0 |
+
+Shared checks exercised by every tree (receipts fe_<tree>.json and wrapper_<tree>.json):
+  * Box3D page leases for B in {4, 5, 6, 7, 8}: 4,096 pages x 256 tokens = 1,048,576 tokens,
+    0 cross-slot overlaps, full-window cover, slot balance at most 1 page, 0 ULP drift vs B=1.
+  * Shared 32-symbol E8 coset LUT (4,096-slot rANS64 table) used by both E8-RANS4 and E8-RANS3.
+  * rANS64 round-trip bit-exact on the (steps, 64, 8) E8 symbol stream; 64/64 terminal lanes exact for both tiers.
+  * d3 = 0.5 * d4 exact binary halving; 0 negative-zero leaks; deterministic replay.
+  * 256x256 MXU FP32 parity: cosine vs FP64 = 1.0, 0 nonfinite.
+  * Engram-E8-HiFi8 280 B/row codec: 396,026,528 rows, 110,887,427,840 B, 103.26 GiB canonical
+    (exact 103.2720 GiB), 8 outliers/row, 32 D8 coset blocks, gather bit-exact vs scalar, 0 negative zeros.
+  * .kvblk v3 KVBLKV03 8,192 B superpage round-trip, 0 B SWA disk writes, 0 B immutable prefix mutation;
+    KDL EST 8x8 projectors P_exec * P_taint = 0.0; non-orthogonal taint-leak control = 1.0 (fails closed).
+  * Model invariants: DeepSeek 15,744 experts; EmbeddingGemma 24L/16L, 49/49 PLE, MRL shells and 128d rejection;
+    CellGemma 42L + 13 Stage-2 decoders, 225,113 cells, All-HBM below 10.5 GiB.
+  * SwiGLU10 cosine vs FP64 = 1.0.
+
+6. C++17 ENGRAM-E8-HIFI8 DDR5 GATHER EVIDENCE
+------------------------------------------------------------------------------
+Source: src/dsv41_engram_hifi8_ddr5_gather.cpp (pure C++17, AVX-512 target function, runtime dispatch, scalar fallback).
+Build flags: -std=c++17 -Wall -Wextra -Werror -pedantic; -O3; and -O1 -g -fsanitize=address,undefined -ffp-contract=off.
+
+| Tree | O3 status | ASan status | O3 == ASan JSON | Rows verified | Bit-exact vs scalar | Neg0 leaks | Engram GiB | AVX-512 compiled | AVX-512 runtime | Active path | Gather FNV-1a-64 |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- | :--- | :--- |
+| dsv41-flash-1214-e8-rans4-tpu | PASS | PASS | identical | 64 | 64/64 | 0 | 103.26 | True | False | scalar | b06338b12d22b551 |
+| dsv41-flash-1214-e8-rans3-tpu | PASS | PASS | identical | 64 | 64/64 | 0 | 103.26 | True | False | scalar | b06338b12d22b551 |
+| embeddinggemma-biomed-e8-rans-tpu | PASS | PASS | identical | 64 | 64/64 | 0 | 103.26 | True | False | scalar | b06338b12d22b551 |
+| cellgemma-e4b-e8-rans-tpu | PASS | PASS | identical | 64 | 64/64 | 0 | 103.26 | True | False | scalar | b06338b12d22b551 |
+
+Banned path string scan in O3 and ASan binaries: 0 matches for host-root path prefixes, the build username, or the staging tree path.
+Makefile targets were exercised end-to-end in a temporary copy of dsv41-flash-1214-e8-rans4-tpu:
+tpu-compile, tpu-self-test, gather-o3, gather-asan, and host-cpp17 all exited 0, with 0 __pycache__ left behind.
+
+7. ISO RELEASE GATE 10/10 PASS AND FIPS 205 VERIFY LINES
+------------------------------------------------------------------------------
+[dsv41-flash-1214-e8-rans4-tpu]
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans4-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+
+[dsv41-flash-1214-e8-rans3-tpu]
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans3-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+
+[embeddinggemma-biomed-e8-rans-tpu]
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=embeddinggemma-biomed-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+
+[cellgemma-e4b-e8-rans-tpu]
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=cellgemma-e4b-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+
+Final read-only re-verification after all host self-tests and gather builds (exit 0 for all):
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans4-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=dsv41-flash-1214-e8-rans3-tpu sig_bytes=29792 sig_ok=PASS files=162/162 UNSIGNED_COUNT=0 STATUS=PASS
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=embeddinggemma-biomed-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+  === UNIVERSAL 10-LAYER ISO RELEASE GATE: 10/10 PASS (failures=0) ===
+  [FIPS205-VERIFY] dir=cellgemma-e4b-e8-rans-tpu sig_bytes=29792 sig_ok=PASS files=163/163 UNSIGNED_COUNT=0 STATUS=PASS
+
+8. SOURCE FILE DIGESTS
+------------------------------------------------------------------------------
+Full digest ledger: stage_i_m5/receipts/tpu_v6e_fleet/digests.txt (sha256, relative paths).
+
+# Wave 13 Track 2 source digests (sha256)
+
+## stage_i_m5/tpu authored sources
+cec959f73643eaf3b1f7c228de774d1ea30be399d1bdc6c74e40c0f2e0bf9421  stage_i_m5/tpu/dsv41_tpu_e8_rans_box3d_pallas.py
+bb38577d16fe3b6675fb1abc01ed1b9176a95b8b0604aaebadfeedfc0847a7fc  stage_i_m5/tpu/dsv41_e8_rans_pallas_v6e.py
+c5e52ab1ea2cee68e858849f65e8090226a6880f2bbcb9b4ae98f2f14e738b84  stage_i_m5/tpu/eg_e8_rans_pallas_v6e.py
+eba3be638f7ceeeb4882268cb57127c1e68b47077ffb63af03ff797241ca0924  stage_i_m5/tpu/cellgemma_e8_rans_pallas_v6e.py
+b90d10d05dc32618410aec02e65b149327e26bf35ebef14b601a6b1fe72821c7  stage_i_m5/tpu/dsv41_tpu_fe.py
+a50c70ce237f4ab094a7852bee9465ebfc16a8956483fb913ef8078b3d501161  stage_i_m5/tpu/src/dsv41_engram_hifi8_ddr5_gather.cpp
+d8cbed38aa5ddd29483d0009d2df2228a70f0eb4423e35cdca1184eb070bfc3d  stage_i_m5/tpu/Makefile.template
+146cf5338a1b3d8f666c6f77d10c43e56b51494c9dbc2a2a7071cddd92e433b5  stage_i_m5/tpu/stage_tpu_fleet.sh
+4271de8435c08ea016579943c3f9f74c22e7ba96b9c0c3e65b6bead1be733771  stage_i_m5/tpu/build_wave13_cards.py
+2db02b8e17d6c49da7a5fca505cfbe9a023d41f7ee08f74ffb794bc6bf91b7fa  stage_i_m5/tpu/emit_colab_notebooks.py
+
+## stage_i_m5/tpu cards
+d085064cb64d4740c7fcc32d111ea06d950d2b2f4e6ad58a0dc83be0519783b4  stage_i_m5/tpu/cards/STAGE_I_M5_GH_CELLGEMMA_E4B_E8_RANS_TPU_README.md
+96c641dcb36a9de8c9268a8db810fa1f5f7eb6428d713ed52ec18835720c49ff  stage_i_m5/tpu/cards/STAGE_I_M5_GH_DSV41_E8_RANS3_TPU_README.md
+c7d05dbccc24093d9cce0896322b1fb00642ac09820ac2e56e50b2d47d5b8423  stage_i_m5/tpu/cards/STAGE_I_M5_GH_DSV41_E8_RANS4_TPU_README.md
+f053d041c23af3e423ebf72e154c054295c0a64d4a7e2a90351628ff2bde9641  stage_i_m5/tpu/cards/STAGE_I_M5_GH_EMBEDDINGGEMMA_BIOMED_E8_RANS_TPU_README.md
+
+## stage_i_m5/tpu notebooks
+6452c74561d129cd1ba73966103d481e3f29b73f8478ab6242aa63bacf1fc444  stage_i_m5/tpu/notebooks/cellgemma_e4b_e8_rans_tpu_colab.ipynb
+dd2fd52dbfd00e7f2b96758184a141a023fda69d88d6f7673b09ab6da4642a86  stage_i_m5/tpu/notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb
+a4e18f5afc49afaf674054e19cd0ce300c49620e7d3fcee2b12247ac3ddb9f9d  stage_i_m5/tpu/notebooks/dsv41_1214_e8_rans4_tpu_colab.ipynb
+bf4e9c019ed9c30ae5b2ce226720f7481ea0bd4a7b22e47fdd8538a84c412a21  stage_i_m5/tpu/notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb
+
+## sealed tree key files
+### dsv41-flash-1214-e8-rans4-tpu
+c7d05dbccc24093d9cce0896322b1fb00642ac09820ac2e56e50b2d47d5b8423  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/README.md
+bb38577d16fe3b6675fb1abc01ed1b9176a95b8b0604aaebadfeedfc0847a7fc  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/tpu/dsv41_e8_rans_pallas_v6e.py
+cec959f73643eaf3b1f7c228de774d1ea30be399d1bdc6c74e40c0f2e0bf9421  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/tpu/dsv41_tpu_e8_rans_box3d_pallas.py
+b90d10d05dc32618410aec02e65b149327e26bf35ebef14b601a6b1fe72821c7  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/tpu/dsv41_tpu_fe.py
+a50c70ce237f4ab094a7852bee9465ebfc16a8956483fb913ef8078b3d501161  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/src/dsv41_engram_hifi8_ddr5_gather.cpp
+a4e18f5afc49afaf674054e19cd0ce300c49620e7d3fcee2b12247ac3ddb9f9d  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/notebooks/dsv41_1214_e8_rans4_tpu_colab.ipynb
+60301453d8549348f2a07c3b87062780c1da3a945ef96e5390d32fd994d18692  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/Makefile
+4ef547daccf848f999915dbaf318e4fcdbefed7ec49a81763925a92eb4bccbac  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/SHA512SUMS.txt.slhdsa
+9d1e37aef6f18876de292dbfe8aeec05c5deafb538ba9696d3f7294b369bce6b  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/SHA256SUMS.txt
+bbabb94f39bf1975417055e4d84073cafa022bd54ed93203e1efbd8911b8afaa  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans4-tpu/SHA512SUMS.txt
+### dsv41-flash-1214-e8-rans3-tpu
+96c641dcb36a9de8c9268a8db810fa1f5f7eb6428d713ed52ec18835720c49ff  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/README.md
+bb38577d16fe3b6675fb1abc01ed1b9176a95b8b0604aaebadfeedfc0847a7fc  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/tpu/dsv41_e8_rans_pallas_v6e.py
+cec959f73643eaf3b1f7c228de774d1ea30be399d1bdc6c74e40c0f2e0bf9421  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/tpu/dsv41_tpu_e8_rans_box3d_pallas.py
+b90d10d05dc32618410aec02e65b149327e26bf35ebef14b601a6b1fe72821c7  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/tpu/dsv41_tpu_fe.py
+a50c70ce237f4ab094a7852bee9465ebfc16a8956483fb913ef8078b3d501161  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/src/dsv41_engram_hifi8_ddr5_gather.cpp
+dd2fd52dbfd00e7f2b96758184a141a023fda69d88d6f7673b09ab6da4642a86  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/notebooks/dsv41_1214_e8_rans3_tpu_colab.ipynb
+2b4e18b1e93f5e5e45a08897b2008c12ec3a656f0295a4c915909172584950f0  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/Makefile
+5c28974b76b1508e25c5835dec8fcece1b30910945b04cdd2d9bb8c70654d46e  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/SHA512SUMS.txt.slhdsa
+92a3fbdfd15712b38dd62e2b6a23cffdb91b106cebb6f47a51b3c5bd8aab888a  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/SHA256SUMS.txt
+a5f8c87eadbd36d621a118ee80bc66f749f5fdd7583a1239ca4a1e6a4fbc1f61  /dev/shm/stage_i_m5_trees/dsv41-flash-1214-e8-rans3-tpu/SHA512SUMS.txt
+### embeddinggemma-biomed-e8-rans-tpu
+f053d041c23af3e423ebf72e154c054295c0a64d4a7e2a90351628ff2bde9641  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/README.md
+cec959f73643eaf3b1f7c228de774d1ea30be399d1bdc6c74e40c0f2e0bf9421  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/tpu/dsv41_tpu_e8_rans_box3d_pallas.py
+b90d10d05dc32618410aec02e65b149327e26bf35ebef14b601a6b1fe72821c7  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/tpu/dsv41_tpu_fe.py
+c5e52ab1ea2cee68e858849f65e8090226a6880f2bbcb9b4ae98f2f14e738b84  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/tpu/eg_e8_rans_pallas_v6e.py
+a50c70ce237f4ab094a7852bee9465ebfc16a8956483fb913ef8078b3d501161  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/src/dsv41_engram_hifi8_ddr5_gather.cpp
+bf4e9c019ed9c30ae5b2ce226720f7481ea0bd4a7b22e47fdd8538a84c412a21  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/notebooks/embeddinggemma_biomed_e8_rans_tpu_colab.ipynb
+e1e57d0c6e69813c9fb037968c5fe1b89fb14b613371ca885f9e7ada7d580bee  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/Makefile
+74780051f65573e4d3760864590361d96165d6801a2744b2b3b0fc46e04eb46f  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/SHA512SUMS.txt.slhdsa
+c472acae8127b93926e47cfe0459acb89d60c40871861ed8e1bf4993c49c5cdd  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/SHA256SUMS.txt
+b30da9376be0dfc9e2f6f4757f4e7c75513304118a6d5d51b7328e9faf3addb0  /dev/shm/stage_i_m5_trees/embeddinggemma-biomed-e8-rans-tpu/SHA512SUMS.txt
+### cellgemma-e4b-e8-rans-tpu
+d085064cb64d4740c7fcc32d111ea06d950d2b2f4e6ad58a0dc83be0519783b4  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/README.md
+eba3be638f7ceeeb4882268cb57127c1e68b47077ffb63af03ff797241ca0924  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/tpu/cellgemma_e8_rans_pallas_v6e.py
+cec959f73643eaf3b1f7c228de774d1ea30be399d1bdc6c74e40c0f2e0bf9421  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/tpu/dsv41_tpu_e8_rans_box3d_pallas.py
+b90d10d05dc32618410aec02e65b149327e26bf35ebef14b601a6b1fe72821c7  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/tpu/dsv41_tpu_fe.py
+a50c70ce237f4ab094a7852bee9465ebfc16a8956483fb913ef8078b3d501161  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/src/dsv41_engram_hifi8_ddr5_gather.cpp
+6452c74561d129cd1ba73966103d481e3f29b73f8478ab6242aa63bacf1fc444  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/notebooks/cellgemma_e4b_e8_rans_tpu_colab.ipynb
+185e31ad313855ade1c9b1f1bb65c4426e48529032837f17ba93c542066cc05c  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/Makefile
+8f0918ad6fe94cdf090c96697e81a49877d47f3fb056616e8fb941df059316f4  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/SHA512SUMS.txt.slhdsa
+51a8c692758b2eb245c0c5874ea063020bf5e1277049630bd8c21a1c1908b723  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/SHA256SUMS.txt
+5254a55e37ab2cde4a67c6991c713ef951e285fe4e6e96bb4289c91e50189bd3  /dev/shm/stage_i_m5_trees/cellgemma-e4b-e8-rans-tpu/SHA512SUMS.txt
+
+9. HONEST CAVEATS
+------------------------------------------------------------------------------
+- No live Cloud TPU hardware was attached and JAX is not installed on this host. The Pallas Mosaic
+  kernel path is structurally validated (imports, block specs, 128 MiB VMEM and 256x256 MXU constants,
+  compiler-parameter construction) and the exact CPU/FP64 arithmetic, page-lease scheduler, LUT/scale law,
+  HiFi8 row codec, and KDL EST projectors are exercised. Hardware execution latency and TPU counter
+  telemetry are not measured here; hardware_execution is reported as host-cpu-structural-fp64.
+- The AVX-512 target function is compiled into the gather binary (avx512_compiled=true), but this host
+  exposes no AVX-512 unit, so runtime dispatch selected the scalar path (avx512_runtime=false). The
+  scalar and AVX-512 code paths share the same row arithmetic; scalar output was verified bit-exact
+  against the reference decoder. The AVX-512 path itself was not executed on this host.
+- Engram-E8-HiFi8 is 110,887,427,840 B at 280 B/row over 396,026,528 rows. The canonical Wave 13
+  contract label is 103.26 GiB (matching the locked receipt key engram_hifi8_gib = 103.260000);
+  exact bytes / 2^30 = 103.2720 GiB. Both values are reported in the receipts.
+- Legacy frozen-slug tokens remain only in root-owned historical artifacts copied verbatim into the
+  trees: historical iso-audit-pack documents and receipts, historical references inside the three
+  root-owned tools/*.cpp sources required by iso_release_gate Layer 10, the GEMINI.md v2.7 model-cutover
+  example, and the HAI_DEF_TERMS.md pass-through notice. They are 0 in the authored README cards, slugs,
+  notebooks, tpu/*.py, and src/*.cpp.
+- The README cards retain the historical Stage H-NX KDK base sections below the Wave 13 executive block.
+  Wave 13 facts govern the release; historical legacy vocabulary in those sections was rewritten to
+  neutral engineering terms, and the card explicitly marks Wave 13 as superseding the base.
+- The HAI_DEF_TERMS.md shipped in the cellgemma tree is the verbatim retained pass-through notice. The
+  cellgemma README and wrapper keep CellGemma engine and upstream Apache-2.0 wording accurate.
+- No commit was created and no push was made to GitHub or Hugging Face. Repository provisioning
+  (gh repo create, About blurbs, topics) belongs to the cards/lead stream.
+- All four trees carry formal/Solution.lean matching the fixed root version
+  (sha256 d4c815a83e02f11b24cf04fec1299a2a270202f7b6d359aa624cfa8a2ed879cb) and 0444 formal/Challenge.lean
+  (sha256 da48a76768d1f721d6703fdfd9cd3b6a0102534b9b5452ac4b8a0472c633b7fd).
+- After sealing, the trees were only read (self-tests, gather builds, gate and FIPS verify); no sealed
+  file was modified. The final read-only gate and FIPS verify passed for all four trees.
+
+10. EVIDENCE PATHS (relative to workspace root)
+------------------------------------------------------------------------------
+  stage_i_m5/tpu/                                   authored Wave 13 Track 2 sources, cards, notebooks, generators
+  stage_i_m5/receipts/tpu_v6e_fleet/REPORT.txt      this report
+  stage_i_m5/receipts/tpu_v6e_fleet/digests.txt     full sha256 digest ledger
+  stage_i_m5/receipts/tpu_v6e_fleet/fe_<tree>.json  front-end self-test receipts
+  stage_i_m5/receipts/tpu_v6e_fleet/wrapper_<tree>.json  model wrapper self-test receipts
+  stage_i_m5/receipts/tpu_v6e_fleet/gather/         O3 and ASan gather receipts per tree
+  stage_i_m5/receipts/tpu_v6e_fleet/notebooks/      notebook zero-provenance validation
+  stage_i_m5/receipts/tpu_v6e_fleet/gate_logs/      sealed-tree gate and FIPS logs
+  stage_i_m5/receipts/tpu_v6e_fleet/final_verify/   final read-only gate and FIPS verify outputs
+  stage_i_m5/receipts/tpu_v6e_fleet/pycache_check/  byte-compile outputs written outside the trees
+  /dev/shm/stage_i_m5_trees/<tree>/                 sealed staging trees (README.md, tpu/, notebooks/, src/, Makefile, formal/, iso-audit-pack/, SHA*SUMS)
+
+END OF REPORT

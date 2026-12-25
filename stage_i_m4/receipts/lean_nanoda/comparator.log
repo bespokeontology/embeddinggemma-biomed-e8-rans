@@ -1,0 +1,14 @@
+# Wave 13 / Stage I-M4 (CA-21D) lean-nanoda dual-kernel evidence
+# command: lake env .lake/build/bin/comparator --nanoda <NANODA_BIN> --solution Solution.lean
+# exit code: 0
+# sanitized: repository paths replaced with <REPO_ROOT> / <PASSIVE_QM>
+[COMPARATOR] 12/12 shared definition kernel ASTs identical (Challenge == Solution)
+[COMPARATOR] PASS theorem BespokeOntology.StageI.mla_so512_inner_product_isometry | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.e8_voronoi_dressed_perturbation_trap | axioms=[Classical.choice]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.voronoi_lipschitz_router_topk_invariance | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.kdl_luders_noncommutative_falsification_and_taint_orthogonality | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.kolmogorov_orthogonal_pythagorean_split | axioms=[]
+[COMPARATOR] PASS theorem BespokeOntology.StageI.engram_e8_d8_coset_bijection_and_fp8_operator_bound | axioms=[]
+[COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens; Challenge.lean carries 6 specification sorry stubs)
+[COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+[COMPARATOR] ALL_GATES_PASSED

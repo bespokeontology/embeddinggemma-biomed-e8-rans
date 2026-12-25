@@ -1,0 +1,50 @@
+BACKWARD-COMPATIBILITY DIFF: new binary WITHOUT --stage-i-m4-receipt vs baseline binary
+Generated: 2026-12-25 (America/New_York)
+Repo: <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0ecbc07)
+
+Baseline binary: /dev/shm/ca_verifier_m4/baseline_o3
+  sha256=10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda
+  byte-identical to tracked bin/california_statutory_verifier (sha256 10f061464365854558977c137d2e99bada7960bd7dfb90bdbd288bfed0b0adda)
+Baseline source: pre-change tools/california_statutory_verifier.cpp (sha256 9a93801f821739bfb57744a3a01e3fa91d16f4fa5ba18117833481baf726ddec)
+New O3 binary:   /dev/shm/ca_verifier_m4/ca_verifier_m4_o3 (sha256 51959bab6ab1f88ab29d32a5cb4136827ca0cb49be5c45e6a5345ccfbe3bbe0e)
+New ASan binary: /dev/shm/ca_verifier_m4/ca_verifier_m4_asan (sha256 a20c793bd59fe83f8ecbd4bbc9f7400694ec9eb6915666561f75aa977f6edceb)
+
+Existing receipt set (same inputs for all three runs; --stage-i-m4-receipt omitted):
+  --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md
+  --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json
+  --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave13-stage-i-joint-m2-m2b-m3-sanitized.zip --require-dhf-zip
+  --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json
+  --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json
+  --stage-h-nx-receipt iso-audit-pack/receipts/stage_h_nx_venkov_cvar_metrology_receipt.json
+  --stage-i-m1-receipt iso-audit-pack/receipts/stage_i_m1_continuous_batch_receipt.json
+  --stage-i-m2-receipt iso-audit-pack/receipts/stage_i_m2_engram_sdma_receipt.json
+  --stage-i-m2b-receipt iso-audit-pack/receipts/stage_i_m2b_ca21s_ca21a1_receipt.json
+  --stage-i-m3-receipt iso-audit-pack/receipts/stage_i_m3_p150a_eth_watchdog_receipt.json
+
+RUN EXIT CODES AND STDERR:
+  baseline_o3:            exit=0 stderr_bytes=0
+  new O3 (no M4 flag):    exit=0 stderr_bytes=0
+  new ASan (no M4 flag):  exit=0 stderr_bytes=0
+
+BYTE-IDENTITY ASSERTIONS (cmp -s):
+  baseline stdout vs new O3 stdout:   IDENTICAL
+  baseline JSON   vs new O3 JSON:     IDENTICAL
+  baseline stdout vs new ASan stdout: IDENTICAL
+  baseline JSON   vs new ASan JSON:   IDENTICAL
+
+SHA256 OF OUTPUTS:
+  baseline stdout: 31a50430209c2ef5b4c82dad2b48cbb86e92af4c24904e38c2e83e559fe0351d
+  new O3   stdout: 31a50430209c2ef5b4c82dad2b48cbb86e92af4c24904e38c2e83e559fe0351d
+  new ASan stdout: 31a50430209c2ef5b4c82dad2b48cbb86e92af4c24904e38c2e83e559fe0351d
+  baseline JSON:   cf4c54bd66411c866c94675109d9336ddb752d2af3d36ca9303eb6ebd7cafaba
+  new O3   JSON:   cf4c54bd66411c866c94675109d9336ddb752d2af3d36ca9303eb6ebd7cafaba
+  new ASan JSON:   cf4c54bd66411c866c94675109d9336ddb752d2af3d36ca9303eb6ebd7cafaba
+
+DIFF OUTPUT (stdout):
+DIFF OUTPUT (JSON):
+DIFF OUTPUT (ASan stdout):
+DIFF OUTPUT (ASan JSON):
+
+GATE SUMMARY:
+  baseline_o3: 24/24 PASS; new O3 (no M4 flag): 24/24 PASS; new ASan (no M4 flag): 24/24 PASS
+  gate stdout diff: empty; JSON diff: empty

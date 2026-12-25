@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] total_bit_diffs_eq_0: total_bit_diffs=1 (expected 0)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_bit_diffs_1.json status=failed_conditions

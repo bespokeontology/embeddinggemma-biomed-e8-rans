@@ -1,0 +1,4 @@
+[AGGREGATOR] PASS: wrote /tmp/agg_asan.receipt.json (796 bytes)
+[AGGREGATOR] PASS: shards=43 experts=15744 layers_moe=40 mtp_shards=3 hlut4=0 wht128=0 bit_diffs=0 neg0=0 unclamped_min=100.0
+[AGGREGATOR] PASS: e8_rans4_bpw=4.204927 e8_rans3_bpw=3.117710 e8_rans4_sqnr=21.2001 e8_rans3_sqnr=14.2452 e8_rans4_min_cos=0.987978 e8_rans3_min_cos=0.945369
+[AGGREGATOR] PASS: mi50_kernels=220 p150a_experts_per_layer=100 p150a_m1_ms=1.224 p150a_m1_cos=0.9999889 live_calls=919085 track2=PASS track3=PASS all_pass=true

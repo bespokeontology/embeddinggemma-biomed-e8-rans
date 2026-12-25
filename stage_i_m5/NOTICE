@@ -1,0 +1,26 @@
+bespoke ontology — Wave 13 / Stage I Milestone 5 (CA-21E) Multi-Silicon E8-RANS Fleet
+Copyright 2026 bespoke ontology (the kitchen)
+
+This product includes pure-C++17, Pallas Mosaic (TPU v6e), and CUDA 13.0 (SM90/SM120/SM121a)
+runtime, metrology, and Lean 4 formal verification software licensed under the Apache License,
+Version 2.0 (SPDX-License-Identifier: Apache-2.0).
+
+Attribution & Linked Upstream Licenses:
+1. DeepSeek-V4.1-Flash-1214 upstream architecture and weights by DeepSeek-AI (MIT License),
+   linked via Xet CAS on kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS4 (finetune) and
+   kapitoshkina-ai/DeepSeek-V4.1-Flash-1214-E8-RANS3 (quantized); zero weight binaries in GitHub.
+2. EmbeddingGemma-Biomed upstream weights governed by Google Health AI Developer Foundations
+   Terms of Use (HAI-DEF: https://developers.google.com/health-ai-developer-foundations/terms);
+   Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms;
+   repository source code and metrology receipts are Apache-2.0.
+3. CellGemma-E4B single-cell foundation model companions and 225,113-cell Kolmogorov concordance
+   artifacts licensed under Apache-2.0 (Gemma is provided under and subject to the Gemma Terms of
+   Use found at gemma.ai/resources/terms).
+4. Lean 4 Dual-Kernel Comparator structure adapted under Apache-2.0 Section 4(b) from
+   The Passive Quantum Memory Authors (pmhayden/passive-quantum-memory, arXiv:2611.21749;
+   Balasubramanian, Davydova, and Lin, arXiv:2605.10943).
+5. AI Tooling & Non-Affiliation Disclosure: Engineered by bespoke ontology (the kitchen) with
+   AI engineering tooling credit to DeepSeek-V4.1-Flash-1214 (local MIT :3081 on SB-M5-P3-224G)
+   and Gemini (via Gemini CLI). Independent release by bespoke ontology (the kitchen); model/tool
+   credits denote AI engineering tools used and do not imply affiliation with or endorsement by
+   Google LLC or DeepSeek.

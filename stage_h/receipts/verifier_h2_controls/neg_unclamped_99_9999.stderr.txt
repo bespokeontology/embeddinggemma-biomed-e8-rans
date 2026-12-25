@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] unclamped_pct_min_eq_100: unclamped_pct_min=99.9999 (expected 100.0)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_unclamped_99_9999.json status=failed_conditions

@@ -1,0 +1,2 @@
+[CA-H2-STAGE-FAIL] p150a_experts_per_layer_ge_100: p150a_experts_per_layer=99 (expected >= 100)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_p150a_experts_99.json status=failed_conditions

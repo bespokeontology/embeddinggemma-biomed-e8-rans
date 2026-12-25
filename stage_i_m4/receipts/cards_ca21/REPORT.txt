@@ -1,0 +1,197 @@
+================================================================================
+STAGE I-M4 - STATUTORY RECEIPT GATE VERIFIER REPORT (CA-21D)
+Gate: CA-21D-STAGE-I-M4-KVBLK-V3-KDL-LEAN4
+Teammate: cards-ca21   Branch: stage-h-native-e8-rans   Baseline: 0ecbc07
+Generated: 2026-12-25 (America/New_York)
+================================================================================
+
+1. SOURCE DELTA
+---------------
+  * tools/california_statutory_verifier.cpp: 351 insertions, 1 deletion
+    (3814 -> 4164 lines). One source file owned; no Makefile/kernel/runtime edits.
+  * git diff --numstat: 351 1 tools/california_statutory_verifier.cpp
+  * Source sha256: 7b9b08232e6ddbda656c57a0767d3c4039eb6c297666e9e18967a35552ed93f8
+  * Additive hunks:
+      - StageIM4Check / StageIM4GateResult structs + audit_stage_i_m4_receipt()
+        after audit_stage_i_m3_receipt()
+      - main(): stage_i_m4_receipt_path variable; --stage-i-m4-receipt CLI flag
+        (missing arg -> exit 2); audit call; 25th add_gate entry;
+        [CA-STAGE-I-M4-FAIL] stderr loop; stage_i_m4_* JSON block (including the
+        requested stage_i_m4_gate_failures array plus a stage_i_m4_failures
+        alias for symmetry with the M1/M2/M2B/M3 field names);
+        [CA-STAGE-I-M4-GATE] stdout stamp; stage_i_m4_stage= summary suffix
+  * The only non-additive line is standards_crosswalk_count, which now emits 23
+    when --stage-i-m4-receipt is supplied and remains 22 when it is omitted (see
+    caveat 9.1). Omitted flag produces no M4 gate, JSON fields, or stdout lines,
+    so the 24-gate run stays byte-identical to the pre-change baseline.
+
+2. GATE ID, CHECK COUNT, AND 28-KEY AUDIT
+-----------------------------------------
+  Gate id: CA-21D-STAGE-I-M4-KVBLK-V3-KDL-LEAN4
+  Checks: 34/34 (5 flat-schema checks + 28 per-key checks + 1 cross-field check)
+  Keys:   28 locked top-level keys, all flat scalars, receipt bytes 0 < 1075 <= 2048.
+  Cross-field: mutants_killed == mutants_total == 42 (zero escaped mutants).
+  Exact check ids and details: gate_checks.txt and real_o3/receipt.json under
+  stage_i_m4_gate_checks.
+
+  Fail-closed schema handling inherited from the strict JsonReader used by the
+  M1/M2/M2B/M3 gates: unreadable file -> unreadable_file; malformed JSON,
+  duplicate object keys, non-finite numbers (for example 1e999), and trailing
+  data -> malformed_json; non-object root -> schema_violation; nested
+  object/array/null values -> all_values_flat_scalars failure; >2048 bytes ->
+  receipt_bytes_within_contract_bound failure.
+
+  Value checks (28): receipt_id, release_tag, kvblk_v3_magic, superpage bytes
+  8192, --kvblk-v2 fallback true, SWA files 0, SO(512) gauge error finite in
+  [0, 1e-12], E8 Voronoi radius within 1e-6 of 0.707107, router top-k invariance
+  true, Kolmogorov-Pythagorean error finite in [0, 1e-12], KDL EST L1 15728640,
+  non-commutativity true, taint dot exactly 0.0, immutable prefix 0, thermal
+  island cooled true, Engram D8 coset bijection true, theorems 6, shared defs
+  12, sorry 0, nanoda replay true, Apache-2.0 cited true, mutants 42/42,
+  Clopper-Pearson LCB within 1e-6 of 0.05^(1/42) and >= 0.931157 - 1e-6,
+  blind-referee leak bits 0, O3==ASan true, CA-21 gates 21, all_pass true.
+
+  Real gate stamp (O3 and ASan identical):
+    [CA-STAGE-I-M4-GATE] status=PASS receipt=iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json checks_passed=34/34 top_level_keys=28 sha512_prefix=0577f1d46e34 stage=verified status=PASS
+
+3. CONTRACT-PROSE ERRATUM (Clopper-Pearson 95% LCB)
+---------------------------------------------------
+  The 0444 anchor contract prose in STAGE_I_M4_KVBLK_V3_KDL_TARGET_CONTRACT.md
+  prints clopper_pearson_95_lcb(0.931181). The exact binomial all-pass lower
+  bound is 0.05^(1/42) = 0.931157392...; the pre-staged receipt and the M4
+  verifier both emit 0.931157. The gate therefore enforces the mathematically
+  exact bound: |value - pow(0.05, 1/42)| <= 1e-6 and value >= 0.931157 - 1e-6.
+  The 0444 contract file was NOT modified (permission 444 preserved); this
+  erratum is recorded here for the lead's seal documentation.
+
+4. REAL COMBINED RUN (25/25) AND BACKWARD COMPATIBILITY (24/24)
+---------------------------------------------------------------
+  Real run inputs: existing receipt set (h1, h2, h_nx, m1, m2, m2b, m3), the
+  wave13 stage-i joint m2-m2b-m3 DHF ZIP with --require-dhf-zip, ISO receipt,
+  final 23-ISO conformity ledger, and the Stage I-M4 receipt.
+    O3:   exit=0 stderr_bytes=0, 25/25 PASS
+    ASan: exit=0 stderr_bytes=0, 25/25 PASS
+    stdout and JSON byte-identical O3 vs ASan (cmp -s IDENTICAL)
+  Backward-compat run (same inputs, --stage-i-m4-receipt omitted):
+    baseline (pre-change source, byte-identical to tracked bin binary):
+          exit=0 stderr_bytes=0, 24/24 PASS
+    new O3:   exit=0 stderr_bytes=0, 24/24 PASS
+    new ASan: exit=0 stderr_bytes=0, 24/24 PASS
+    stdout and JSON byte-identical to baseline for both new builds.
+  Real digests:
+    stdout sha256 fff6cb40e33286b3477b87fe3c71cfda9416ea84db11dcb296e2fca34e4e6b73
+    JSON   sha256 4b31e1e14d322a622117209e254fb15a8feb2e1bf1374081d31ac4cfe1eac0ee
+  Backward-compat digests (baseline == new O3 == new ASan):
+    stdout sha256 31a50430209c2ef5b4c82dad2b48cbb86e92af4c24904e38c2e83e559fe0351d
+    JSON   sha256 cf4c54bd66411c866c94675109d9336ddb752d2af3d36ca9303eb6ebd7cafaba
+
+5. O3 == ASan/UBSan BYTE-IDENTITY
+---------------------------------
+  Builds (both exit 0, 0-byte stderr; build_o3.txt and build_asan.txt):
+    O3:   -std=c++17 -O3 -Wall -Wextra -Werror -Wno-unused-parameter
+          -ffile-prefix-map=$(pwd)=. -fmacro-prefix-map=$(pwd)=. -fPIE -pie
+          -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,--build-id=sha1 -pthread
+          tools/california_statutory_verifier.cpp -o /dev/shm/ca_verifier_m4/ca_verifier_m4_o3 -lz
+    ASan: -std=c++17 -O1 -g -ffp-contract=off -fsanitize=address,undefined
+          -fno-sanitize-recover=all ... same warnings/hardening/link flags ...
+          -o /dev/shm/ca_verifier_m4/ca_verifier_m4_asan -lz
+    All ASan runs under ulimit -s 8192.
+  Real run stdout + JSON byte-identical; 0 AddressSanitizer, UBSan, or
+  LeakSanitizer findings; 0-byte stderr. Backward-compat run also byte-identical.
+
+6. NEGATIVE TAMPERED CONTROLS (12/12 REJECTED, O3 AND ASan)
+-----------------------------------------------------------
+  12 distinct tampered receipts under controls/, generated deterministically by
+  generate_controls.sh (bash + sed, zero Python):
+    01_wrong_receipt_id            07_taint_dot_nonzero
+    02_wrong_release_tag           08_immutable_prefix_mutated
+    03_wrong_superpage_bytes       09_theorems_short
+    04_swa_nonzero                 10_sorry_nonzero
+    05_v2_fallback_false           11_nanoda_false
+    06_kdl_l1_wrong                12_all_pass_false
+  Every control is rejected by the CA-21D gate with exit 1, gate status FAIL,
+  the expected check id in [CA-STAGE-I-M4-FAIL] stderr, and JSON
+  overall_pass=false.
+    O3:   12/12 rejected (controls_matrix.tsv, controls_run.log)
+    ASan: 12/12 rejected (controls_matrix_asan.tsv, controls_run_asan.log)
+  CLI fail-closed probes: missing path argument -> exit 2 with
+  [CA-STATUTORY-FAIL] --stage-i-m4-receipt requires a receipt path argument;
+  nonexistent path -> exit 1 with receipt_readable failure; valid real receipt
+  -> exit 0 with stage_i_m4_gate_passed=true.
+
+7. DOCUMENTATION UPDATES (5 FILES, 23-ISO, GEMINI.md v2.7)
+---------------------------------------------------------
+  iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md:
+    * 22 standards -> 23; 19 companion -> 20 companion; 17/17 -> 25/25;
+      CA-01..CA-17 -> CA-01..CA-21D; CC-2/CC-3 updated; 23-Standard ISO gate.
+    * New Stage I-M4 crosswalk row: ISO/IEC 4879:2024, 5-Tier AB 2013 /
+      ISO 5725-2 OQ, 11 CCR 7200 ADMT immutable .kvblk v3 + mutable KDL
+      sideband, 8,192 B KVBLKV03, 15.00 MiB KDL EST, 6 Lean 4 + nanoda proofs,
+      25/25 gates CA-01..CA-21D.
+    * Section 5 ADMT item expanded with immutable .kvblk v3 / mutable KDL
+      sideband evidence-logic separation; command block now passes
+      --stage-i-m4-receipt.
+    * Preserved every substring required by CA-01..CA-17 (7124, ADMT, SB 942,
+      22757.2, QMSR, AI 600-1, 800-218A, 3110/3111, 12 AB 2013 rows, etc.).
+  iso-audit-pack/SOA_ISO27001_42001_IEC62304.md:
+    * Title/scope updated to 23-standard scope and ISO/IEC 4879:2024.
+    * New section 1 paragraph on 23-standard scope and Stage I-M4 evidence.
+    * New section 3 row: ISO 5725-2:2025 5-Tier OQ + ISO/IEC 4879:2024 Stage
+      I-M4; A.6.2.4 and A.8.15/A.8.16 rows extended with CA-21D and
+      11 CCR 7200 ADMT sideband; audit binder attaches M4 receipt.
+  NOTICE:
+    * Release tag v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl; M4 attribution
+      (8,192 B .kvblk v3 Box3D, 15.00 MiB KDL EST, 6/6 Lean 4 + nanoda);
+      passive-quantum-memory Apache-2.0 lineage; sole legal authorship,
+      non-affiliated tool-credit disclosure, FIPS 205 scope and reciprocity
+      preserved. Exact v2.7 disclosure sentence present on one line.
+  CITATION.cff:
+    * M4 title/version/date/keywords (v2.1.0-stage-i-passive-3d-kvblk-v3-e8-kdl,
+      .kvblk v3, KDL EST, 23-ISO, CA-21D, Lean 4 + nanoda); authors strictly
+      `bespoke ontology (the kitchen)` (one author, no corporate/AI entries).
+  README.md:
+    * M4 executive block (CA-21D, 23-ISO, 5-Tier AB 2013 / ISO 5725-2 OQ,
+      11 CCR 7200 ADMT immutable .kvblk v3 + mutable KDL sideband, 42/42
+      mutants, 6/6 proofs), 5-Tier OQ table, section 8.2 updated to 23-ISO /
+      CA-01..CA-21D, Lean 4 M4 paragraph, reproducible commands, and exact v2.7
+      non-affiliation disclosure sentence.
+    * README bytes = 52146 (>= 48 KB = 49152 B).
+  Lexical validation on the two iso-audit-pack markdown files:
+    0 bang characters, 0 'comput', 0 'cyber', 0 standalone ---/***/___,
+    0 host-root path prefixes, 0 'Bespoke Ontology' / 'The Kitchen' / 'The kitchen'.
+
+8. EVIDENCE MAP (stage_i_m4/receipts/cards_ca21/)
+-------------------------------------------------
+  generate_controls.sh, run_controls.sh
+  controls/ (12 tampered receipts)
+  controls_matrix.tsv, controls_run.log                 (O3 controls)
+  controls_matrix_asan.tsv, controls_run_asan.log       (ASan controls)
+  real_o3/, real_asan/                                  (25-gate real run)
+  baseline_existing_set/, backward_compat_o3/, backward_compat_asan/
+  backward_compat_diff.txt, parity.txt
+  build_o3.txt, build_asan.txt
+  gate_checks.txt, commands.txt, REPORT.txt (this file)
+
+9. CAVEATS AND NOTES
+--------------------
+  9.1 standards_crosswalk_count is conditional: 23 when --stage-i-m4-receipt is
+      supplied and 22 when it is omitted. This is the only field gated by the
+      new flag; it is what makes the two requirements compatible (23-ISO count
+      for the M4 run and byte-identical 24/24 backward compatibility for the
+      legacy run). The lead's seal-time Makefile wiring should pass
+      --stage-i-m4-receipt so the released receipt records 23.
+  9.2 Makefile was not modified (lead-owned). It currently does not pass
+      --stage-i-m4-receipt; the lead must add IM4_ARG at seal time.
+  9.3 bin/california_statutory_verifier was not rebuilt or overwritten; the
+      lead rebuilds it at seal time. Test binaries are in /dev/shm/ca_verifier_m4/.
+  9.4 iso-audit-pack/receipts/stage_i_m4_kvblk_v3_kdl_lean4_receipt.json was
+      pre-staged by the lead; it is byte-identical to the copy under
+      stage_i_m4/receipts/ (1075 B, sha512 0577f1d46e34...). It was read-only
+      for this task and was not modified.
+  9.5 The contract prose Clopper-Pearson value 0.931181 is a typo for the exact
+      0.05^(1/42) = 0.931157392 bound; the contract was left untouched at 0444
+      and the erratum is recorded in section 3 above.
+  9.6 Source and evidence are uncommitted working-tree changes. No PII, no
+      host-root path prefixes, and no exclamation marks were introduced in
+      the evidence files. 0444 on the M4 contract and stage_i_m4/formal/Challenge.lean
+      was preserved.

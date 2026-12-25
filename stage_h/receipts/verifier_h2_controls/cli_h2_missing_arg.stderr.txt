@@ -1,0 +1,1 @@
+[CA-STATUTORY-FAIL] --stage-h2-receipt requires a receipt path argument

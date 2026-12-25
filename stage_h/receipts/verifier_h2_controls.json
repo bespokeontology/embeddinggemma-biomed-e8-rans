@@ -1,0 +1,1720 @@
+{
+  "generated_utc": "2026-12-23T22:40:07Z",
+  "gate": "CA-19-STAGE-H2-DSV41-NATIVE-E8-RANS",
+  "binary_o3": "bin/california_statutory_verifier",
+  "binary_o3_sha512": "b7e41a8fd6a9a0ed548cd83f46bb601718b74b38b4a2a90c0146ab3c024d7970d87b3abac86a61b839e011da635dfe22163c5ab99f3514104a64be8faeb92de0",
+  "binary_asan": "bin/california_statutory_verifier_asan",
+  "binary_asan_sha512": "bb3d548e9eefc57444a473a1ec9049b065647deb169e5824a262b4612aa0a97e3d17f79f442a6afb58f3db80e62434394d20297602833078d0989a847b661657",
+  "source_sha512": "6e6ee89aa8db2dfa3aacc43fd60311ec4d3bcdd318ddd7949908ea9693b3e7fa80061633976a417635c1d8aa20a9c5e5992d6dd7b56cee4bd9a9653165da977f",
+  "real_receipt_path": "iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json",
+  "real_receipt_bytes": 796,
+  "real_receipt_sha256": "cf72605fb7455776e11a296d46dcbb410381457d2b176bde651bd30757783d4a",
+  "real_receipt_sha512": "ac513af7511c4e2cb411950577547dd6351189cba2efd8b30b9ea77a79f41c71cbcc681a3880cfce1535ecd1b92cf48f64dbf3fd39c643cd0a7d137f0324165c",
+  "matrix_total": 59,
+  "matrix_passed": 59,
+  "matrix_failed": 0,
+  "positive_total": 8,
+  "negative_total": 49,
+  "cli_total": 2,
+  "asan_parity_total": 17,
+  "asan_parity_passed": 17,
+  "backward_compat_total": 6,
+  "backward_compat_passed": 6,
+  "all_pass": true,
+  "failures": [],
+  "cases": [
+    {
+      "name": "pos_real",
+      "kind": "positive",
+      "description": "contract-shaped 25-key receipt with real Stage H2 values -> PASS",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_real.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_real_json",
+      "kind": "positive",
+      "description": "contract-shaped receipt with --json machine-readable output -> PASS",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_real.json --json /tmp/verifier_h2_work/json/pos_real_json.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": "stage_h/receipts/verifier_h2_controls/pos_real_json.json",
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real_json.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real_json.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_real_receipt_file",
+      "kind": "positive",
+      "description": "actual Lead receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json -> PASS",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt iso-audit-pack/receipts/stage_h2_dsv41_native_e8_rans_receipt.json --json /tmp/verifier_h2_work/json/pos_real_receipt_file.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": "stage_h/receipts/verifier_h2_controls/pos_real_receipt_file.json",
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real_receipt_file.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real_receipt_file.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_integer_unclamped",
+      "kind": "positive",
+      "description": "unclamped_pct_min as integer 100 -> PASS (float field accepts integer-valued JSON number)",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_integer_unclamped.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_integer_unclamped.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_integer_unclamped.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_boundaries",
+      "kind": "positive",
+      "description": "inclusive boundary values (cos 0.98/0.94, ms 5.0, cos 0.99990, live 1, bpw 4.0001/3.9999) -> PASS",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_boundaries.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_boundaries.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_boundaries.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_reordered_keys",
+      "kind": "positive",
+      "description": "same 25 keys in reverse order -> PASS (order-independent key set)",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_reordered_keys.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_reordered_keys.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_reordered_keys.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_compact",
+      "kind": "positive",
+      "description": "compact single-line JSON encoding of the 25-key receipt -> PASS",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_compact.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_compact.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_compact.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_shards_42",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_shards_42",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_shards_42.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "actual_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_hlut4_1",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_hlut4_1",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_hlut4_1.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "hlut4_tensors_eq_0"
+      ],
+      "actual_failing_checks": [
+        "hlut4_tensors_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_hlut4_1.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_hlut4_1.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_bit_diffs_1",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_bit_diffs_1",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_bit_diffs_1.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "total_bit_diffs_eq_0"
+      ],
+      "actual_failing_checks": [
+        "total_bit_diffs_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_bit_diffs_1.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_bit_diffs_1.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_neg0_leaks_1",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_neg0_leaks_1",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_neg0_leaks_1.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "total_neg0_leaks_eq_0"
+      ],
+      "actual_failing_checks": [
+        "total_neg0_leaks_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_neg0_leaks_1.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_neg0_leaks_1.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_track2_false",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_track2_false",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_track2_false.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "track2_tpu_all_pass_eq_true"
+      ],
+      "actual_failing_checks": [
+        "track2_tpu_all_pass_eq_true"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_track2_false.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_track2_false.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_track3_false",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_track3_false",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_track3_false.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "track3_cuda_all_pass_eq_true"
+      ],
+      "actual_failing_checks": [
+        "track3_cuda_all_pass_eq_true"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_track3_false.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_track3_false.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_missing_mtp_shards",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_missing_mtp_shards",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_missing_mtp_shards.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "29/32",
+      "actual_checks_passed": "29/32",
+      "expected_failing_checks": [
+        "mtp_shards_eq_3",
+        "required_keys_present",
+        "top_level_key_count_eq_25"
+      ],
+      "actual_failing_checks": [
+        "mtp_shards_eq_3",
+        "required_keys_present",
+        "top_level_key_count_eq_25"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_missing_mtp_shards.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_missing_mtp_shards.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_missing_all_pass",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_missing_all_pass",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_missing_all_pass.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "29/32",
+      "actual_checks_passed": "29/32",
+      "expected_failing_checks": [
+        "all_pass_eq_true",
+        "required_keys_present",
+        "top_level_key_count_eq_25"
+      ],
+      "actual_failing_checks": [
+        "all_pass_eq_true",
+        "required_keys_present",
+        "top_level_key_count_eq_25"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_missing_all_pass.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_missing_all_pass.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_nested_p150a_m1_ms",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_nested_p150a_m1_ms",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_nested_p150a_m1_ms.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "all_values_flat_scalars",
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "actual_failing_checks": [
+        "all_values_flat_scalars",
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_nested_p150a_m1_ms.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_nested_p150a_m1_ms.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_array_track2",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_array_track2",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_array_track2.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "all_values_flat_scalars",
+        "track2_tpu_all_pass_eq_true"
+      ],
+      "actual_failing_checks": [
+        "all_values_flat_scalars",
+        "track2_tpu_all_pass_eq_true"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_array_track2.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_array_track2.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_null_wht128",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_null_wht128",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_null_wht128.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "all_values_flat_scalars",
+        "wht128_tensors_eq_0"
+      ],
+      "actual_failing_checks": [
+        "all_values_flat_scalars",
+        "wht128_tensors_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_null_wht128.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_null_wht128.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_extra_key",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_extra_key",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_extra_key.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "no_unexpected_keys",
+        "top_level_key_count_eq_25"
+      ],
+      "actual_failing_checks": [
+        "no_unexpected_keys",
+        "top_level_key_count_eq_25"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_extra_key.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_extra_key.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_wrong_receipt_id",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_wrong_receipt_id",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_wrong_receipt_id.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "receipt_id_eq_stage_h2_dsv41_native_e8_rans_v2_0_0"
+      ],
+      "actual_failing_checks": [
+        "receipt_id_eq_stage_h2_dsv41_native_e8_rans_v2_0_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_wrong_receipt_id.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_wrong_receipt_id.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_wrong_release_tag",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_wrong_release_tag",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_wrong_release_tag.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "release_tag_eq_v2_0_0_native_e8_rans_zero_hlut4"
+      ],
+      "actual_failing_checks": [
+        "release_tag_eq_v2_0_0_native_e8_rans_zero_hlut4"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_wrong_release_tag.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_wrong_release_tag.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_experts_15743",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_experts_15743",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_experts_15743.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "experts_transcoded_eq_15744"
+      ],
+      "actual_failing_checks": [
+        "experts_transcoded_eq_15744"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_experts_15743.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_experts_15743.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_layers_39",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_layers_39",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_layers_39.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "layers_moe_eq_40"
+      ],
+      "actual_failing_checks": [
+        "layers_moe_eq_40"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_layers_39.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_layers_39.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_mtp_2",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_mtp_2",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_mtp_2.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "mtp_shards_eq_3"
+      ],
+      "actual_failing_checks": [
+        "mtp_shards_eq_3"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_mtp_2.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_mtp_2.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_wht128_1",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_wht128_1",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_wht128_1.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "wht128_tensors_eq_0"
+      ],
+      "actual_failing_checks": [
+        "wht128_tensors_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_wht128_1.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_wht128_1.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_unclamped_99_9999",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_unclamped_99_9999",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_unclamped_99_9999.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "unclamped_pct_min_eq_100"
+      ],
+      "actual_failing_checks": [
+        "unclamped_pct_min_eq_100"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_unclamped_99_9999.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_unclamped_99_9999.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_p150a_cos_0_99989",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_p150a_cos_0_99989",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_p150a_cos_0_99989.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "p150a_m1_cos_ge_0_99990"
+      ],
+      "actual_failing_checks": [
+        "p150a_m1_cos_ge_0_99990"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_cos_0_99989.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_cos_0_99989.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_p150a_cos_0_9998",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_p150a_cos_0_9998",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_p150a_cos_0_9998.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "p150a_m1_cos_ge_0_99990"
+      ],
+      "actual_failing_checks": [
+        "p150a_m1_cos_ge_0_99990"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_cos_0_9998.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_cos_0_9998.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_mi50_219",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_mi50_219",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_mi50_219.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "mi50_zero_scratch_kernels_ge_220"
+      ],
+      "actual_failing_checks": [
+        "mi50_zero_scratch_kernels_ge_220"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_mi50_219.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_mi50_219.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_p150a_experts_99",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_p150a_experts_99",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_p150a_experts_99.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "p150a_experts_per_layer_ge_100"
+      ],
+      "actual_failing_checks": [
+        "p150a_experts_per_layer_ge_100"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_experts_99.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_experts_99.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_p150a_ms_5_0001",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_p150a_ms_5_0001",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_p150a_ms_5_0001.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "actual_failing_checks": [
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_ms_5_0001.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_ms_5_0001.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_p150a_ms_0",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_p150a_ms_0",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_p150a_ms_0.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "actual_failing_checks": [
+        "p150a_m1_ms_gt_0_and_le_5"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_ms_0.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_p150a_ms_0.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_live_calls_0",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_live_calls_0",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_live_calls_0.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "e8_rans4_live_calls_ge_1"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_live_calls_ge_1"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_live_calls_0.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_live_calls_0.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_all_pass_false",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_all_pass_false",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_all_pass_false.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "all_pass_eq_true"
+      ],
+      "actual_failing_checks": [
+        "all_pass_eq_true"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_all_pass_false.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_all_pass_false.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_shards_string",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_shards_string",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_shards_string.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "actual_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_string.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_string.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_shards_float",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_shards_float",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_shards_float.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "actual_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_float.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_float.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_bpw4_string",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_bpw4_string",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_bpw4_string.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_bpw4_string.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_bpw4_string.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_bpw4_3_9999",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_bpw4_3_9999",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_bpw4_3_9999.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_bpw4_3_9999.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_bpw4_3_9999.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_bpw3_4_0",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_bpw3_4_0",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_bpw3_4_0.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans3_effective_bpw_in_range",
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw"
+      ],
+      "actual_failing_checks": [
+        "e8_rans3_effective_bpw_in_range",
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_bpw3_4_0.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_bpw3_4_0.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_bpw_order",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_bpw_order",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_bpw_order.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_bpw_order.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_bpw_order.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_sqnr_order",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_sqnr_order",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_sqnr_order.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr_order.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr_order.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_sqnr4_zero",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_sqnr4_zero",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_sqnr4_zero.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr4_zero.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr4_zero.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_sqnr4_string",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_sqnr4_string",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_sqnr4_string.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr4_string.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_sqnr4_string.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_cos4_0_9799",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_cos4_0_9799",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_cos4_0_9799.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans4_min_swiglu_cos_ge_0_98",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_min_swiglu_cos_ge_0_98",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_cos4_0_9799.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_cos4_0_9799.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_cos3_0_9399",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_cos3_0_9399",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_cos3_0_9399.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "30/32",
+      "actual_checks_passed": "30/32",
+      "expected_failing_checks": [
+        "e8_rans3_min_swiglu_cos_ge_0_94",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "actual_failing_checks": [
+        "e8_rans3_min_swiglu_cos_ge_0_94",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_cos3_0_9399.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_cos3_0_9399.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_cos_order_equal",
+      "kind": "negative",
+      "description": "tampered receipt must fail closed: neg_cos_order_equal",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_cos_order_equal.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "actual_failing_checks": [
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_cos_order_equal.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_cos_order_equal.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_duplicate_key",
+      "kind": "negative",
+      "description": "duplicate top-level key -> malformed_json FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_duplicate_key.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "actual_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_duplicate_key.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_duplicate_key.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_truncated",
+      "kind": "negative",
+      "description": "truncated JSON -> malformed_json FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_truncated.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "actual_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_truncated.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_truncated.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_trailing_garbage",
+      "kind": "negative",
+      "description": "trailing data after root value -> malformed_json FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_trailing_garbage.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "actual_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_trailing_garbage.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_trailing_garbage.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_root_array",
+      "kind": "negative",
+      "description": "JSON root is an array -> schema_violation FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_root_array.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_root_object"
+      ],
+      "actual_failing_checks": [
+        "receipt_root_object"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_root_array.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_root_array.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_empty_file",
+      "kind": "negative",
+      "description": "empty receipt file -> malformed_json FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_empty_file.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "actual_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_empty_file.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_empty_file.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_nonfinite",
+      "kind": "negative",
+      "description": "non-finite number 1e999 -> malformed_json FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_nonfinite.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "actual_failing_checks": [
+        "receipt_valid_json"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_nonfinite.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_nonfinite.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_empty_object",
+      "kind": "negative",
+      "description": "empty object {} -> all 25 required keys missing and value checks fail",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_empty_object.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "2/32",
+      "actual_checks_passed": "2/32",
+      "expected_failing_checks": [
+        "all_pass_eq_true",
+        "e8_rans3_effective_bpw_in_range",
+        "e8_rans3_mean_sqnr_db_finite_positive",
+        "e8_rans3_min_swiglu_cos_ge_0_94",
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range",
+        "e8_rans4_live_calls_ge_1",
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db",
+        "e8_rans4_min_swiglu_cos_ge_0_98",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos",
+        "experts_transcoded_eq_15744",
+        "hlut4_tensors_eq_0",
+        "layers_moe_eq_40",
+        "mi50_zero_scratch_kernels_ge_220",
+        "mtp_shards_eq_3",
+        "p150a_experts_per_layer_ge_100",
+        "p150a_m1_cos_ge_0_99990",
+        "p150a_m1_ms_gt_0_and_le_5",
+        "receipt_id_eq_stage_h2_dsv41_native_e8_rans_v2_0_0",
+        "release_tag_eq_v2_0_0_native_e8_rans_zero_hlut4",
+        "required_keys_present",
+        "shards_verified_eq_43",
+        "top_level_key_count_eq_25",
+        "total_bit_diffs_eq_0",
+        "total_neg0_leaks_eq_0",
+        "track2_tpu_all_pass_eq_true",
+        "track3_cuda_all_pass_eq_true",
+        "unclamped_pct_min_eq_100",
+        "wht128_tensors_eq_0"
+      ],
+      "actual_failing_checks": [
+        "all_pass_eq_true",
+        "e8_rans3_effective_bpw_in_range",
+        "e8_rans3_mean_sqnr_db_finite_positive",
+        "e8_rans3_min_swiglu_cos_ge_0_94",
+        "e8_rans4_effective_bpw_gt_e8_rans3_effective_bpw",
+        "e8_rans4_effective_bpw_in_range",
+        "e8_rans4_live_calls_ge_1",
+        "e8_rans4_mean_sqnr_db_finite_positive",
+        "e8_rans4_mean_sqnr_db_gt_e8_rans3_mean_sqnr_db",
+        "e8_rans4_min_swiglu_cos_ge_0_98",
+        "e8_rans4_min_swiglu_cos_gt_e8_rans3_min_swiglu_cos",
+        "experts_transcoded_eq_15744",
+        "hlut4_tensors_eq_0",
+        "layers_moe_eq_40",
+        "mi50_zero_scratch_kernels_ge_220",
+        "mtp_shards_eq_3",
+        "p150a_experts_per_layer_ge_100",
+        "p150a_m1_cos_ge_0_99990",
+        "p150a_m1_ms_gt_0_and_le_5",
+        "receipt_id_eq_stage_h2_dsv41_native_e8_rans_v2_0_0",
+        "release_tag_eq_v2_0_0_native_e8_rans_zero_hlut4",
+        "required_keys_present",
+        "shards_verified_eq_43",
+        "top_level_key_count_eq_25",
+        "total_bit_diffs_eq_0",
+        "total_neg0_leaks_eq_0",
+        "track2_tpu_all_pass_eq_true",
+        "track3_cuda_all_pass_eq_true",
+        "unclamped_pct_min_eq_100",
+        "wht128_tensors_eq_0"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_empty_object.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_empty_object.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_missing_file",
+      "kind": "negative",
+      "description": "nonexistent receipt path -> unreadable_file FAIL",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/does_not_exist.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "0/1",
+      "actual_checks_passed": "0/1",
+      "expected_failing_checks": [
+        "receipt_readable"
+      ],
+      "actual_failing_checks": [
+        "receipt_readable"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_missing_file.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_missing_file.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_shards_42_json",
+      "kind": "negative",
+      "description": "tampered shards_verified=42 with --json -> FAIL, overall_pass=false",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_shards_42.json --json /tmp/verifier_h2_work/json/neg_shards_42_json.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "actual_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "json_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42_json.json",
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42_json.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42_json.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "neg_h2_with_h1",
+      "kind": "negative",
+      "description": "valid H1 receipt + tampered H2 receipt -> CA-18 PASS, CA-19 FAIL, overall FAIL",
+      "command": "bin/california_statutory_verifier --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json --stage-h2-receipt /tmp/verifier_h2_work/fixtures/neg_shards_42.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_gate": "FAIL",
+      "actual_gate": "FAIL",
+      "expected_checks_passed": "31/32",
+      "actual_checks_passed": "31/32",
+      "expected_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "actual_failing_checks": [
+        "shards_verified_eq_43"
+      ],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_h2_with_h1.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_h2_with_h1.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "pos_both_h1_h2",
+      "kind": "positive",
+      "description": "valid H1 + valid H2 receipts together -> 19/19 gates PASS",
+      "command": "bin/california_statutory_verifier --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json --stage-h2-receipt /tmp/verifier_h2_work/fixtures/pos_real.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": "PASS",
+      "actual_gate": "PASS",
+      "expected_checks_passed": "32/32",
+      "actual_checks_passed": "32/32",
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_both_h1_h2.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_both_h1_h2.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "cli_h2_missing_arg",
+      "kind": "cli",
+      "description": "--stage-h2-receipt without a path -> exit 2 + diagnostic",
+      "command": "bin/california_statutory_verifier --stage-h2-receipt",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "expected_gate": null,
+      "actual_gate": null,
+      "expected_checks_passed": null,
+      "actual_checks_passed": null,
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/cli_h2_missing_arg.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/cli_h2_missing_arg.stderr.txt",
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "cli_verify_ignores_h2_flag",
+      "kind": "cli",
+      "description": "--verify-sb942 takes precedence over --stage-h2-receipt (mode unchanged)",
+      "command": "bin/california_statutory_verifier --verify-sb942 iso-audit-pack/artifacts/stage_h1_sb942_provenance_plate.svg --stage-h2-receipt /tmp/verifier_h2_work/fixtures/does_not_exist.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_gate": null,
+      "actual_gate": null,
+      "expected_checks_passed": null,
+      "actual_checks_passed": null,
+      "expected_failing_checks": [],
+      "actual_failing_checks": [],
+      "json_file": null,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/cli_verify_ignores_h2_flag.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/cli_verify_ignores_h2_flag.stderr.txt",
+      "pass": true,
+      "notes": []
+    }
+  ],
+  "asan_parity": [
+    {
+      "case": "pos_real",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real.asan.stderr.txt"
+    },
+    {
+      "case": "pos_real_json",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": true,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real_json.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real_json.asan.stderr.txt"
+    },
+    {
+      "case": "pos_real_receipt_file",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": true,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_real_receipt_file.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_real_receipt_file.asan.stderr.txt"
+    },
+    {
+      "case": "pos_boundaries",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_boundaries.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_boundaries.asan.stderr.txt"
+    },
+    {
+      "case": "neg_shards_42",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42.asan.stderr.txt"
+    },
+    {
+      "case": "neg_nested_p150a_m1_ms",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_nested_p150a_m1_ms.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_nested_p150a_m1_ms.asan.stderr.txt"
+    },
+    {
+      "case": "neg_duplicate_key",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_duplicate_key.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_duplicate_key.asan.stderr.txt"
+    },
+    {
+      "case": "neg_truncated",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_truncated.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_truncated.asan.stderr.txt"
+    },
+    {
+      "case": "neg_root_array",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_root_array.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_root_array.asan.stderr.txt"
+    },
+    {
+      "case": "neg_nonfinite",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_nonfinite.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_nonfinite.asan.stderr.txt"
+    },
+    {
+      "case": "neg_empty_object",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_empty_object.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_empty_object.asan.stderr.txt"
+    },
+    {
+      "case": "neg_missing_file",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_missing_file.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_missing_file.asan.stderr.txt"
+    },
+    {
+      "case": "neg_shards_42_json",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": true,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42_json.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_shards_42_json.asan.stderr.txt"
+    },
+    {
+      "case": "neg_h2_with_h1",
+      "asan_exit": 1,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/neg_h2_with_h1.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/neg_h2_with_h1.asan.stderr.txt"
+    },
+    {
+      "case": "pos_both_h1_h2",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/pos_both_h1_h2.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/pos_both_h1_h2.asan.stderr.txt"
+    },
+    {
+      "case": "cli_h2_missing_arg",
+      "asan_exit": 2,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/cli_h2_missing_arg.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/cli_h2_missing_arg.asan.stderr.txt"
+    },
+    {
+      "case": "cli_verify_ignores_h2_flag",
+      "asan_exit": 0,
+      "exit_matches_expected": true,
+      "stdout_identical_to_o3": true,
+      "stderr_identical_to_o3": true,
+      "json_identical_to_o3": null,
+      "sanitizer_clean": true,
+      "pass": true,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/cli_verify_ignores_h2_flag.asan.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/cli_verify_ignores_h2_flag.asan.stderr.txt"
+    }
+  ],
+  "backward_compat": [
+    {
+      "name": "compat_omitted_flags",
+      "description": "17/17 gates with no Stage H1/H2 flags; byte-identical to pre-change baseline",
+      "command": "bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave11-stage-g1-e8-rans4-coengineered-sanitized.zip --require-dhf-zip",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_omitted_flags.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_omitted_flags.stderr.txt",
+      "stdout_identical_to_prechange_baseline": true,
+      "stderr_identical_to_prechange_baseline": true,
+      "json_identical_to_prechange_baseline": true,
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "compat_h1_flag",
+      "description": "CA-18 H1 gate 18/18 PASS; byte-identical to pre-change baseline",
+      "command": "bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave11-stage-g1-e8-rans4-coengineered-sanitized.zip --require-dhf-zip --stage-h1-clinical-receipt iso-audit-pack/receipts/stage_h1_clinical_bf16_vs_e8_rans4_vs_e8_rans3_receipt.json",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_h1_flag.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_h1_flag.stderr.txt",
+      "stdout_identical_to_prechange_baseline": true,
+      "stderr_identical_to_prechange_baseline": true,
+      "json_identical_to_prechange_baseline": true,
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "compat_selftest_ca17",
+      "description": "CA-17 ZIP self-test unchanged",
+      "command": "bin/california_statutory_verifier --self-test-ca17",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_selftest_ca17.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_selftest_ca17.stderr.txt",
+      "stdout_identical_to_prechange_baseline": true,
+      "stderr_identical_to_prechange_baseline": true,
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "compat_sb942_h1_svg",
+      "description": "SB 942 verifier unchanged on stage_h1 SVG",
+      "command": "bin/california_statutory_verifier --verify-sb942 iso-audit-pack/artifacts/stage_h1_sb942_provenance_plate.svg",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_sb942_h1_svg.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_sb942_h1_svg.stderr.txt",
+      "stdout_identical_to_prechange_baseline": true,
+      "stderr_identical_to_prechange_baseline": true,
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "compat_h1_missing_arg",
+      "description": "CA-18 flag missing path still exits 2 with identical diagnostic",
+      "command": "bin/california_statutory_verifier --stage-h1-clinical-receipt",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_h1_missing_arg.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_h1_missing_arg.stderr.txt",
+      "stdout_identical_to_prechange_baseline": true,
+      "stderr_identical_to_prechange_baseline": true,
+      "pass": true,
+      "notes": []
+    },
+    {
+      "name": "compat_h1_negative",
+      "description": "tampered H1 receipt still fails closed via CA-18",
+      "command": "bin/california_statutory_verifier --doc iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md --iso-receipt iso-audit-pack/receipts/iso_technical_evidence_receipt.json --dhf-zip iso-audit-pack/dhf/dsh-session-dsv41-1214-wave11-stage-g1-e8-rans4-coengineered-sanitized.zip --require-dhf-zip --stage-h1-clinical-receipt /tmp/verifier_h2_work/fixtures/h1_tampered.json",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stdout_file": "stage_h/receipts/verifier_h2_controls/compat_h1_negative.stdout.txt",
+      "stderr_file": "stage_h/receipts/verifier_h2_controls/compat_h1_negative.stderr.txt",
+      "pass": true,
+      "notes": []
+    }
+  ]
+}

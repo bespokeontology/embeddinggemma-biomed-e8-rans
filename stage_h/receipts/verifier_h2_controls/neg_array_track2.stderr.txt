@@ -1,0 +1,3 @@
+[CA-H2-STAGE-FAIL] all_values_flat_scalars: nested_or_null=[track2_tpu_all_pass] (all 25 values must be flat scalars)
+[CA-H2-STAGE-FAIL] track2_tpu_all_pass_eq_true: track2_tpu_all_pass=not-a-boolean (expected true)
+[CA-H2-STAGE-FAIL] receipt=/tmp/verifier_h2_work/fixtures/neg_array_track2.json status=failed_conditions

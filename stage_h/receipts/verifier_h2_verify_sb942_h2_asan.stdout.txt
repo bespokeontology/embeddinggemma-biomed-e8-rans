@@ -1,0 +1,11 @@
+{
+  "statute": "Cal. Bus. and Prof. Code 22757.2 / 22757.3 (SB 942)",
+  "sb942_detected": true,
+  "provider": "bespoke ontology",
+  "system": "Stage-H2-Native-E8-RANS-Zero-HLUT4-C++17",
+  "version": "v2.0.0-native-e8-rans-zero-hlut4",
+  "utc_timestamp": "2026-12-23T21:00:00Z",
+  "unique_id": "bo-sb942-20f68ac5fec9a22dee43b18ab43eaa3c",
+  "ai_generated": true,
+  "tamper_free": true
+}

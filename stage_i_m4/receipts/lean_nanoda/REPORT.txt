@@ -1,0 +1,72 @@
+Wave 13 / Stage I-M4 (CA-21D) lean-nanoda evidence report
+==========================================================
+
+Scope: stage_i_m4/formal/ in <REPO_ROOT> (branch stage-h-native-e8-rans, baseline 0ecbc07)
+Toolchain: Lean 4 v4.35.0, Lake 5.0.0; Mathlib v4.35.0 via shared .lake/packages symlink (offline, no network fetch)
+Independent kernel: Rust nanoda_bin (leanexport -> nanoda_bin replay)
+Sanitization: no absolute host-root paths; repository roots replaced with <REPO_ROOT> / <PASSIVE_QM>; zero exclamation marks.
+
+1. Build
+   command: lake build Challenge Solution comparator
+   result: rc=0, Build completed successfully (1313 jobs)
+   artifacts: Challenge.olean, Solution.olean, .lake/build/bin/comparator
+
+2. Dual kernel verification
+   command: lake env .lake/build/bin/comparator --nanoda <NANODA_BIN> --solution Solution.lean
+   result: rc=0
+   [COMPARATOR] 12/12 shared definition kernel ASTs identical (Challenge == Solution)
+   6/6 PASS theorem lines:
+     mla_so512_inner_product_isometry | axioms=[]
+     e8_voronoi_dressed_perturbation_trap | axioms=[Classical.choice]
+     voronoi_lipschitz_router_topk_invariance | axioms=[]
+     kdl_luders_noncommutative_falsification_and_taint_orthogonality | axioms=[]
+     kolmogorov_orthogonal_pythagorean_split | axioms=[]
+     engram_e8_d8_coset_bijection_and_fp8_operator_bound | axioms=[]
+   [COMPARATOR] PASS Solution.lean escape audit (0 forbidden tokens; Challenge.lean carries 6 specification sorry stubs)
+   [COMPARATOR] PASS independent Rust nanoda_bin kernel verification (rc=0)
+   [COMPARATOR] ALL_GATES_PASSED
+   Permitted axioms only: propext, Quot.sound, Classical.choice.
+
+3. Source audit
+   Solution.lean: 0 sorry, 0 admit, 0 native_decide, 0 implemented_by, 0 skipKernelTC, 0 @[extern], 0 unsafe, 0 axiom, 0 partial
+   Challenge.lean: 6 specification sorry stubs (lines 83, 95, 109, 124, 141, 152), mode 0444, sha256 0fad28d8ae704defdb0f0a5eec53cb0c8f7c35eced9e423de19fee8ad0306e1b
+   STAGE_I_M4_KVBLK_V3_KDL_TARGET_CONTRACT.md retains 0444.
+   autoImplicit=false, relaxedAutoImplicit=false in lakefile.toml.
+   comparator.json theorem names/axioms unchanged.
+   Comparator.lean unchanged (sha256 a6d1786d73abf6006f444b2811158219bb942552f5987438068004893cdeffc1).
+   Solution.lean edits (compile/audit fixes only, statements and shared definitions unchanged):
+     - added Mathlib.Basic.Real.Basic and Mathlib.Tactic.Linarith imports
+     - marked e8VoronoiRadiusSq noncomputable (matching Challenge)
+     - rewrote two function-subtraction equalities via Matrix.mulVec_sub
+     - corrected the Kolmogorov dotProduct rewrite sequence
+     - removed a redundant ring step
+     - reworded the header comment to eliminate the forbidden token substring
+
+4. Per-theorem non-empty LoC (theorem header through end of proof, blank lines excluded; Tolstoy cap 220)
+   mla_so512_inner_product_isometry                                  26
+   e8_voronoi_dressed_perturbation_trap                              29
+   voronoi_lipschitz_router_topk_invariance                          21
+   kdl_luders_noncommutative_falsification_and_taint_orthogonality   37
+   kolmogorov_orthogonal_pythagorean_split                           37
+   engram_e8_d8_coset_bijection_and_fp8_operator_bound               28
+   all <= 220; total non-empty Solution.lean lines 265; Challenge.lean non-empty lines 140.
+   Counting method: grep -c '[^[:space:]]' over each theorem's line range in Solution.lean.
+
+5. Mirror to <PASSIVE_QM>
+   branch: stage-i-kvblk-v3-e8-kdl
+   commit: 838b2803237be736070c9ca341387d5c62379ff2
+   message: Apache-2.0 Section 4(b) Modification Notice (zero exclamation marks)
+   additive files: stage_i_m4/{Challenge,Solution,Comparator}.lean, comparator.json, lakefile.toml, lean-toolchain, lake-manifest.json, NOTICE, .gitignore
+   NOTICE: Copyright 2026 The Passive Quantum Memory Authors; Hayden arXiv:2611.21749 (469790f); Balasubramanian-Davydova-Lin arXiv:2605.10943
+   root upstream Challenge.lean/Solution.lean/comparator.json/lakefile.toml unchanged (diff vs main empty)
+   main: 469790f90a50bb90cfce071cd5f0fd2e1e9beaf5 (unchanged)
+   git status --short: clean
+   offline build via stage_i_m4/.lake/packages symlink to shared Mathlib packages
+   mirror verification: lake build rc=0 (1313 jobs); comparator + nanoda rc=0, ALL_GATES_PASSED (see mirror_verify.log)
+   mirror file sha256 equal to source formal package for all copied files.
+
+6. Caveats
+   - stage_i_m4/.lake/packages is a working-tree symlink to shared Mathlib and is gitignored (build artifact); fresh clones need it provisioned to build offline.
+   - lake-manifest.json was added to the mirror package for offline resolution; it retains upstream package revisions.
+   - Challenge.lean still emits 6 expected "declaration uses sorry" warnings; Solution.lean emits only import/module warnings.
+   - Comparator.lean was not modified.

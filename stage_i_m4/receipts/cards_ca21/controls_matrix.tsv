@@ -1,0 +1,13 @@
+control	flag	exit	gate_status	gate_id_fail	expected_check	observed_expected_check	stderr_bytes	json_overall_pass	result
+01_wrong_receipt_id	--stage-i-m4-receipt	1	FAIL	yes	receipt_id_eq_stage_i_m4_kvblk_v3_box3d_kdl_lean4_v2_1_0	yes	246	false	PASS
+02_wrong_release_tag	--stage-i-m4-receipt	1	FAIL	yes	release_tag_eq_v2_1_0_stage_i_passive_3d_kvblk_v3_e8_kdl	yes	238	false	PASS
+03_wrong_superpage_bytes	--stage-i-m4-receipt	1	FAIL	yes	kvblk_v3_superpage_bytes_eq_8192	yes	209	false	PASS
+04_swa_nonzero	--stage-i-m4-receipt	1	FAIL	yes	swa_files_on_disk_eq_0	yes	179	false	PASS
+05_v2_fallback_false	--stage-i-m4-receipt	1	FAIL	yes	kvblk_v2_fallback_preserved_eq_true	yes	212	false	PASS
+06_kdl_l1_wrong	--stage-i-m4-receipt	1	FAIL	yes	kdl_est_total_l1_bytes_eq_15728640	yes	204	false	PASS
+07_taint_dot_nonzero	--stage-i-m4-receipt	1	FAIL	yes	kdl_taint_exec_dot_max_eq_0_0	yes	224	false	PASS
+08_immutable_prefix_mutated	--stage-i-m4-receipt	1	FAIL	yes	immutable_prefix_bytes_mutated_eq_0	yes	218	false	PASS
+09_theorems_short	--stage-i-m4-receipt	1	FAIL	yes	lean4_theorems_proved_eq_6	yes	190	false	PASS
+10_sorry_nonzero	--stage-i-m4-receipt	1	FAIL	yes	lean4_sorry_count_eq_0	yes	181	false	PASS
+11_nanoda_false	--stage-i-m4-receipt	1	FAIL	yes	nanoda_independent_replay_pass_eq_true	yes	213	false	PASS
+12_all_pass_false	--stage-i-m4-receipt	1	FAIL	yes	all_pass_eq_true	yes	171	false	PASS

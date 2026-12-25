@@ -1,0 +1,1 @@
+[CA-17-SELF-TEST] clean_zip=PASS compactions_gt0_rejected=PASS pii_path_rejected=PASS truncated_eocd_rejected=PASS overall=PASS
